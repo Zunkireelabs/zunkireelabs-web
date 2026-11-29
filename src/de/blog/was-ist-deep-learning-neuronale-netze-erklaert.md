@@ -69,3 +69,18 @@ Siehe auch: [Grundlagen der Verarbeitung natürlicher Sprache](/resources/natura
 <ul><li><a href="https://www.deeplearningbook.org/contents/intro.html" rel="noopener">Goodfellow, Bengio and Courville, Deep Learning, chapter 1 (Introduction)</a></li><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al., Attention Is All You Need</a> (arXiv, 2017)</li></ul>
 
 </div>
+<!-- SEOAI:EXPANDEDCONTENT:START -->
+
+## Wo wird Deep Learning eingesetzt?
+
+Deep Learning steht hinter den meisten heutigen Fortschritten bei Sprache, Bildverarbeitung und Spracherkennung. Seine Stärke zeigt sich besonders bei unstrukturierten Daten – also bei Bildern, Audio und Text, bei denen sich sinnvolle Merkmale nur schwer von Hand beschreiben lassen. Genau hier spielt der zentrale Vorteil eine Rolle: Das Netz lernt nützliche Merkmale direkt aus den Rohdaten, etwa aus den Pixeln eines Bildes oder den Tokens eines Satzes, statt dass Menschen diese Merkmale vorab festlegen müssen.
+
+## Wo liegen die Grenzen von Deep Learning?
+
+So leistungsfähig Deep Learning bei unstrukturierten Daten ist, es bringt klare Nachteile mit sich. Es benötigt in der Regel große Datenmengen und viel Rechenleistung, was unmittelbar zu hohen Kosten führt. Hinzu kommt der Datenhunger: Ohne ausreichend Beispiele kann ein tiefes Netz seine Merkmale nicht zuverlässig lernen. Und selbst wenn ein Modell gut funktioniert, bleibt es schwierig, einzelne Antworten zu erklären, weil sich eine Vorhersage aus vielen Schichten und zahllosen angepassten Gewichten zusammensetzt.
+
+## Wann reicht ein einfacheres Verfahren?
+
+Nicht jede Aufgabe verlangt ein tiefes neuronales Netz. Da Deep Learning große Datenmengen, viel Rechenleistung und entsprechendes Budget voraussetzt, ist ein einfacheres Verfahren oft die bessere Wahl, wenn nur wenige Daten vorliegen oder die Kosten gering bleiben sollen. Auch die schwierige Erklärbarkeit einzelner Antworten spricht in manchen Fällen gegen Deep Learning. Beim klassischen maschinellen Lernen entwerfen Menschen die Merkmale, die ein Modell betrachtet – ein Ansatz, der bei strukturierten Daten und überschaubaren Problemstellungen häufig genügt.
+
+<!-- SEOAI:EXPANDEDCONTENT:END -->

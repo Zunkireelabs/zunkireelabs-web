@@ -66,3 +66,18 @@ related:
 <ul><li><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" rel="noopener">NIST AI 600-1: Artificial Intelligence Risk Management Framework, Generative AI Profile</a> (Juli 2024)</li><li><a href="https://hai.stanford.edu/ai-index/2025-ai-index-report" rel="noopener">Stanford HAI: 2025 AI Index Report</a></li><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al., Attention Is All You Need</a> (arXiv, 2017)</li></ul>
 
 </div>
+<!-- SEOAI:EXPANDEDCONTENT:START -->
+
+## Grenzen generativer KI
+
+Generative KI formuliert flüssig – und das ist nicht dasselbe wie korrekt. Weil sie neue Inhalte aus Mustern erzeugt, die sie in ihren Trainingsdaten gelernt hat, kann sie selbstsichere Fehler produzieren: Antworten, die überzeugend klingen, aber sachlich falsch sind. Für Organisationen ist das der entscheidende Unterschied zwischen einem beeindruckenden Entwurf und einem belastbaren Ergebnis. Die Modelle sagen bei Sprache lediglich das nächste Token in einer Sequenz vorher; sie prüfen ihre Aussagen nicht gegen eine Quelle der Wahrheit, sofern die Anwendung das nicht selbst vorsieht. Deshalb bleibt eine menschliche Prüfung – beim Redigieren, beim Programmieren oder im Kundensupport – ein fester Bestandteil jeder ernst zu nehmenden Nutzung.
+
+## Risiken verringern durch Verankerung und menschliche Kontrolle
+
+Zwei Hebel senken das Risiko spürbar, ohne es zu beseitigen. Der erste ist die Verankerung (Grounding): Die Anwendung ruft relevante, freigegebene Dokumente ab und übergibt sie dem Modell – der Ansatz, den wir als Retrieval-Augmented Generation (RAG) beschrieben haben. So stützt sich ein Assistent auf Ihre eigenen Inhalte statt allein auf das, was im Vortraining gelernt wurde. Der zweite Hebel sind Menschen im Prozess: Entwürfe, Code-Vorschläge und Support-Antworten werden von Fachleuten geprüft, bevor sie wirksam werden. Beide Maßnahmen zusammen verringern die Wahrscheinlichkeit selbstsicherer Fehler, aber keine von ihnen macht eine abschließende Kontrolle überflüssig.
+
+## Governance frühzeitig aufsetzen
+
+Ein Kernpunkt dieses Leitfadens lautet: Governance sollte eingerichtet werden, bevor sich die Nutzung ausbreitet, nicht danach. Sobald generative KI in Entwürfen, Zusammenfassungen, der Beantwortung eigener Inhalte und in Workflows gleichzeitig zum Einsatz kommt, wird es schwierig, nachträglich Leitplanken einzuziehen. Das Generative-AI-Profil des NIST (Juli 2024) bietet dafür einen anerkannten Bezugsrahmen, um Risiken zu benennen und den verantwortungsvollen Einsatz zu strukturieren. Wer die Verankerung auf freigegebene Dokumente, die menschliche Prüfung und klare Regeln von Anfang an mitdenkt, kann die breiten Einsatzmöglichkeiten nutzen, ohne die Kontrolle über Qualität und Risiko zu verlieren.
+
+<!-- SEOAI:EXPANDEDCONTENT:END -->
