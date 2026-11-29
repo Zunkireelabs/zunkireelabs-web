@@ -64,3 +64,18 @@ readTime: 10
 <ul><li><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" rel="noopener">NIST AI 600-1: Artificial Intelligence Risk Management Framework, Generative AI Profile</a> (juli 2024)</li><li><a href="https://hai.stanford.edu/ai-index/2025-ai-index-report" rel="noopener">Stanford HAI: 2025 AI Index Report</a></li><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al., Attention Is All You Need</a> (arXiv, 2017)</li></ul>
 
 </div>
+<!-- SEOAI:EXPANDEDCONTENT:START -->
+
+## Vloeiend is niet hetzelfde als correct
+
+Een van de belangrijkste punten uit deze gids is dat generatieve AI vloeiend formuleert, en dat dit niet hetzelfde is als correct zijn: het model kan overtuigende fouten produceren. Omdat een taalmodel in de kern het volgende token in een reeks voorspelt op basis van patronen uit zijn trainingsdata, is de tekst vooral afgestemd op plausibiliteit, niet op waarheid. NIST benoemt dit risico onder meer als confabulatie, naast bias. Juist omdat de uitvoer zo overtuigend klinkt, is menselijke beoordeling geen formaliteit maar een noodzakelijke controlestap.
+
+## Grounding met retrieval-augmented generation
+
+Grounding betekent dat de applicatie relevante documenten ophaalt en aan het model meegeeft, een aanpak die retrieval-augmented generation (RAG) heet. In plaats van het model op zijn eigen trainingsdata te laten steunen, laat u het antwoorden formuleren uit goedgekeurde, eigen content. Dat is de basis van een geground assistent die vragen beantwoordt over uw eigen documenten. Het baseren op uw eigen documenten verkleint het risico op overtuigende fouten, maar neemt het niet volledig weg, en daarom blijft een mens in de lus onderdeel van de werkwijze.
+
+## Governance opzetten voordat het gebruik zich verspreidt
+
+Volgens de Stanford AI Index gaf 78% van de organisaties in 2024 aan AI te gebruiken, tegenover 55% het jaar daarvoor, al betreft dat cijfer AI in het algemeen en niet alleen generatieve AI. Die snelle verbreiding onderstreept waarom governance moet worden opgezet voordat het gebruik zich verspreidt, niet erna. Twee maatregelen verlagen het risico zonder het weg te nemen: het baseren van uitvoer op uw eigen documenten via grounding, en mensen betrokken houden bij opstellen, redigeren, code en klantondersteuning. Zo blijven de voordelen van opstellen, samenvatten en workflows behouden terwijl de door NIST benoemde risico's beheersbaar blijven.
+
+<!-- SEOAI:EXPANDEDCONTENT:END -->

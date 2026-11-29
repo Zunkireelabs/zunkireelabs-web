@@ -15,12 +15,14 @@ tags:
   - AI Agent Security
   - AI Agents
 readTime: 8
-featuredImage: "/assets/images/blog/mcp-specification-security-what-changed.svg"
+featuredImage: "https://images.pexels.com/photos/16380905/pexels-photo-16380905.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
 ogType: article
 related:
   - /blog/owasp-mcp-top-10-explained-for-business-owners/
   - /blog/microsoft-execution-containers-agent-containment-explained/
   - /blog/ai-agents-are-getting-their-own-infrastructure/
+featuredImageAlt: "Hand holding a smartphone with AI chatbot app, emphasizing artificial intelligence and technology."
+featuredImageCredit: "Photo by Sanket  Mishra on Pexels"
 ---
 
 <div class="container-custom py-12 md:py-20">
