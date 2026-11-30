@@ -1,8 +1,9 @@
 ---
 templateEngineOverride: "njk, md"
 title: "EU-KI-Verordnung: Was jetzt gilt und was verschoben wurde"
+seoTitle: "Hochrisiko-KI in Produkten: Ab wann gelten die Regeln?" # SEOAI:TITLE
 translationKey: "eu-ai-act-what-applies-now-and-what-was-delayed"
-description: "Die Transparenzpflichten der EU-KI-Verordnung gelten seit dem 2. August 2026, die Regeln für Hochrisiko-KI wurden auf Dezember 2027 und August 2028 verschoben."
+description: "In Produkte eingebundene Hochrisiko-KI-Systeme unterliegen ab 2. August 2028 den Vorschriften der EU-KI-Verordnung. Der Digital-Omnibus verschob diese Termine." # SEOAI:METADESCRIPTION
 date: "2026-10-05"
 lastUpdated: "2026-10-05"
 category: "Einblicke"

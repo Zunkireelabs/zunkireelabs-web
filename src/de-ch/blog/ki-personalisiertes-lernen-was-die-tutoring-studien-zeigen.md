@@ -1,7 +1,8 @@
 ---
 templateEngineOverride: "njk, md"
 title: "KI und personalisiertes Lernen: Was Tutoring-Studien zeigen"
-description: "Drei Studien zu KI-Tutoring zeigen Lernerfolge, wenn der Tutor auf Lernforschung aufbaut, und Schaden, wenn nicht. Was die Evidenz sagt und was offen ist."
+seoTitle: "Personalisiertes Lernen mit KI: Forschungsergebnisse" # SEOAI:TITLE
+description: "Studien zeigen: Sorgfältig gestaltete KI-Tutoren verbessern Lernergebnisse deutlich. Erfahren Sie, wie Design statt bloße KI-Nutzung über Erfolg entscheidet." # SEOAI:METADESCRIPTION
 date: "2026-10-05"
 lastUpdated: "2026-10-05"
 translationKey: "ai-personalized-learning-what-tutoring-trials-show"

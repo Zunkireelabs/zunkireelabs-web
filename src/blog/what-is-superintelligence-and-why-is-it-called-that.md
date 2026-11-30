@@ -1,9 +1,9 @@
 ---
 title: "What Is Superintelligence? Meaning, Origin and How It Differs From AGI"
-seoTitle: "What Is Superintelligence? Meaning and AGI Difference"
+seoTitle: "What is Superintelligence? Meaning, AGI Difference" # SEOAI:TITLE
 shortLabel: "SuperIntelligence (SI)"
 translationKey: "what-is-superintelligence-and-why-is-it-called-that"
-description: "Superintelligence explained in plain language: what the term means, where it comes from, how it differs from AGI, and why it matters to businesses adopting AI."
+description: "Superintelligence: AI far smarter than humans. Learn the definition, how it differs from AGI, origins with I.J. Good & Nick Bostrom, and the safety debate." # SEOAI:METADESCRIPTION
 date: 2026-10-02
 lastUpdated: 2026-10-02
 category: Insights

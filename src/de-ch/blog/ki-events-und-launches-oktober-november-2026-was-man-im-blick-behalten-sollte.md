@@ -1,8 +1,9 @@
 ---
 templateEngineOverride: "njk, md"
 title: "KI-Events und Launches im Blick: Oktober bis November 2026"
+seoTitle: "KI-Konferenzen Oktober bis November 2026: Übersicht" # SEOAI:TITLE
 translationKey: "ai-events-and-launches-to-watch-october-november-2026"
-description: "Eine datierte Übersicht der KI-Konferenzen, Launches und politischen Fristen im Oktober und November 2026 und wie man sie ohne Hype verfolgt."
+description: "Übersicht der wichtigsten KI-Konferenzen im Oktober und November 2026. Erfahren Sie, welche 8+ Events und Launches wichtig sind und wie Sie diese bewerten." # SEOAI:METADESCRIPTION
 date: "2026-10-05"
 lastUpdated: "2026-10-05"
 category: "Einblicke"
