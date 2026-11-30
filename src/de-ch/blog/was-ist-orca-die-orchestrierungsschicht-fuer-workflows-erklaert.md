@@ -1,7 +1,8 @@
 ---
 templateEngineOverride: "njk, md"
 title: "Was ist Orca? Die Orchestrierungsschicht erklärt"
-description: "Orca ist die KI-Orchestrierungsschicht von Zunkiree Labs für Agenten-Workflows über CRM, E-Mail und Marketing. Was sie leistet und was Sie fragen sollten."
+seoTitle: "Orca System - Die KI-Orchestrierungsschicht erklärt" # SEOAI:TITLE
+description: "Orca ist die KI-Orchestrierungsschicht von Zunkiree Labs. Sie koordiniert Agenten-Workflows über CRM-, E-Mail- und Marketing-Tools hinweg. Erklärung lesen." # SEOAI:METADESCRIPTION
 date: "2026-10-05"
 featuredImage: "/assets/images/blog/was-ist-orca-die-orchestrierungsschicht-fuer-workflows-erklaert.svg"
 featuredImageAlt: "Abstrakter Farbverlauf als Hintergrund"
