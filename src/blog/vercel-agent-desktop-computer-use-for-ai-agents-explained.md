@@ -80,3 +80,18 @@ If you are weighing automation options for legacy tools, our team can help you c
 - Vercel Labs, [agent-desktop README and repository](https://github.com/vercel-labs/agent-desktop), read November 2026
 
 </div>
+<!-- SEOAI:EXPANDEDCONTENT:START -->
+
+## Permissions and Setup on Each Platform
+
+Agent-desktop does not run silently in the background. Because it works through the operating system's accessibility interface, it needs an explicit permission grant on each machine before an agent can read or act on an app. On macOS it requires an Accessibility grant, and on Linux it needs the AT-SPI service running alongside a graphical session. The README presents it as both a command-line tool and a C library spanning macOS, Windows and Linux, and it installs with npm under the Apache-2.0 licence. For teams evaluating it, this means setup is per-system rather than a single central install, and the accessibility grant is a prerequisite you cannot skip.
+
+## Why Businesses Care: Automating Software Without an API
+
+The practical draw for businesses is straightforward: agent-desktop is a way to automate software that has no API. Where an application exposes no programmatic interface, the usual options are brittle screenshot-driven automation or manual work. By reading the accessibility tree instead of matching pixels, the tool acts on buttons, fields and menus directly by reference, so it does not depend on where an element sits on screen and does not break from a small layout change. Each command prints a single JSON result, which makes it easy to wrap inside an existing agent framework rather than building a bespoke integration.
+
+## The Security Questions to Weigh
+
+Automating desktop applications this way comes with real security questions attached. By default, actions go through the accessibility interface without moving the pointer or taking focus, but a flag allows physical input when needed — so the level of control an agent has over a machine is a deliberate configuration choice, not a fixed boundary. It is worth treating this as an early open-source tool: at the time we looked, the repository showed about 10,400 GitHub stars, but we could not confirm a release date or an announcement from Vercel, and while we have read its documentation, we have not run it in production.
+
+<!-- SEOAI:EXPANDEDCONTENT:END -->

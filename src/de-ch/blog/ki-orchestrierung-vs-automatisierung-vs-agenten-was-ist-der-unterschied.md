@@ -1,7 +1,8 @@
 ---
 templateEngineOverride: "njk, md"
 title: "KI-Orchestrierung, Automatisierung, Agenten: der Unterschied"
-description: "Automatisierung folgt festen Schritten, Agenten wählen eigene, Orchestrierung koordiniert. Das sagen Anthropic, Microsoft, Gartner und wann was passt."
+seoTitle: "LLM-Agenten Orchestrierung: Strategien & Unterschiede" # SEOAI:TITLE
+description: "LLM-Agenten Orchestrierung: Automatisierung führt Schritte aus, Agenten entscheiden selbst, Orchestrierung koordiniert. Strategien von Anthropic und Microsoft." # SEOAI:METADESCRIPTION
 date: "2026-10-05"
 featuredImage: "/assets/images/blog/ki-orchestrierung-vs-automatisierung-vs-agenten-was-ist-der-unterschied.svg"
 featuredImageAlt: "Abstrakter Farbverlauf als Hintergrund"

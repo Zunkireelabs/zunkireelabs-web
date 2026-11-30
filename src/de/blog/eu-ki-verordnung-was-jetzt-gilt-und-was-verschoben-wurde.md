@@ -1,8 +1,9 @@
 ---
 templateEngineOverride: "njk, md"
 title: "EU-KI-Verordnung: Was jetzt gilt und was verschoben wurde"
+seoTitle: "Hochrisiko-KI in Produkten: Ab wann gelten die Regeln?" # SEOAI:TITLE
 translationKey: "eu-ai-act-what-applies-now-and-what-was-delayed"
-description: "Die Transparenzpflichten der EU-KI-Verordnung gelten seit dem 2. August 2026, die Regeln für Hochrisiko-KI wurden auf Dezember 2027 und August 2028 verschoben."
+description: "In Produkte eingebundene Hochrisiko-KI-Systeme unterliegen ab 2. August 2028 den Vorschriften der EU-KI-Verordnung. Der Digital-Omnibus verschob diese Termine." # SEOAI:METADESCRIPTION
 date: "2026-10-05"
 lastUpdated: "2026-10-05"
 category: "Einblicke"
@@ -94,3 +95,7 @@ Weiterführend zu Risiko und Governance: unsere Beiträge zur [FTC-Untersuchung 
 - Verordnung (EU) 2024/1689 (KI-Verordnung) und Digital-Omnibus zur KI, Amtsblatt der Europäischen Union, 24. Juli 2026 ([EUR-Lex, wie von Lewis Silkin verlinkt](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744))
 
 </div>
+<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
+  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/blog/ai-coding-agents-2026-how-developers-actually-work-now/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">KI-Coding-Agenten 2026</a></li>
+  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/de/blog/enterprise-ki-anthropic-openai-google-wer-fuehrt-und-warum-die-zahlen-abweichen/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">Anthropic, OpenAI, Google</a></li>
+</ul><!-- SEOAI:INTERNALLINKS:END -->
