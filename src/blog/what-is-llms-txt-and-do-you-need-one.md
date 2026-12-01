@@ -106,3 +106,18 @@ For help with the parts that do move results, see our [answer engine optimizatio
 - OpenAI, [OpenAI developer docs llms.txt](https://developers.openai.com/llms.txt), read November 3, 2026
 
 </div>
+<!-- SEOAI:EXPANDEDCONTENT:START -->
+
+## How to Publish an llms.txt File
+
+Based on the structure described at llmstxt.org, the file is plain Markdown and only one part is strictly required: an H1 with your site or company name. From there you can add a short blockquote summary of one or two sentences saying what the company does, optional free-text notes on how to use the site, and H2 sections — such as Services or Guides — each holding a list of links, with an optional note after each link explaining what it covers. An Optional section marks links an agent can safely skip, like a company history page. The file can live at the site root or at a path within the site, in which case it covers the pages under that path. Because the format is this simple, publishing one is cheap and low risk.
+
+## llms.txt vs llms-full.txt and Markdown Copies
+
+Alongside the core llms.txt proposal, a companion llms-full.txt convention has become common in practice: instead of a curated list of links, it carries the full text in one file. The proposal itself also suggests offering clean Markdown copies of individual pages. At Zunkiree Labs we publish both an llms.txt and an llms-full.txt, plus Markdown copies of our Insights posts. The reason is practical rather than promotional — some tools prefer a single fetch over parsing many separate pages, and these files let those tools pull our content in one request.
+
+## Does Your Site Actually Need One?
+
+The honest answer in late 2026 is that it depends on what you expect from it. Google's own guidance on AI features states you do not need to create new machine-readable files, AI text files, or markup to appear in AI Overviews or AI Mode, so an llms.txt is not a prerequisite for showing up there. We also could not find any major search or AI provider documenting that it reads llms.txt files from third-party sites, and the file's author describes it as a proposal, not a standard. If you expect it to move rankings or citations, that outcome is not supported by anything we could verify. What is true is that publishing one is cheap and low risk — a reasonable choice if you want tools that prefer a single structured fetch to be able to use it, not something to count on for visibility gains.
+
+<!-- SEOAI:EXPANDEDCONTENT:END -->

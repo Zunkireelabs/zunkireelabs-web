@@ -88,3 +88,6 @@ Preview is not production, and Microsoft's pages did not give pricing. Controls 
 - Microsoft Tech Community, [Microsoft Ignite 2026: Your Guide to Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/microsoft-ignite-2026-your-guide-to-agent-365/4571750), November 2026
 
 </div>
+<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
+  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/blog/transforming-businesses-in-pokhara-case-studies-and-client-testimonials/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">any business</a></li>
+</ul><!-- SEOAI:INTERNALLINKS:END -->
