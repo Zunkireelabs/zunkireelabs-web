@@ -87,3 +87,18 @@ If you are planning around AI, our checklist for [choosing an AI development com
 Event details are as published by each organiser on the date of writing. Dates, venues and formats can change, so check the organiser's page before you plan travel.
 
 </div>
+<!-- SEOAI:EXPANDEDCONTENT:START -->
+
+## The frontier-model release still in progress
+
+Alongside the conference run, Gemini 4 Argon is in a phased release rather than a single launch. According to the reports on its announcement, there is no general-availability date yet, so access is rolling out in stages instead of arriving all at once. That matters for planning: a phased release means what you can actually use may lag what gets demonstrated or written about. Until there is a general-availability date you can rely on, treat the model's capabilities as reported rather than confirmed for your own work.
+
+## Two US policy clocks are running
+
+Beyond the events and the model release, two US policy deadlines fall across this window. One is a 60-day drafting deadline and the other is a 120-day report deadline. Both are counted from announcements whose exact start dates cannot be pinned down, which means the precise end dates are uncertain even though the clocks are running. The practical takeaway is to watch for the drafts and reports themselves when they appear, rather than trying to fix a single calendar date for either milestone.
+
+## How to follow it all without chasing hype
+
+The common thread across these conferences, the phased model release and the policy deadlines is that an announcement is a claim, not a finished thing. A conference keynote shows tools and roadmaps, but a talk is not a product launch. The steadier approach is to wait for availability, pricing and independent testing before you change plans around anything shown on stage. Dates and venues here are as published by each organiser on the date of writing, so confirm them close to the event, and treat demos as something to verify rather than act on immediately.
+
+<!-- SEOAI:EXPANDEDCONTENT:END -->
