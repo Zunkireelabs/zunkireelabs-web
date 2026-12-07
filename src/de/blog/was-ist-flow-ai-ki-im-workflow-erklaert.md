@@ -1,7 +1,8 @@
 ---
 templateEngineOverride: "njk, md"
 title: "Was ist Flow AI? KI im Workflow erklärt"
-description: "Flow AI heißt, KI auf einen Workflow anzuwenden, damit sie entscheidet, was als Nächstes geschieht. Unterschied zu fester Automatisierung und Prüfpunkte."
+seoTitle: "Flow AI erklärt: KI im Workflow statt fester Regeln" # SEOAI:TITLE
+description: "Flow AI wendet KI auf einen Workflow an, die häufig entscheidet, was als Nächstes geschieht. Unterschied zu fester Automatisierung und Prüfpunkten erklärt." # SEOAI:METADESCRIPTION
 date: "2026-10-02T10:00:00+05:45"
 featuredImage: "/assets/images/blog/was-ist-flow-ai-ki-im-workflow-erklaert.svg"
 featuredImageAlt: "Abstrakter Farbverlauf als Hintergrund"

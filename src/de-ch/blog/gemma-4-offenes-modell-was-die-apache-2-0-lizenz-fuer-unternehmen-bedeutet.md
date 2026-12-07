@@ -1,7 +1,8 @@
 ---
 templateEngineOverride: "njk, md"
 title: "Gemma 4: Was ein offenes Modell unter Apache 2.0 bedeutet"
-description: "Googles Gemma 4 ist eine Familie offener Gewichte unter Apache 2.0. Was das für Datenschutz, Kosten und Kontrolle heisst und was Sie zuerst prüfen sollten."
+seoTitle: "Gemma 4: Modell, Lizenz und Einsatz erklärt" # SEOAI:TITLE
+description: "Gemma 4 ist Googles Familie offener KI-Modelle unter Apache 2.0, veröffentlicht am 2. April 2026. Zunkiree Labs erklärt, was Gewichte, Lizenz und Einsatz bedeuten." # SEOAI:METADESCRIPTION
 date: "2026-10-05"
 lastUpdated: "2026-10-05"
 translationKey: "gemma-4-open-model-what-apache-2-license-means-for-business"
