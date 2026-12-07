@@ -19,6 +19,8 @@ related:
   - /blog/software-outsourcing-models-dedicated-team-vs-fixed-price-vs-white-label/
   - /blog/top-ai-companies-nepal-2026/
   - /blog/state-of-ai-nepal-2026/
+  - /blog/how-to-build-rag-pipeline/
+  - /blog/google-ai-overviews-antitrust-ruling-what-it-means-for-ai-search-and-geo/
 ---
 
 Nepal's technology sector has transformed from a small outsourcing hub into a thriving ecosystem of AI innovators, software development powerhouses, and ambitious startups. In 2026, Nepali tech companies serve clients across six continents while building products used by millions. IT/AI exports crossed $1 billion for the first time, and the sector now operates under the government's [National Artificial Intelligence Policy, 2025](https://giwmscdnone.gov.np/media/pdf_upload/National%20AI%20Policy-Final_uxc94vg.pdf) ([Nepal Economic Forum, NEFsearch: Artificial Intelligence in Nepal](https://issuu.com/nepaleconomicforum/docs/nefsearch_artificial_intelligence_ai_in_nepal)).
@@ -138,6 +140,3 @@ The companies profiled here represent the leading edge of what's possible from K
 <!-- SEOAI:EXPANDEDCONTENT:START --><!-- SEOAI:EXPANDEDCONTENT:END -->
 
 See also: [Software Outsourcing Partner in Nepal](/solutions/software-outsourcing/), [How AI understands the Nepali language](/resources/nepali-language-ai-guide/), [How we built Zennly, an AI booking engine](/resources/zenly-case-study/).
-<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
-  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/de-ch/blog/kartellentscheidung-zu-google-ai-overviews-was-sie-fuer-geo-bedeutet/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">Search AI</a></li>
-</ul><!-- SEOAI:INTERNALLINKS:END -->

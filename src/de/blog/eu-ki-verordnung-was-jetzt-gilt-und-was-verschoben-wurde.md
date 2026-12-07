@@ -14,6 +14,10 @@ featuredImageAlt: "Abstrakter Farbverlauf als Hintergrund"
 related:
   - /de/blog/ftc-untersucht-ki-labore-wegen-agenten-was-unternehmen-tun-sollten/
   - /de/blog/was-ist-superintelligenz-und-warum-heisst-sie-so/
+  - /de/blog/ki-coding-agenten-2026-wie-entwickler-heute-wirklich-arbeiten/
+  - /de/blog/enterprise-ki-anthropic-openai-google-wer-fuehrt-und-warum-die-zahlen-abweichen/
+  - /de/blog/ki-events-und-launches-oktober-november-2026-was-man-im-blick-behalten-sollte/
+  - /de/blog/ki-im-alltag-was-die-nutzungsdaten-wirklich-zeigen/
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -95,10 +99,3 @@ Weiterführend zu Risiko und Governance: unsere Beiträge zur [FTC-Untersuchung 
 - Verordnung (EU) 2024/1689 (KI-Verordnung) und Digital-Omnibus zur KI, Amtsblatt der Europäischen Union, 24. Juli 2026 ([EUR-Lex, wie von Lewis Silkin verlinkt](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744))
 
 </div>
-<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
-  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/blog/ai-events-and-launches-to-watch-october-november-2026/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">AI Events and Launches to Watch</a></li>
-  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/blog/mcp-specification-security-what-changed/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">MCP Security 2026</a></li>
-  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/blog/ai-medical-scribes-what-the-randomized-trial-shows/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">AI Medical Scribes</a></li>
-  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/blog/enterprise-ai-anthropic-openai-google-who-is-winning/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">Anthropic, OpenAI, Google in Enterprise</a></li>
-  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/blog/ai-everyday-life-what-the-usage-data-shows/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">How AI Is Changing Everyday Life</a></li>
-</ul><!-- SEOAI:INTERNALLINKS:END -->
