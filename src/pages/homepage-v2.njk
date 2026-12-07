@@ -1625,7 +1625,7 @@ app = platform.init(
    It replaces two bare links an automated internal-links step had injected here as a step-timeline list. Posts are looked up by file slug in the real blog collection;
    a slug that no longer exists is simply skipped, so the section never renders an empty card.
    ===================================================== #}
-{% set relatedSlugs = ["unlocking-success-the-benefits-of-agentic-as-a-service-gaas", "the-expertise-behind-zunkiree-labs-a-deep-dive-into-our-team-qualifications"] %}
+{% set relatedSlugs = ["unlocking-success-the-benefits-of-agentic-as-a-service-gaas", "the-expertise-behind-zunkiree-labs-a-deep-dive-into-our-team-qualifications", "ai-coding-agents-2026-how-developers-actually-work-now"] %}
 {% set relatedPosts = [] %}
 {% for rp in collections.blog %}{% if rp.fileSlug in relatedSlugs %}{% set relatedPosts = (relatedPosts.push(rp), relatedPosts) %}{% endif %}{% endfor %}
 {% if relatedPosts.length %}
@@ -1641,17 +1641,13 @@ app = platform.init(
     </div>
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-6 sm:gap-5" data-reveal-stagger>
       {% for rp in relatedPosts %}
-        {{ bentoCard(rp, coverVariants[loop.index0 % 3], "sm:col-span-3 min-h-[20rem] sm:min-h-[22rem]", "text-[18px] sm:text-[19px]") }}
+        {{ bentoCard(rp, coverVariants[loop.index0 % 3], ("sm:col-span-2 min-h-[18rem] sm:min-h-[20rem]" if relatedPosts.length > 2 else "sm:col-span-3 min-h-[20rem] sm:min-h-[22rem]"), "text-[18px] sm:text-[19px]") }}
       {% endfor %}
     </div>
   </div>
 </section>
 {% endif %}
 
-
-<!-- SEOAI:INTERNALLINKS:START --><ul class="container-custom py-12 md:py-20 space-y-1 sm:space-y-3 px-4 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/de-ch/blog/ki-coding-agenten-2026-wie-entwickler-heute-wirklich-arbeiten/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">AI agents</a></li>
-</ul><!-- SEOAI:INTERNALLINKS:END -->
 <section class="px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20" aria-labelledby="closing-cta-heading">
   <div class="mx-auto max-w-5xl">
     <div

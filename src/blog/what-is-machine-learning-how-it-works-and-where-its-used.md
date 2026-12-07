@@ -83,6 +83,3 @@ related:
 <ul><li><a href="https://www.cs.cmu.edu/~tom/pubs/MachineLearning.pdf" rel="noopener">Tom M. Mitchell, The Discipline of Machine Learning</a> (Carnegie Mellon University, July 2006)</li><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al., Attention Is All You Need</a> (arXiv, 2017)</li><li><a href="https://hai.stanford.edu/ai-index/2025-ai-index-report" rel="noopener">Stanford HAI: 2025 AI Index Report</a></li></ul>
 
 </div>
-<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
-  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/nl/blog/wat-is-machine-learning-hoe-het-werkt-en-waar-het-wordt-gebruikt/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">machine learning</a></li>
-</ul><!-- SEOAI:INTERNALLINKS:END -->
