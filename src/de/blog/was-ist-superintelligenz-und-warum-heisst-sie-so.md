@@ -111,3 +111,6 @@ In der Debatte um Superintelligenz geht es vor allem um Sicherheit: um Kontrolle
 Nick Bostrom machte den Begriff mit seinem Buch Superintelligence: Paths, Dangers, Strategies von 2014 breit bekannt und verankerte die Sicherheitsdebatte dauerhaft im Diskurs. Seitdem wird der Begriff von Forschenden, KI-Unternehmen und politischen Entscheidungsträgern gleichermaßen verwendet – was zeigt, dass es weniger um das Erreichen einer fernen Ziellinie geht als um den vorsichtigen Umgang mit immer leistungsfähigeren Systemen.
 
 <!-- SEOAI:EXPANDEDCONTENT:END -->
+<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
+  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/de-ch/blog/superintelligenz-sicherheitsdebatte-wer-fordert-was/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">Sicherheitsdebatte</a></li>
+</ul><!-- SEOAI:INTERNALLINKS:END -->
