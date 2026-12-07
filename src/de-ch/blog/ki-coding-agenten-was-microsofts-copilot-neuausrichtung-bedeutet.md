@@ -1,7 +1,8 @@
 ---
 templateEngineOverride: "njk, md"
 title: "Copilot-Neuausrichtung bei Microsoft: Folgen für KI-Coding"
-description: "Microsoft bewirbt Copilot als «OS for work» mit eingebautem Coding und Agenten. Was KI-native Software für Teams bedeutet, die Software entwickeln oder kaufen."
+seoTitle: "Standard-Copilot oder eigene KI-Agenten: Was passt?" # SEOAI:TITLE
+description: "Standard-Copilot oder eigene KI-Agenten? Er zeigt, was Coding-Agenten leisten, warum Prüfung zum Engpass wird und welche Fragen beim Softwarekauf helfen." # SEOAI:METADESCRIPTION
 date: "2026-10-01"
 featuredImage: "/assets/images/blog/ki-coding-agenten-was-microsofts-copilot-neuausrichtung-bedeutet.svg"
 featuredImageAlt: "Abstrakter Farbverlauf als Hintergrund"
