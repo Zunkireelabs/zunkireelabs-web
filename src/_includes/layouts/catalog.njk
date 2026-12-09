@@ -37,34 +37,57 @@ layout: base.njk
    background (homepage-v2's own hero recipe) instead of the old
    dark split-panel layout. A light wash keeps the centered text
    legible over any photo.
+
+   heroStyle: "glow" (Products page, 2026-12-08) swaps the photo for a
+   plain white background with a faint grid that fades out toward the
+   bottom, so the hero runs straight into the white section below. The optional
+   heroPrimaryText / heroSecondaryText front matter adds two buttons
+   under the tagline. Pages that set none
+   of these (Solutions and its locales) render exactly as before.
    ===================================================== #}
 <div class="relative overflow-x-clip">
-  {% if heroImage %}
+  {% if heroStyle == "glow" %}
+    <div class="absolute inset-0 bg-white" aria-hidden="true">
+      <div class="absolute inset-0 [background-image:linear-gradient(rgba(15,23,42,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.045)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"></div>
+    </div>
+  {% elif heroImage %}
     <div class="absolute inset-0" aria-hidden="true">
       <img src="{{ heroImage }}" alt="" class="h-full w-full object-cover object-center" width="1600" height="900" fetchpriority="high" />
       <div class="absolute inset-0 bg-gradient-to-b from-white/85 via-white/90 to-[#F8FAFC]"></div>
     </div>
   {% endif %}
 
-  <section class="relative z-10 flex flex-col items-center justify-center px-4 pb-12 pt-40 sm:px-6 sm:pt-44 lg:px-8 lg:pt-48" aria-labelledby="hero-heading">
+  <section class="relative z-10 flex flex-col items-center justify-center px-4 {{ 'pb-10' if heroStyle == 'glow' else 'pb-12' }} pt-40 sm:px-6 sm:pt-44 lg:px-8 lg:pt-48" aria-labelledby="hero-heading">
     <div class="relative z-10 mx-auto flex max-w-[56rem] flex-col items-center text-center" data-reveal-stagger>
 
       <nav aria-label="{{ ui.breadcrumb | safe }}" class="mb-5">
-        <ol class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-navy-400">
+        <ol class="flex items-center gap-2 font-mono {{ 'text-[12px] sm:text-[13px]' if heroStyle == 'glow' else 'text-[11px]' }} uppercase tracking-wider text-navy-400">
           <li><a href="{{ ui.homeUrl }}" class="transition-colors hover:text-navy-700">{{ ui.home | safe }}</a></li>
           <li aria-hidden="true">/</li>
           <li class="text-navy-600">{{ heroLabel | default(heroTitle) }}</li>
         </ol>
       </nav>
 
-      <h1 id="hero-heading" class="text-center text-[34px] font-medium leading-[1.15] tracking-tight text-[#111827] sm:text-[42px] sm:leading-[1.1] lg:text-[48px]">
+      <h1 id="hero-heading" class="text-center {{ 'text-[40px] sm:text-[52px] lg:text-[60px]' if heroStyle == 'glow' else 'text-[34px] sm:text-[42px] lg:text-[48px]' }} font-medium leading-[1.15] tracking-tight text-[#111827] sm:leading-[1.1]">
         {{ heroTitle }}
       </h1>
 
       {% if heroTagline %}
-      <p class="mt-4 max-w-[640px] text-center text-[18px] font-medium leading-relaxed text-[#6B7280] sm:text-[20px]">
+      <p class="mt-4 text-center {{ 'max-w-[720px] text-[20px] sm:text-[23px]' if heroStyle == 'glow' else 'max-w-[640px] text-[18px] sm:text-[20px]' }} font-medium leading-relaxed text-[#6B7280]">
         {{ heroTagline }}
       </p>
+      {% endif %}
+
+
+      {% if heroPrimaryText or heroSecondaryText %}
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        {% if heroPrimaryText %}
+        <a href="{{ heroPrimaryUrl }}" class="inline-flex items-center rounded-md bg-[#76B900] px-6 py-3 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-[#5a9100] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900] focus-visible:ring-offset-2">{{ heroPrimaryText }}</a>
+        {% endif %}
+        {% if heroSecondaryText %}
+        <a href="{{ heroSecondaryUrl }}" class="inline-flex items-center rounded-md border border-[#cfd8dc] bg-white px-6 py-3 text-[15px] font-medium text-[#1b3139] transition-colors duration-200 hover:border-[#1b3139]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900] focus-visible:ring-offset-2">{{ heroSecondaryText }}</a>
+        {% endif %}
+      </div>
       {% endif %}
     </div>
   </section>
@@ -77,6 +100,40 @@ layout: base.njk
    glass card directly beneath it — CLAUDE.md's AEO requirement for
    a 40-60 word "What is X" block, no new copy written.
    ===================================================== #}
+{% if introStyle == "split" %}
+{#- Editorial split (Products page, 2026-12-08): headline left, paragraph
+    right, under a thin rule. introAccent, when it ends the headline, is set
+    in green. Same text and definition block as the centred version below. -#}
+{% set _introHead = introHeadline %}
+{% if introAccent and introHeadline.endsWith(introAccent) %}{% set _introHead = introHeadline.slice(0, introHeadline.length - introAccent.length) %}{% endif %}
+<section class="px-4 pt-12 pb-4 sm:px-6 sm:pt-16 lg:px-8" data-reveal>
+  <div class="mx-auto max-w-[1080px] border-t border-[#e5e7eb] pt-10">
+    <div class="grid gap-6 md:grid-cols-2 md:gap-12">
+      <div>
+        <span class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#76B900]" aria-hidden="true"></span>
+          {{ ui.cgOverview | safe }}
+        </span>
+        <h2 class="mt-4 text-[30px] font-semibold leading-[1.12] tracking-tight text-[#111827] sm:text-[36px] lg:text-[40px]">
+          {{ _introHead }}{% if _introHead != introHeadline %}<span class="text-[#5a8029]">{{ introAccent }}</span>{% endif %}
+        </h2>
+      </div>
+      {% if introDescription %}
+      <p class="self-end text-[18px] leading-relaxed text-[#6B7280] sm:text-[20px]">
+        {{ introDescription }}
+      </p>
+      {% endif %}
+    </div>
+
+    {% if definitionBlock %}
+      <div class="mt-10 rounded-2xl border border-white/60 bg-gradient-to-br from-sky-100/70 via-sky-50/30 to-white/40 p-6 text-left shadow-subtle backdrop-blur-md sm:p-7">
+        <p class="mb-2 text-[15px] font-semibold leading-snug text-[#111827]">{{ definitionBlock.question }}</p>
+        <p class="text-[14px] leading-relaxed text-[#6B7280]">{{ definitionBlock.answer }}</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% else %}
 <section class="px-4 pt-12 pb-4 sm:px-6 sm:pt-16 lg:px-8" data-reveal>
   <div class="mx-auto max-w-3xl text-center">
     <span class="mb-4 block font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF]">
@@ -99,6 +156,7 @@ layout: base.njk
     {% endif %}
   </div>
 </section>
+{% endif %}
 
 {# =====================================================
    CATALOG TABS + CARD GRID — category filter (unchanged Alpine
@@ -106,11 +164,37 @@ layout: base.njk
    restyled as homepage-v2's glass-surface card, image on top
    (every service keeps its existing mockup image; the icon
    fallback path is preserved for any future item without one).
+
+   catalogPerPage (front matter, Solutions since 2026-12-08) pages the
+   grid client-side: only that many cards show at once, with page
+   buttons under the grid when there is more than one page. Paging
+   follows the active tab, and switching tabs goes back to page 1. Every
+   card stays in the HTML, so crawlers and no-JS visitors still get the
+   full list; pages without the setting show every card as before.
    ===================================================== #}
+{% set perPage = catalogPerPage or 0 %}
 <section
-  class="px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
+  id="catalog-list"
+  class="scroll-mt-28 px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
   x-data="{
     activeTab: 'all',
+    page: 1,
+    perPage: {{ perPage }},
+    ids: [],
+    matches(i) { return this.activeTab === 'all' || this.ids[i] === this.activeTab; },
+    filtered() { return this.ids.map((_, i) => i).filter((i) => this.matches(i)); },
+    pages() { return this.perPage ? Math.max(1, Math.ceil(this.filtered().length / this.perPage)) : 1; },
+    shows(i) {
+      if (!this.matches(i)) return false;
+      if (!this.perPage) return true;
+      const pos = this.filtered().indexOf(i);
+      return pos >= (this.page - 1) * this.perPage && pos < this.page * this.perPage;
+    },
+    go(p) {
+      if (p < 1 || p > this.pages() || p === this.page) return;
+      this.page = p;
+      this.$root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
     pillTop: 0,
     pillLeft: 0,
     pillWidth: 0,
@@ -120,7 +204,7 @@ layout: base.njk
       if (el) { this.pillTop = el.offsetTop; this.pillLeft = el.offsetLeft; this.pillWidth = el.offsetWidth; this.pillHeight = el.offsetHeight; }
     }
   }"
-  x-init="$nextTick(() => updatePill())"
+  x-init="ids = [...$root.querySelectorAll('[data-cat-id]')].map((el) => el.dataset.catId); $nextTick(() => updatePill())"
   @resize.window="updatePill()"
   data-reveal
 >
@@ -139,7 +223,7 @@ layout: base.njk
           type="button"
           role="tab"
           :aria-selected="activeTab === 'all' ? 'true' : 'false'"
-          @click="activeTab = 'all'; updatePill()"
+          @click="activeTab = 'all'; page = 1; updatePill()"
           x-ref="filterTab-all"
           class="relative z-10 flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 font-mono text-[11px] uppercase tracking-wide text-navy-700 transition-colors duration-200 hover:text-navy-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900] focus-visible:ring-offset-2"
           :class="activeTab === 'all' ? 'text-navy-900' : ''"
@@ -153,7 +237,7 @@ layout: base.njk
           type="button"
           role="tab"
           :aria-selected="activeTab === '{{ category.id }}' ? 'true' : 'false'"
-          @click="activeTab = '{{ category.id }}'; updatePill()"
+          @click="activeTab = '{{ category.id }}'; page = 1; updatePill()"
           x-ref="filterTab-{{ category.id }}"
           class="relative z-10 flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 font-mono text-[11px] uppercase tracking-wide text-navy-700 transition-colors duration-200 hover:text-navy-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900] focus-visible:ring-offset-2"
           :class="activeTab === '{{ category.id }}' ? 'text-navy-900' : ''"
@@ -170,8 +254,10 @@ layout: base.njk
       {% for item in items %}
         <article
           class="group flex flex-col overflow-hidden rounded-2xl border border-navy-100/60 bg-white shadow-subtle transition-all duration-300 hover:border-[#76B900]/30 hover:shadow-card-hover"
-          {% if categories.length > 0 %}
-          x-show="activeTab === 'all'{% for category in categories %} || (activeTab === '{{ category.id }}' && '{{ item.category }}' === '{{ category.label }}'){% endfor %}"
+          {% set _catId = '' %}{% for category in categories %}{% if category.label == item.category %}{% set _catId = category.id %}{% endif %}{% endfor %}
+          data-cat-id="{{ _catId }}"
+          {% if categories.length > 0 or perPage %}
+          x-show="shows({{ loop.index0 }})"
           x-transition:enter="transition ease-out duration-200"
           x-transition:enter-start="opacity-0"
           x-transition:enter-end="opacity-100"
@@ -229,6 +315,24 @@ layout: base.njk
         </article>
       {% endfor %}
     </div>
+
+    {% if perPage and items.length > perPage %}
+    <nav x-show="pages() > 1" x-cloak aria-label="{{ catalogType | capitalize }} pages" class="mt-12 flex items-center justify-center gap-2">
+      <button type="button" @click="go(page - 1)" :disabled="page === 1" aria-label="Previous page"
+        class="grid h-10 w-10 place-items-center rounded-full border border-navy-100 bg-white text-navy-700 transition-colors duration-200 hover:border-[#76B900]/50 hover:text-navy-900 disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900] focus-visible:ring-offset-2">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <template x-for="p in pages()" :key="p">
+        <button type="button" @click="go(p)" x-text="p" :aria-current="p === page ? 'page' : null" :aria-label="'Page ' + p"
+          class="h-10 min-w-[2.5rem] rounded-full px-3 font-mono text-[13px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900] focus-visible:ring-offset-2"
+          :class="p === page ? 'bg-[#76B900] text-white' : 'border border-navy-100 bg-white text-navy-700 hover:border-[#76B900]/50 hover:text-navy-900'"></button>
+      </template>
+      <button type="button" @click="go(page + 1)" :disabled="page === pages()" aria-label="Next page"
+        class="grid h-10 w-10 place-items-center rounded-full border border-navy-100 bg-white text-navy-700 transition-colors duration-200 hover:border-[#76B900]/50 hover:text-navy-900 disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900] focus-visible:ring-offset-2">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </nav>
+    {% endif %}
   </div>
 </section>
 
