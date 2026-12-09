@@ -204,49 +204,49 @@
       "name": "Next.js",
       "category": "Framework",
       "description": "Full-Stack-React",
-      "logo": "https://cdn.worldvectorlogo.com/logos/next-js.svg"
+      "logo": "/assets/images/tech/nextdotjs.svg"
     },
     {
       "name": "Stripe",
       "category": "Zahlungen",
       "description": "Abrechnung & Abonnements",
-      "logo": "https://cdn.worldvectorlogo.com/logos/stripe-4.svg"
+      "logo": "/assets/images/tech/stripe.svg"
     },
     {
       "name": "PostgreSQL",
       "category": "Datenbank",
       "description": "Mandantendaten",
-      "logo": "https://cdn.worldvectorlogo.com/logos/postgresql.svg"
+      "logo": "/assets/images/tech/postgresql.svg"
     },
     {
       "name": "Auth0",
       "category": "Authentifizierung",
       "description": "Identitätsmanagement",
-      "logo": "https://cdn.worldvectorlogo.com/logos/auth0-icon.svg"
+      "logo": "/assets/images/tech/auth0.svg"
     },
     {
       "name": "Vercel",
       "category": "Plattform",
       "description": "Edge-Deployment",
-      "logo": "https://cdn.worldvectorlogo.com/logos/vercel.svg"
+      "logo": "/assets/images/tech/vercel.svg"
     },
     {
       "name": "Redis",
       "category": "Cache",
       "description": "Sitzungen & Cache",
-      "logo": "https://cdn.worldvectorlogo.com/logos/redis.svg"
+      "logo": "/assets/images/tech/redis.svg"
     },
     {
       "name": "TypeScript",
       "category": "Sprache",
       "description": "Typsicherheit",
-      "logo": "https://cdn.worldvectorlogo.com/logos/typescript.svg"
+      "logo": "/assets/images/tech/typescript.svg"
     },
     {
       "name": "AWS",
       "category": "Cloud",
       "description": "Infrastruktur",
-      "logo": "https://cdn.worldvectorlogo.com/logos/aws-2.svg"
+      "logo": "/assets/images/tech/amazonaws.svg"
     }
   ],
   "faq": [

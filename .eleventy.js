@@ -1,6 +1,7 @@
 import EleventyVitePlugin from "@11ty/eleventy-plugin-vite";
 import { hreflangFor, languageSwitcher, localDate } from "./src/_lib/i18n.js";
 import { createLocaleLinkRewriter } from "./src/_lib/locale-links.js";
+import { renderBlogFaq } from "./src/_lib/blog-faq.js";
 import pillars from "./src/_data/pillars.js";
 import path from "path";
 import fs from "fs";
@@ -143,6 +144,14 @@ export default function (eleventyConfig) {
     const out = this.page && this.page.outputPath;
     if (typeof out !== "string" || !out.endsWith(".html")) return content;
     return rewriteLocaleLinks(content, this.page.url);
+  });
+
+  // Blog posts author their FAQ as grey-card markup; render it as the home page accordion
+  // (see src/_lib/blog-faq.js). Runs on /blog/ posts only.
+  eleventyConfig.addTransform("blogFaqAccordion", function (content) {
+    const out = this.page && this.page.outputPath;
+    if (typeof out !== "string" || !out.endsWith(".html") || !/[\\/]blog[\\/]/.test(out)) return content;
+    return renderBlogFaq(content);
   });
 
   // Checks a src-relative asset path (e.g. "/assets/images/blog/foo.jpg") actually

@@ -211,49 +211,49 @@
       "name": "Next.js",
       "category": "Framework",
       "description": "React-framework",
-      "logo": "https://cdn.worldvectorlogo.com/logos/next-js.svg"
+      "logo": "/assets/images/tech/nextdotjs.svg"
     },
     {
       "name": "Tailwind",
       "category": "Styling",
       "description": "CSS-framework",
-      "logo": "https://cdn.worldvectorlogo.com/logos/tailwindcss.svg"
+      "logo": "/assets/images/tech/tailwindcss.svg"
     },
     {
       "name": "Vercel",
       "category": "Platform",
       "description": "Edge-hosting",
-      "logo": "https://cdn.worldvectorlogo.com/logos/vercel.svg"
+      "logo": "/assets/images/tech/vercel.svg"
     },
     {
       "name": "Sanity",
       "category": "CMS",
       "description": "Headless CMS",
-      "logo": "https://cdn.worldvectorlogo.com/logos/sanity.svg"
+      "logo": "/assets/images/tech/sanity.svg"
     },
     {
       "name": "TypeScript",
       "category": "Taal",
       "description": "Typeveiligheid",
-      "logo": "https://cdn.worldvectorlogo.com/logos/typescript.svg"
+      "logo": "/assets/images/tech/typescript.svg"
     },
     {
       "name": "Cloudflare",
       "category": "CDN",
       "description": "Edge-netwerk",
-      "logo": "https://cdn.worldvectorlogo.com/logos/cloudflare.svg"
+      "logo": "/assets/images/tech/cloudflare.svg"
     },
     {
       "name": "Framer Motion",
       "category": "Animatie",
       "description": "Motion design",
-      "logo": "https://cdn.worldvectorlogo.com/logos/framer-motion.svg"
+      "logo": "/assets/images/tech/framer.svg"
     },
     {
       "name": "Algolia",
       "category": "Zoeken",
       "description": "Zoeken op de site",
-      "logo": "https://cdn.worldvectorlogo.com/logos/algolia.svg"
+      "logo": "/assets/images/tech/algolia.svg"
     }
   ],
   "faq": [
