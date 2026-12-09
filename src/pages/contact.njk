@@ -93,14 +93,25 @@ hreflangAlternates:
    (rounded-2xl, white/60 border, sky gradient wash, shadow-subtle).
    ===================================================== #}
 <section class="px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24" aria-labelledby="contact-form-heading">
-  <div class="mx-auto max-w-5xl">
+  <div class="mx-auto max-w-[1100px]">
     <h2 id="contact-form-heading" class="sr-only">Contact form and quick links</h2>
-    <div class="grid grid-cols-1 gap-8 lg:grid-cols-5 lg:gap-12" data-reveal-stagger>
+    <div class="grid grid-cols-1 overflow-hidden rounded-3xl border border-navy-100/60 bg-white shadow-[0_40px_80px_-40px_rgba(15,23,42,0.35)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" data-reveal>
 
       {# Left: Quick Links (2/5 width) #}
-      <div class="lg:col-span-2 lg:order-1">
-        <div class="rounded-2xl border border-navy-100/60 bg-white p-6 shadow-subtle sm:p-7">
-          <span class="mb-6 block font-mono text-[11px] uppercase tracking-wider text-navy-500">
+      {# Sticky on desktop: stays in view while the taller form scrolls. #}
+      <div class="relative isolate overflow-hidden bg-[#7566a8] lg:order-1">
+        {# Grainy mesh gradient, lightened: soft plum top, warm coral left,
+           periwinkle blue right, pale blue-grey at the base, plus a fine
+           noise layer. #}
+        <div class="pointer-events-none absolute inset-0" aria-hidden="true" style="background:
+          radial-gradient(ellipse 75% 38% at 0% 58%, rgba(236,152,128,0.9) 0%, transparent 70%),
+          radial-gradient(ellipse 70% 42% at 105% 72%, rgba(136,178,228,0.95) 0%, transparent 70%),
+          radial-gradient(ellipse 100% 36% at 50% 114%, rgba(204,214,238,0.95) 0%, transparent 70%),
+          radial-gradient(ellipse 90% 40% at 50% -6%, rgba(102,84,152,1) 0%, transparent 75%),
+          #7a6bac;"></div>
+        <svg class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.45] mix-blend-overlay" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><filter id="contact-grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#contact-grain)"/></svg>
+        <div class="relative z-10 p-7 sm:p-10 lg:sticky lg:top-28 [text-shadow:0_1px_3px_rgba(40,28,80,0.3)]">
+          <span class="mb-6 block font-mono text-[11px] uppercase tracking-wider text-white/75">
             Need help with something specific?
           </span>
 
@@ -108,10 +119,10 @@ hreflangAlternates:
             {# Email Us #}
             <a href="mailto:{{ site.email }}" class="group flex items-start justify-between gap-3">
               <div>
-                <span class="text-[15px] font-medium text-[#111827] transition-colors group-hover:text-navy-600">Email Us</span>
-                <p class="mt-0.5 text-[13px] leading-relaxed text-[#6B7280]">Direct contact for quick questions</p>
+                <span class="text-[17px] font-medium text-white transition-colors group-hover:text-white/75">Email Us</span>
+                <p class="mt-1 text-[14px] leading-relaxed text-white/85">Direct contact for quick questions</p>
               </div>
-              <span class="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#F0F5E8] text-[#5a9100] transition-colors duration-200 group-hover:bg-[#76B900] group-hover:text-white" aria-hidden="true">
+              <span class="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm transition-colors duration-200 group-hover:bg-white group-hover:text-[#5a4a8a]" aria-hidden="true">
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
                 </svg>
@@ -119,12 +130,12 @@ hreflangAlternates:
             </a>
 
             {# Schedule a Call #}
-            <a href="/schedule-a-call/" class="group flex items-start justify-between gap-3 border-t border-navy-100/60 pt-6">
+            <a href="/schedule-a-call/" class="group flex items-start justify-between gap-3 border-t border-white/15 pt-6">
               <div>
-                <span class="text-[15px] font-medium text-[#111827] transition-colors group-hover:text-navy-600">Schedule a Call</span>
-                <p class="mt-0.5 text-[13px] leading-relaxed text-[#6B7280]">Book a discovery call with our team</p>
+                <span class="text-[17px] font-medium text-white transition-colors group-hover:text-white/75">Schedule a Call</span>
+                <p class="mt-1 text-[14px] leading-relaxed text-white/85">Book a discovery call with our team</p>
               </div>
-              <span class="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#F0F5E8] text-[#5a9100] transition-colors duration-200 group-hover:bg-[#76B900] group-hover:text-white" aria-hidden="true">
+              <span class="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm transition-colors duration-200 group-hover:bg-white group-hover:text-[#5a4a8a]" aria-hidden="true">
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
                 </svg>
@@ -132,12 +143,12 @@ hreflangAlternates:
             </a>
 
             {# Resources #}
-            <a href="/resources/" class="group flex items-start justify-between gap-3 border-t border-navy-100/60 pt-6">
+            <a href="/resources/" class="group flex items-start justify-between gap-3 border-t border-white/15 pt-6">
               <div>
-                <span class="text-[15px] font-medium text-[#111827] transition-colors group-hover:text-navy-600">Resources</span>
-                <p class="mt-0.5 text-[13px] leading-relaxed text-[#6B7280]">Documentation, guides, and case studies</p>
+                <span class="text-[17px] font-medium text-white transition-colors group-hover:text-white/75">Resources</span>
+                <p class="mt-1 text-[14px] leading-relaxed text-white/85">Documentation, guides, and case studies</p>
               </div>
-              <span class="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#F0F5E8] text-[#5a9100] transition-colors duration-200 group-hover:bg-[#76B900] group-hover:text-white" aria-hidden="true">
+              <span class="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm transition-colors duration-200 group-hover:bg-white group-hover:text-[#5a4a8a]" aria-hidden="true">
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
                 </svg>
@@ -145,12 +156,12 @@ hreflangAlternates:
             </a>
 
             {# Our Location #}
-            <div class="flex items-start justify-between gap-3 border-t border-navy-100/60 pt-6">
+            <div class="flex items-start justify-between gap-3 border-t border-white/15 pt-6">
               <div>
-                <span class="text-[15px] font-medium text-[#111827]">Our Location</span>
-                <p class="mt-0.5 text-[13px] leading-relaxed text-[#6B7280]">{{ site.address.city }}, {{ site.address.country }}</p>
+                <span class="text-[17px] font-medium text-white">Our Location</span>
+                <p class="mt-1 text-[14px] leading-relaxed text-white/85">{{ site.address.city }}, {{ site.address.country }}</p>
               </div>
-              <span class="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#F0F5E8] text-[#5a9100]" aria-hidden="true">
+              <span class="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm" aria-hidden="true">
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
@@ -160,13 +171,13 @@ hreflangAlternates:
           </div>
 
           {# Social Links #}
-          <div class="mt-8 border-t border-navy-100/60 pt-6">
-            <p class="mb-4 font-mono text-[11px] uppercase tracking-wider text-navy-500">Follow us</p>
-            <div class="flex items-center gap-5 text-navy-400">
-              <a href="{{ site.social.linkedin }}" class="transition-colors hover:text-navy-900" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+          <div class="mt-8 border-t border-white/15 pt-6">
+            <p class="mb-4 font-mono text-[11px] uppercase tracking-wider text-white/75">Follow us</p>
+            <div class="flex items-center gap-5 text-white/85">
+              <a href="{{ site.social.linkedin }}" class="transition-colors hover:text-white" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
                 <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
               </a>
-              <a href="{{ site.social.instagram }}" class="transition-colors hover:text-navy-900" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+              <a href="{{ site.social.instagram }}" class="transition-colors hover:text-white" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
                 <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
               </a>
             </div>
@@ -182,8 +193,8 @@ hreflangAlternates:
          phone, country, how_would_you_like_to_connect_with_us,
          what_can_we_help_you_with, opt_in_for_marketing_communication) match
          the CRM-hosted contact-us form's own field schema 1:1. #}
-      <div class="lg:col-span-3 lg:order-2">
-        <div class="rounded-2xl border border-white/60 bg-gradient-to-br from-sky-100/70 via-sky-50/30 to-white/40 p-6 shadow-subtle backdrop-blur-md sm:p-8"
+      <div class="lg:order-2">
+        <div class="bg-white p-6 sm:p-10"
             x-data="{
               firstName: '',
               lastName: '',
@@ -249,26 +260,26 @@ hreflangAlternates:
             <form x-show="!submitted" @submit.prevent="submitContactForm()" novalidate>
               <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
-                  <label for="first_name" class="mb-1.5 block font-mono text-[12px] font-semibold uppercase tracking-wider text-navy-800">First Name <span class="text-[#76B900]">*</span></label>
+                  <label for="first_name" class="mb-1.5 block font-mono text-[13px] font-semibold uppercase tracking-wider text-navy-900">First Name <span class="text-red-500">*</span></label>
                   <input type="text" id="first_name" x-model="firstName" required
-                    class="w-full rounded-md border border-navy-100/60 bg-white px-3 py-2.5 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:ring-1 focus:ring-[#76B900]/30">
+                    class="w-full rounded-xl border border-transparent bg-[#F3F6F9] px-4 py-3 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:bg-white focus:ring-2 focus:ring-[#76B900]/25">
                 </div>
                 <div>
-                  <label for="last_name" class="mb-1.5 block font-mono text-[12px] font-semibold uppercase tracking-wider text-navy-800">Last Name <span class="text-[#76B900]">*</span></label>
+                  <label for="last_name" class="mb-1.5 block font-mono text-[13px] font-semibold uppercase tracking-wider text-navy-900">Last Name <span class="text-red-500">*</span></label>
                   <input type="text" id="last_name" x-model="lastName" required
-                    class="w-full rounded-md border border-navy-100/60 bg-white px-3 py-2.5 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:ring-1 focus:ring-[#76B900]/30">
+                    class="w-full rounded-xl border border-transparent bg-[#F3F6F9] px-4 py-3 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:bg-white focus:ring-2 focus:ring-[#76B900]/25">
                 </div>
               </div>
 
               <div class="mt-5">
-                <label for="work_email" class="mb-1.5 block font-mono text-[12px] font-semibold uppercase tracking-wider text-navy-800">Work Email <span class="text-[#76B900]">*</span></label>
+                <label for="work_email" class="mb-1.5 block font-mono text-[13px] font-semibold uppercase tracking-wider text-navy-900">Work Email <span class="text-red-500">*</span></label>
                 <input type="email" id="work_email" x-model="workEmail" required
-                  class="w-full rounded-md border border-navy-100/60 bg-white px-3 py-2.5 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:ring-1 focus:ring-[#76B900]/30">
+                  class="w-full rounded-xl border border-transparent bg-[#F3F6F9] px-4 py-3 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:bg-white focus:ring-2 focus:ring-[#76B900]/25">
               </div>
 
               <div class="mt-5">
                 <div>
-                  <label for="phone" class="mb-1.5 block font-mono text-[12px] font-semibold uppercase tracking-wider text-navy-800">Phone</label>
+                  <label for="phone" class="mb-1.5 block font-mono text-[13px] font-semibold uppercase tracking-wider text-navy-900">Phone</label>
                   <div class="flex gap-2">
                     {# Searchable country-code picker — matches the same UX
                        EdgeX's own native form uses for this field
@@ -276,7 +287,7 @@ hreflangAlternates:
                        not an invented pattern. #}
                     <div class="relative" x-data="{ codeOpen: false, codeSearch: '' }" @click.outside="codeOpen = false">
                       <button type="button" @click="codeOpen = !codeOpen"
-                        class="flex w-[92px] flex-shrink-0 items-center justify-between gap-1 rounded-md border border-navy-100/60 bg-white px-2.5 py-2.5 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:ring-1 focus:ring-[#76B900]/30">
+                        class="flex w-[92px] flex-shrink-0 items-center justify-between gap-1 rounded-xl border border-transparent bg-[#F3F6F9] px-3 py-3 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:bg-white focus:ring-2 focus:ring-[#76B900]/25">
                         <span class="flex items-center gap-1">
                           <span x-text="phoneFlag"></span>
                           <span x-text="phoneCode"></span>
@@ -308,29 +319,29 @@ hreflangAlternates:
                       </div>
                     </div>
                     <input type="tel" id="phone" x-model="phone" placeholder="98XXXXXXXX"
-                      class="w-full rounded-md border border-navy-100/60 bg-white px-3 py-2.5 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:ring-1 focus:ring-[#76B900]/30">
+                      class="w-full rounded-xl border border-transparent bg-[#F3F6F9] px-4 py-3 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:bg-white focus:ring-2 focus:ring-[#76B900]/25">
                   </div>
                 </div>
               </div>
 
               <div class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
-                  <label for="city" class="mb-1.5 block font-mono text-[12px] font-semibold uppercase tracking-wider text-navy-800">City</label>
+                  <label for="city" class="mb-1.5 block font-mono text-[13px] font-semibold uppercase tracking-wider text-navy-900">City</label>
                   <input type="text" id="city" x-model="city"
-                    class="w-full rounded-md border border-navy-100/60 bg-white px-3 py-2.5 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:ring-1 focus:ring-[#76B900]/30">
+                    class="w-full rounded-xl border border-transparent bg-[#F3F6F9] px-4 py-3 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:bg-white focus:ring-2 focus:ring-[#76B900]/25">
                 </div>
                 <div>
-                  <label for="country" class="mb-1.5 block font-mono text-[12px] font-semibold uppercase tracking-wider text-navy-800">Country</label>
+                  <label for="country" class="mb-1.5 block font-mono text-[13px] font-semibold uppercase tracking-wider text-navy-900">Country</label>
                   <input type="text" id="country" x-model="country"
-                    class="w-full rounded-md border border-navy-100/60 bg-white px-3 py-2.5 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:ring-1 focus:ring-[#76B900]/30">
+                    class="w-full rounded-xl border border-transparent bg-[#F3F6F9] px-4 py-3 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:bg-white focus:ring-2 focus:ring-[#76B900]/25">
                 </div>
               </div>
 
               <fieldset class="mt-5">
-                <legend class="mb-2 font-mono text-[12px] font-semibold uppercase tracking-wider text-navy-800">How would you like to connect with us? <span class="text-[#76B900]">*</span></legend>
+                <legend class="mb-2 font-mono text-[13px] font-semibold uppercase tracking-wider text-navy-900">How would you like to connect with us? <span class="text-red-500">*</span></legend>
                 <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {% for option in ["Talk to AI Expert", "Book a Demo", "Partnership", "General Inquiry"] %}
-                  <label class="flex cursor-pointer items-center gap-2 rounded-md border border-navy-100/60 px-3 py-2.5 text-[13px] text-[#111827] transition-colors has-[:checked]:border-[#76B900] has-[:checked]:bg-[#F0F5E8]">
+                  <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-navy-100 bg-white px-4 py-3 text-[14px] text-[#111827] transition-colors hover:border-[#76B900]/50 has-[:checked]:border-[#76B900] has-[:checked]:bg-[#F0F5E8]">
                     <input type="radio" name="how_would_you_like_to_connect_with_us" value="{{ option }}" x-model="connect" required class="h-4 w-4 border-navy-200 text-[#76B900] focus:ring-[#76B900]/30">
                     {{ option }}
                   </label>
@@ -339,9 +350,9 @@ hreflangAlternates:
               </fieldset>
 
               <div class="mt-5">
-                <label for="message" class="mb-1.5 block font-mono text-[12px] font-semibold uppercase tracking-wider text-navy-800">What can we help you with?</label>
+                <label for="message" class="mb-1.5 block font-mono text-[13px] font-semibold uppercase tracking-wider text-navy-900">What can we help you with?</label>
                 <textarea id="message" x-model="message" rows="4"
-                  class="w-full rounded-md border border-navy-100/60 bg-white px-3 py-2.5 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:ring-1 focus:ring-[#76B900]/30"></textarea>
+                  class="w-full rounded-xl border border-transparent bg-[#F3F6F9] px-4 py-3 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:bg-white focus:ring-2 focus:ring-[#76B900]/25"></textarea>
               </div>
 
               <label class="mt-5 flex items-start gap-2.5 text-[13px] leading-relaxed text-[#6B7280]">
@@ -354,8 +365,8 @@ hreflangAlternates:
               </p>
 
               <button type="submit" :disabled="submitting"
-                class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#76B900] px-6 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[#5a9100] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
-                <span x-show="!submitting">Submit</span>
+                class="mx-auto mt-6 flex w-auto items-center justify-center gap-2 rounded-xl bg-[#76B900] px-5 py-2.5 text-[14px] font-medium text-white shadow-[0_10px_24px_-12px_rgba(118,185,0,0.7)] transition-colors hover:bg-[#5a9100] disabled:cursor-not-allowed disabled:opacity-60">
+                <span x-show="!submitting" class="inline-flex items-center gap-2">Submit<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span>
                 <span x-show="submitting" class="flex items-center gap-2">
                   <svg class="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -411,7 +422,7 @@ hreflangAlternates:
       <span class="mb-4 block font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF]">
         Support
       </span>
-      <h2 id="faq-heading" class="text-[28px] font-semibold leading-[1.2] tracking-tight text-[#111827] sm:text-[32px] lg:text-[36px]">
+      <h2 id="faq-heading" class="text-[28px] font-light leading-[1.2] tracking-tight text-[#111827] sm:text-[32px] lg:text-[36px]">
         Frequently asked questions
       </h2>
     </div>
@@ -419,10 +430,11 @@ hreflangAlternates:
     <div class="mx-auto max-w-3xl" data-reveal x-data="{ activeIndex: null }">
       <div class="divide-y divide-navy-100" data-reveal-stagger>
         {% for item in contactFaq %}
-          <div class="py-5">
+          <div class="py-3">
+            <h3>
             <button
               @click="activeIndex = (activeIndex === {{ loop.index }}) ? null : {{ loop.index }}"
-              class="flex w-full items-center justify-between gap-4 text-left group"
+              class="flex w-full items-center justify-between gap-4 py-2 text-left group"
               :aria-expanded="activeIndex === {{ loop.index }} ? 'true' : 'false'"
               aria-controls="faq-answer-{{ loop.index }}"
             >
@@ -435,6 +447,7 @@ hreflangAlternates:
                 </svg>
               </span>
             </button>
+            </h3>
             <div
               id="faq-answer-{{ loop.index }}"
               x-show="activeIndex === {{ loop.index }}"
