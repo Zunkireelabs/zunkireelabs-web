@@ -571,24 +571,24 @@ faqs:
                 const go = (i) => { pos = Math.max(0, Math.min(cards.length - 1, i)); dragX = 0; render(); restart(); };
 
                 // Auto-advance: slides to the next card every few seconds and
-                // loops back to the first after the last. Paused while the
-                // pointer or keyboard focus is inside, while dragging, when the
-                // tab is hidden or the carousel is off screen, and never runs
-                // with reduced motion.
+                // loops back to the first after the last. It keeps going after
+                // clicks and while the mouse rests on it; it only pauses while
+                // dragging, during keyboard focus, when the tab is hidden or the
+                // carousel is off screen, and never runs with reduced motion.
                 const DELAY = 5000;
                 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-                let timer = 0, hover = false, focused = false, visible = false;
+                let timer = 0, focused = false, visible = false;
                 const stop = () => { clearTimeout(timer); timer = 0; };
                 function restart() {
                   stop();
-                  if (reduce || hover || focused || dragging || !visible || document.hidden) return;
+                  if (reduce || focused || dragging || !visible || document.hidden) return;
                   timer = setTimeout(() => {
                     pos = (pos + 1) % cards.length; dragX = 0; render(); restart();
                   }, DELAY);
                 }
-                root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; stop(); } });
-                root.addEventListener('pointerleave', () => { hover = false; restart(); });
-                root.addEventListener('focusin', () => { focused = true; stop(); });
+                // Only keyboard focus pauses it: a mouse click on an arrow also
+                // focuses the button, which must not stop the autoplay.
+                root.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { focused = true; stop(); } });
                 root.addEventListener('focusout', () => { focused = false; restart(); });
                 document.addEventListener('visibilitychange', restart);
                 if ('IntersectionObserver' in window) {
