@@ -370,15 +370,16 @@ faqs:
               GaaS applies wherever repetitive cognitive work exists. Here are concrete examples across industries:
             </p>
 
-            {# Use cases as a scroll-driven card stack (2026-12-08, same idea as the
-               Orca page). While you scroll past, the section pins and the top card
-               swings off to one side on its own, revealing the next. Dots show
-               progress and jump to a card. Without JavaScript, with reduced motion,
-               or when the stack would not fit on screen, it is a plain list. Every
+            {# Use cases as a carousel (2026-12-09), same feel as the homepage
+               industry showcase: the active card sits centred at full size, the
+               neighbours peek in from both sides, smaller and dimmed. Arrows,
+               dots, swipe/drag, keyboard arrows and a click on a neighbour all
+               move it. Without JavaScript it is a plain scroll-snap row. Every
                card's text stays in the HTML. #}
-            <div class="uc-deck" data-uc-deck>
-              <div class="uc-list space-y-4" data-uc-list>
-              <article class="uc-card rounded-2xl border border-navy-100/60 bg-white p-6 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)] sm:p-7" data-uc-card>
+            <div class="uc-carousel mb-2" data-uc-carousel role="region" aria-roledescription="carousel" aria-label="GaaS use cases" tabindex="0">
+              <div class="uc-viewport overflow-x-auto py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-uc-viewport>
+                <div class="uc-track flex items-stretch gap-4" data-uc-track>
+              <article class="uc-card flex w-[84%] flex-shrink-0 flex-col rounded-2xl border border-navy-100/60 bg-white p-6 shadow-[0_8px_30px_-16px_rgba(15,23,42,0.18)] sm:p-8" data-uc-card aria-roledescription="slide">
                 <div class="flex items-start gap-4">
                   <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-navy-100/60 bg-[#F8FAFC]">
                     <svg class="h-6 w-6 text-navy-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -388,7 +389,7 @@ faqs:
                   <div class="min-w-0 flex-1">
                     <div class="flex items-baseline justify-between gap-4">
                       <h3 class="mb-2 text-[18px] font-medium text-[#111827]">Software Development</h3>
-                      <span class="uc-count hidden flex-shrink-0 font-mono text-[11px] text-navy-300">01 / 05</span>
+                      <span class="flex-shrink-0 font-mono text-[11px] text-navy-300">01 / 05</span>
                     </div>
                     <p class="text-navy-400">GaaS agents handle code review, write unit tests, fix bugs, update documentation, and deploy to staging environments—all autonomously.</p>
                     <div class="mt-4 flex items-start gap-2.5 rounded-lg border border-[#76B900]/20 bg-[#f4faea] px-3.5 py-2.5 text-[14px] leading-relaxed">
@@ -399,7 +400,7 @@ faqs:
                   </div>
                 </div>
               </article>
-              <article class="uc-card rounded-2xl border border-navy-100/60 bg-white p-6 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)] sm:p-7" data-uc-card>
+              <article class="uc-card flex w-[84%] flex-shrink-0 flex-col rounded-2xl border border-navy-100/60 bg-white p-6 shadow-[0_8px_30px_-16px_rgba(15,23,42,0.18)] sm:p-8" data-uc-card aria-roledescription="slide">
                 <div class="flex items-start gap-4">
                   <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-navy-100/60 bg-[#F8FAFC]">
                     <svg class="h-6 w-6 text-navy-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -409,7 +410,7 @@ faqs:
                   <div class="min-w-0 flex-1">
                     <div class="flex items-baseline justify-between gap-4">
                       <h3 class="mb-2 text-[18px] font-medium text-[#111827]">Customer Service</h3>
-                      <span class="uc-count hidden flex-shrink-0 font-mono text-[11px] text-navy-300">02 / 05</span>
+                      <span class="flex-shrink-0 font-mono text-[11px] text-navy-300">02 / 05</span>
                     </div>
                     <p class="text-navy-400">Agents resolve support tickets, answer customer questions, process refunds, update account information, and escalate complex issues to humans.</p>
                     <div class="mt-4 flex items-start gap-2.5 rounded-lg border border-[#76B900]/20 bg-[#f4faea] px-3.5 py-2.5 text-[14px] leading-relaxed">
@@ -420,7 +421,7 @@ faqs:
                   </div>
                 </div>
               </article>
-              <article class="uc-card rounded-2xl border border-navy-100/60 bg-white p-6 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)] sm:p-7" data-uc-card>
+              <article class="uc-card flex w-[84%] flex-shrink-0 flex-col rounded-2xl border border-navy-100/60 bg-white p-6 shadow-[0_8px_30px_-16px_rgba(15,23,42,0.18)] sm:p-8" data-uc-card aria-roledescription="slide">
                 <div class="flex items-start gap-4">
                   <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-navy-100/60 bg-[#F8FAFC]">
                     <svg class="h-6 w-6 text-navy-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -430,7 +431,7 @@ faqs:
                   <div class="min-w-0 flex-1">
                     <div class="flex items-baseline justify-between gap-4">
                       <h3 class="mb-2 text-[18px] font-medium text-[#111827]">Data Operations</h3>
-                      <span class="uc-count hidden flex-shrink-0 font-mono text-[11px] text-navy-300">03 / 05</span>
+                      <span class="flex-shrink-0 font-mono text-[11px] text-navy-300">03 / 05</span>
                     </div>
                     <p class="text-navy-400">Agents extract data from documents, clean and transform datasets, generate reports, update dashboards, and alert teams to anomalies.</p>
                     <div class="mt-4 flex items-start gap-2.5 rounded-lg border border-[#76B900]/20 bg-[#f4faea] px-3.5 py-2.5 text-[14px] leading-relaxed">
@@ -441,7 +442,7 @@ faqs:
                   </div>
                 </div>
               </article>
-              <article class="uc-card rounded-2xl border border-navy-100/60 bg-white p-6 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)] sm:p-7" data-uc-card>
+              <article class="uc-card flex w-[84%] flex-shrink-0 flex-col rounded-2xl border border-navy-100/60 bg-white p-6 shadow-[0_8px_30px_-16px_rgba(15,23,42,0.18)] sm:p-8" data-uc-card aria-roledescription="slide">
                 <div class="flex items-start gap-4">
                   <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-navy-100/60 bg-[#F8FAFC]">
                     <svg class="h-6 w-6 text-navy-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -451,7 +452,7 @@ faqs:
                   <div class="min-w-0 flex-1">
                     <div class="flex items-baseline justify-between gap-4">
                       <h3 class="mb-2 text-[18px] font-medium text-[#111827]">Sales & Marketing</h3>
-                      <span class="uc-count hidden flex-shrink-0 font-mono text-[11px] text-navy-300">04 / 05</span>
+                      <span class="flex-shrink-0 font-mono text-[11px] text-navy-300">04 / 05</span>
                     </div>
                     <p class="text-navy-400">Agents research prospects, personalize outreach emails, qualify leads, update CRM records, and schedule follow-up tasks.</p>
                     <div class="mt-4 flex items-start gap-2.5 rounded-lg border border-[#76B900]/20 bg-[#f4faea] px-3.5 py-2.5 text-[14px] leading-relaxed">
@@ -462,7 +463,7 @@ faqs:
                   </div>
                 </div>
               </article>
-              <article class="uc-card rounded-2xl border border-navy-100/60 bg-white p-6 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)] sm:p-7" data-uc-card>
+              <article class="uc-card flex w-[84%] flex-shrink-0 flex-col rounded-2xl border border-navy-100/60 bg-white p-6 shadow-[0_8px_30px_-16px_rgba(15,23,42,0.18)] sm:p-8" data-uc-card aria-roledescription="slide">
                 <div class="flex items-start gap-4">
                   <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-navy-100/60 bg-[#F8FAFC]">
                     <svg class="h-6 w-6 text-navy-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -472,7 +473,7 @@ faqs:
                   <div class="min-w-0 flex-1">
                     <div class="flex items-baseline justify-between gap-4">
                       <h3 class="mb-2 text-[18px] font-medium text-[#111827]">Legal & Compliance</h3>
-                      <span class="uc-count hidden flex-shrink-0 font-mono text-[11px] text-navy-300">05 / 05</span>
+                      <span class="flex-shrink-0 font-mono text-[11px] text-navy-300">05 / 05</span>
                     </div>
                     <p class="text-navy-400">Agents review contracts, flag unusual clauses, check regulatory compliance, extract key terms, and prepare summary documents.</p>
                     <div class="mt-4 flex items-start gap-2.5 rounded-lg border border-[#76B900]/20 bg-[#f4faea] px-3.5 py-2.5 text-[14px] leading-relaxed">
@@ -483,116 +484,160 @@ faqs:
                   </div>
                 </div>
               </article>
+                </div>
               </div>
-              <div class="uc-nav mt-6 hidden items-center justify-center gap-1.5" data-uc-dots></div>
+              <div class="mt-4 flex items-center justify-center gap-4">
+                <button type="button" class="uc-arrow" data-uc-prev aria-label="Previous use case">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m15 6-6 6 6 6"/></svg>
+                </button>
+                <div class="flex items-center gap-1.5" data-uc-dots></div>
+                <button type="button" class="uc-arrow" data-uc-next aria-label="Next use case">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>
+                </button>
+              </div>
             </div>
             <style>
-              .uc-pin { position: sticky; display: grid; }
-              .uc-pin > .uc-card { grid-area: 1 / 1; margin: 0 !important; will-change: transform, opacity; }
-              .uc-pin > .uc-nav { grid-area: 2 / 1; display: flex; }
-              .uc-deck.is-stack .uc-count { display: inline; }
+              .uc-carousel:focus-visible { outline: 2px solid #76B900; outline-offset: 4px; border-radius: 1rem; }
+              .uc-carousel .uc-viewport { scroll-snap-type: x mandatory; }
+              .uc-carousel .uc-card { scroll-snap-align: center; }
+              .uc-carousel.is-js .uc-viewport { overflow: hidden; scroll-snap-type: none; touch-action: pan-y; cursor: grab; }
+              .uc-carousel.is-js .uc-viewport.is-drag { cursor: grabbing; }
+              .uc-carousel.is-js .uc-track { transition: transform .5s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+              .uc-carousel.is-js .uc-track.no-anim, .uc-carousel.is-js .uc-track.no-anim .uc-card { transition: none; }
+              .uc-carousel.is-js .uc-card img, .uc-carousel.is-js .uc-card svg { -webkit-user-drag: none; pointer-events: none; }
+              .uc-carousel.is-js .uc-card { transition: transform .5s cubic-bezier(.22,.61,.36,1), opacity .5s, border-color .3s; transform: scale(.94); opacity: .5; cursor: pointer; user-select: none; }
+              .uc-carousel.is-js .uc-card.is-active { transform: scale(1); opacity: 1; cursor: default; border-color: rgba(118,185,0,.35); }
               .uc-dot { height: 6px; width: 6px; border-radius: 9999px; background: #cbd5e1; transition: width .3s, background-color .3s; }
               .uc-dot.is-on { width: 20px; background: #76B900; }
+              .uc-arrow { display: none; height: 36px; width: 36px; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid rgba(15,23,42,.12); background: #fff; color: #334155; transition: border-color .2s, color .2s, opacity .2s; }
+              .uc-arrow:hover:not(:disabled) { border-color: #76B900; color: #5a8029; }
+              .uc-arrow:disabled { opacity: .35; cursor: default; }
+              .uc-arrow:focus-visible { outline: 2px solid #76B900; outline-offset: 2px; }
+              .uc-carousel.is-js .uc-arrow { display: inline-flex; }
+              @media (prefers-reduced-motion: reduce) {
+                .uc-carousel.is-js .uc-track, .uc-carousel.is-js .uc-card { transition: none; }
+              }
             </style>
             <script>
               (() => {
-                const deck = document.querySelector('[data-uc-deck]');
-                if (!deck || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-                const host = deck.querySelector('[data-uc-list]');
-                const cards = [...deck.querySelectorAll('[data-uc-card]')];
-                const nav = deck.querySelector('[data-uc-dots]');
-                if (cards.length < 2) return;
-                const PEEK = 14;      // px each card behind peeks out below the one in front
-                const SHRINK = 0.04;  // scale lost per step back in the stack
-                const STEP = 1.0;     // screen heights of scrolling per card
-                const EASE = 0.06;    // how far the cards close the gap to the scroll each frame (lower = slower)
-                const pin = document.createElement('div');
-                pin.className = 'uc-pin';
-                let on = false, step = 0, pinTop = 0, frame = 0, shown = 0;
+                const root = document.querySelector('[data-uc-carousel]');
+                if (!root) return;
+                const view = root.querySelector('[data-uc-viewport]');
+                const track = root.querySelector('[data-uc-track]');
+                const cards = [...root.querySelectorAll('[data-uc-card]')];
+                const dotsHost = root.querySelector('[data-uc-dots]');
+                const prevBtn = root.querySelector('[data-uc-prev]');
+                const nextBtn = root.querySelector('[data-uc-next]');
+                const GAP = 16;
+                let pos = 0, dragX = 0, startX = 0, lastX = 0, lastT = 0, vel = 0, dragging = false, moved = false;
 
+                root.classList.add('is-js');
                 const dots = cards.map((_, i) => {
                   const b = document.createElement('button');
                   b.type = 'button'; b.className = 'uc-dot';
                   b.setAttribute('aria-label', 'Show use case ' + (i + 1));
-                  b.addEventListener('click', () => {
-                    if (!on) { cards[i].scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-                    const y = host.getBoundingClientRect().top + scrollY - pinTop + i * step + 2;
-                    scrollTo({ top: y, behavior: 'smooth' });
-                  });
-                  nav.appendChild(b); return b;
+                  b.addEventListener('click', () => go(i));
+                  dotsHost.appendChild(b); return b;
                 });
 
-                const enable = () => {
-                  deck.classList.add('is-stack');
-                  host.appendChild(pin);
-                  cards.forEach((c) => pin.appendChild(c));
-                  pin.appendChild(nav);
-                  on = true;
-                };
-                const disable = () => {
-                  cards.forEach((c) => {
-                    host.insertBefore(c, pin);
-                    c.style.transform = c.style.opacity = c.style.zIndex = c.style.minHeight = '';
-                    c.removeAttribute('aria-hidden');
-                  });
-                  deck.appendChild(nav);
-                  pin.remove();
-                  deck.classList.remove('is-stack');
-                  host.style.height = '';
-                  on = false;
-                };
-
-                const target = () => Math.min(cards.length - 1, Math.max(0, (pinTop - host.getBoundingClientRect().top) / step));
-                const update = () => {
-                  frame = 0;
-                  if (!on) return;
-                  // Ease toward the scroll position, so even a fast flick plays the swing slowly.
-                  const goal = target();
-                  shown += (goal - shown) * EASE;
-                  if (Math.abs(goal - shown) < 0.001) shown = goal;
-                  else frame = requestAnimationFrame(update);
-                  const p = shown;
+                const place = (animate = true) => {
+                  const cw = cards[0].offsetWidth;
+                  const x = (view.clientWidth - cw) / 2 - pos * (cw + GAP) + dragX;
+                  track.classList.toggle('no-anim', !animate);
+                  track.style.transform = `translateX(${x}px)`;
+                  // While dragging, cards grow/shrink and fade with the finger,
+                  // so the next card swells into focus as it slides in.
+                  const f = pos - dragX / (cw + GAP);
                   cards.forEach((c, i) => {
-                    const d = p - i;
-                    c.style.zIndex = String(100 - i);
-                    if (d > 0) {
-                      // Swinging off: alternate sides, tilt and fade as it goes.
-                      const k = Math.min(d, 1), side = i % 2 ? 1 : -1;
-                      c.style.transform = `translate(${side * k * 110}%, ${-k * 24}px) rotate(${side * k * 10}deg)`;
-                      c.style.opacity = String(1 - k);
-                    } else {
-                      // Waiting in the stack: lower and smaller the further back it is.
-                      const pos = -d;
-                      c.style.transform = `translateY(${pos * PEEK}px) scale(${1 - pos * SHRINK})`;
-                      c.style.opacity = String(Math.max(0, Math.min(1, 3 - pos)));
-                    }
-                    c.setAttribute('aria-hidden', Math.round(p) === i ? 'false' : 'true');
+                    if (dragging) {
+                      const d = Math.min(1, Math.abs(i - f));
+                      c.style.transform = `scale(${1 - 0.06 * d})`;
+                      c.style.opacity = String(1 - 0.5 * d);
+                    } else { c.style.transform = ''; c.style.opacity = ''; }
                   });
-                  const cur = Math.round(p);
-                  dots.forEach((d, i) => d.classList.toggle('is-on', i === cur));
                 };
-                const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
-
-                const layout = () => {
-                  if (on) disable();
-                  const tallest = Math.max(...cards.map((c) => c.offsetHeight));
-                  const stackH = tallest + PEEK * 2 + 40; // + room for the dots
-                  if (stackH > innerHeight - 140) return; // doesn't fit on screen: plain list
-                  cards.forEach((c) => { c.style.minHeight = tallest + 'px'; });
-                  enable();
-                  step = innerHeight * STEP;
-                  pinTop = Math.max(110, (innerHeight - stackH) / 2 + 30);
-                  pin.style.top = `${pinTop}px`;
-                  host.style.height = `${stackH + step * (cards.length - 1)}px`;
-                  shown = target();
-                  update();
+                const render = () => {
+                  cards.forEach((c, i) => {
+                    const on = i === pos;
+                    c.classList.toggle('is-active', on);
+                    c.setAttribute('aria-hidden', on ? 'false' : 'true');
+                    if (on) c.removeAttribute('inert'); else c.setAttribute('inert', '');
+                  });
+                  dots.forEach((d, i) => d.classList.toggle('is-on', i === pos));
+                  prevBtn.disabled = pos === 0;
+                  nextBtn.disabled = pos === cards.length - 1;
+                  place();
                 };
+                const go = (i) => { pos = Math.max(0, Math.min(cards.length - 1, i)); dragX = 0; render(); restart(); };
 
-                let resizeTimer = 0;
-                addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(layout, 150); });
-                addEventListener('scroll', queue, { passive: true });
-                if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-                layout();
+                // Auto-advance: slides to the next card every few seconds and
+                // loops back to the first after the last. Paused while the
+                // pointer or keyboard focus is inside, while dragging, when the
+                // tab is hidden or the carousel is off screen, and never runs
+                // with reduced motion.
+                const DELAY = 5000;
+                const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                let timer = 0, hover = false, focused = false, visible = false;
+                const stop = () => { clearTimeout(timer); timer = 0; };
+                function restart() {
+                  stop();
+                  if (reduce || hover || focused || dragging || !visible || document.hidden) return;
+                  timer = setTimeout(() => {
+                    pos = (pos + 1) % cards.length; dragX = 0; render(); restart();
+                  }, DELAY);
+                }
+                root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; stop(); } });
+                root.addEventListener('pointerleave', () => { hover = false; restart(); });
+                root.addEventListener('focusin', () => { focused = true; stop(); });
+                root.addEventListener('focusout', () => { focused = false; restart(); });
+                document.addEventListener('visibilitychange', restart);
+                if ('IntersectionObserver' in window) {
+                  new IntersectionObserver(([en]) => { visible = en.isIntersecting; restart(); }, { threshold: 0.5 }).observe(root);
+                } else { visible = true; }
+
+                prevBtn.addEventListener('click', () => go(pos - 1));
+                nextBtn.addEventListener('click', () => go(pos + 1));
+                root.addEventListener('keydown', (e) => {
+                  if (e.key === 'ArrowLeft') { e.preventDefault(); go(pos - 1); }
+                  if (e.key === 'ArrowRight') { e.preventDefault(); go(pos + 1); }
+                });
+                cards.forEach((c, i) => c.addEventListener('click', () => { if (!moved && i !== pos) go(i); }));
+
+                view.addEventListener('pointerdown', (e) => {
+                  if (e.pointerType === 'mouse' && e.button !== 0) return;
+                  dragging = true; stop(); moved = false; startX = lastX = e.clientX; lastT = e.timeStamp; vel = 0; dragX = 0;
+                  view.setPointerCapture(e.pointerId);
+                });
+                view.addEventListener('pointermove', (e) => {
+                  if (!dragging) return;
+                  let d = e.clientX - startX;
+                  // Rubber-band when pulling past the first or last card.
+                  if ((pos === 0 && d > 0) || (pos === cards.length - 1 && d < 0)) d *= 0.35;
+                  dragX = d;
+                  const dt = e.timeStamp - lastT;
+                  if (dt > 0) vel = (e.clientX - lastX) / dt;
+                  lastX = e.clientX; lastT = e.timeStamp;
+                  if (Math.abs(dragX) > 6) { moved = true; view.classList.add('is-drag'); }
+                  place(false);
+                });
+                const end = () => {
+                  if (!dragging) return;
+                  dragging = false; view.classList.remove('is-drag');
+                  const d = dragX, cw = cards[0].offsetWidth; dragX = 0;
+                  // A quick flick or a drag past a third of a card moves on.
+                  const fwd = d < -cw / 3 || vel < -0.5, back = d > cw / 3 || vel > 0.5;
+                  if (fwd && !back) go(pos + 1); else if (back && !fwd) go(pos - 1); else { render(); restart(); }
+                  setTimeout(() => { moved = false; }, 0);
+                };
+                view.addEventListener('dragstart', (e) => e.preventDefault());
+                view.addEventListener('pointerup', end);
+                view.addEventListener('pointercancel', end);
+
+                let t = 0;
+                addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => place(false), 100); });
+                if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => place(false));
+                render();
+                place(false);
               })();
             </script>
           </section>
