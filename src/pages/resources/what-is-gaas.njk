@@ -65,77 +65,125 @@ faqs:
 {# =====================================================
    HERO — Educational Resource, Website V2 system
    ===================================================== #}
-<section class="bg-white pt-28 md:pt-36 pb-10 md:pb-14 px-4 md:px-6">
-  <div class="mx-auto max-w-5xl">
-    <div class="max-w-4xl">
-      {# Breadcrumb #}
-      <nav class="mb-6" aria-label="Breadcrumb">
-        <ol class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-navy-400">
-          <li><a href="/resources/" class="transition-colors hover:text-[#5a9100]">Resources</a></li>
-          <li aria-hidden="true">/</li>
-          <li class="text-navy-900">Guide</li>
-        </ol>
-      </nav>
+<section class="relative overflow-x-clip bg-white px-4 pb-10 pt-32 md:px-6 md:pb-14 md:pt-40">
+  {# Same background as the Products / Solutions hero (catalog.njk, heroStyle
+     "glow"): plain white with a faint grid that fades out toward the bottom,
+     so the hero runs straight into the article below. #}
+  <div class="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(15,23,42,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.045)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,black_40%,transparent)]" aria-hidden="true"></div>
 
-      {# Badge #}
-      <span
-        class="mb-5 inline-flex items-center gap-2 rounded-full border border-[#76B900]/25 bg-[#76B900]/10 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-[#4a7a00]"
-        data-reveal
-      >
-        <span class="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#76B900]" aria-hidden="true"></span>
-        Complete Guide
-      </span>
+  <div class="relative mx-auto grid max-w-[1200px] items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
+    <div class="min-w-0">
+    {# Breadcrumb #}
+    <nav class="mb-5" aria-label="Breadcrumb">
+      <ol class="flex items-center gap-2 font-mono text-[12px] uppercase tracking-wider text-navy-400 sm:text-[13px]">
+        <li><a href="/resources/" class="transition-colors hover:text-[#5a9100]">Resources</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="text-navy-600">Guide</li>
+      </ol>
+    </nav>
 
-      {# H1 #}
-      <h1
-        class="mb-6 text-[34px] font-medium leading-[1.15] tracking-tight text-[#111827] sm:text-[42px] lg:text-[48px]"
-        data-reveal
-      >
-        What is GaaS? The Complete Guide to Agentic as a Service
-      </h1>
+    {# H1 #}
+    <h1 class="text-balance text-[36px] font-medium leading-[1.1] tracking-tight text-[#111827] sm:text-[46px] lg:text-[52px] lg:leading-[1.06]" data-reveal>
+      What is GaaS? The Complete Guide to <span class="text-[#5a8029]">Agentic as a Service</span>
+    </h1>
 
-      {# Subtitle #}
-      <p class="mb-6 max-w-2xl text-[18px] leading-relaxed text-navy-400 md:text-[19px]" data-reveal>
-        GaaS, short for Agentic as a Service, is a model where autonomous AI agents are delivered as a managed service and paid for by outcome. SaaS, by contrast, sells you software to operate yourself.
-      </p>
+    {# Subtitle #}
+    <p class="mt-5 max-w-[40rem] text-[18px] font-medium leading-relaxed text-[#6B7280] sm:text-[19px]" data-reveal>
+      GaaS, short for Agentic as a Service, is a model where autonomous AI agents are delivered as a managed service and paid for by outcome. SaaS, by contrast, sells you software to operate yourself.
+    </p>
 
-      {# Meta info #}
-      <div class="mb-8 flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-wider text-navy-300" data-reveal>
-        <span>Updated: April 2026</span>
-        <span aria-hidden="true">&bull;</span>
+    {# Start reading + meta. The date comes from lastUpdated, so it stays right. #}
+    <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-4" data-reveal>
+      <a href="#definition" class="inline-flex items-center gap-2 rounded-lg bg-[#76B900] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#6aa600] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900] focus-visible:ring-offset-2">
+        Start reading
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-6-6 6 6 6-6"/></svg>
+      </a>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-navy-500">
+        <span>Updated <time datetime="{{ lastUpdated }}">{{ lastUpdated | date("%B %d, %Y") }}</time></span>
+        <span class="text-navy-200" aria-hidden="true">&middot;</span>
         <span>12 min read</span>
-        <span aria-hidden="true">&bull;</span>
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-sky-300/40 bg-sky-100/60 px-2.5 py-1 text-sky-700">
-          <span class="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-sky-500" aria-hidden="true"></span>
-          Beginner-friendly
-        </span>
-      </div>
-
-      {# Quick navigation #}
-      <div class="rounded-2xl border border-white/60 bg-gradient-to-br from-sky-100/60 via-sky-50/25 to-white/50 p-6 shadow-subtle backdrop-blur-sm" data-reveal>
-        <p class="mb-4 font-mono text-[11px] font-medium uppercase tracking-wider text-navy-400">In this guide</p>
-        <div class="grid grid-cols-1 gap-x-6 gap-y-3 text-[14.5px] sm:grid-cols-2">
-          <a href="#definition" class="font-medium text-navy-900 transition-colors hover:text-[#5a9100]">What is GaaS?</a>
-          <a href="#how-it-works" class="font-medium text-navy-900 transition-colors hover:text-[#5a9100]">How GaaS Works</a>
-          <a href="#gaas-vs-saas" class="font-medium text-navy-900 transition-colors hover:text-[#5a9100]">GaaS vs SaaS Comparison</a>
-          <a href="#use-cases" class="font-medium text-navy-900 transition-colors hover:text-[#5a9100]">Real-World Use Cases</a>
-          <a href="#benefits" class="font-medium text-navy-900 transition-colors hover:text-[#5a9100]">Benefits of GaaS</a>
-          <a href="#getting-started" class="font-medium text-navy-900 transition-colors hover:text-[#5a9100]">Getting Started</a>
-        </div>
+        <span class="text-navy-200" aria-hidden="true">&middot;</span>
+        <span class="inline-flex items-center gap-1.5"><span class="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#76B900]" aria-hidden="true"></span>Beginner-friendly</span>
       </div>
     </div>
+
+    {# Small screens only: the sidebar drops below the article there, so the contents sit here, collapsed. #}
+    <details class="mt-6 w-full rounded-xl border border-navy-100/60 bg-white px-5 py-3 text-left lg:hidden">
+      <summary class="cursor-pointer font-mono text-[11px] font-medium uppercase tracking-wider text-navy-500">In this guide</summary>
+          <ol class="mt-3 pb-1">
+          <li><a href="#definition" class="flex gap-3 py-1.5 text-[14.5px] text-navy-900 hover:text-[#5a9100]"><span class="w-6 font-mono text-[12px] leading-6 text-navy-300">01</span>What is GaaS?</a></li>
+          <li><a href="#how-it-works" class="flex gap-3 py-1.5 text-[14.5px] text-navy-900 hover:text-[#5a9100]"><span class="w-6 font-mono text-[12px] leading-6 text-navy-300">02</span>How GaaS works</a></li>
+          <li><a href="#gaas-vs-saas" class="flex gap-3 py-1.5 text-[14.5px] text-navy-900 hover:text-[#5a9100]"><span class="w-6 font-mono text-[12px] leading-6 text-navy-300">03</span>GaaS vs SaaS comparison</a></li>
+          <li><a href="#use-cases" class="flex gap-3 py-1.5 text-[14.5px] text-navy-900 hover:text-[#5a9100]"><span class="w-6 font-mono text-[12px] leading-6 text-navy-300">04</span>Real-world use cases</a></li>
+          <li><a href="#benefits" class="flex gap-3 py-1.5 text-[14.5px] text-navy-900 hover:text-[#5a9100]"><span class="w-6 font-mono text-[12px] leading-6 text-navy-300">05</span>Benefits of GaaS</a></li>
+          <li><a href="#getting-started" class="flex gap-3 py-1.5 text-[14.5px] text-navy-900 hover:text-[#5a9100]"><span class="w-6 font-mono text-[12px] leading-6 text-navy-300">06</span>Getting started</a></li>
+          <li><a href="#compare-delivery-models" class="flex gap-3 py-1.5 text-[14.5px] text-navy-900 hover:text-[#5a9100]"><span class="w-6 font-mono text-[12px] leading-6 text-navy-300">07</span>Compare delivery models</a></li>
+          <li><a href="#faq" class="flex gap-3 py-1.5 text-[14.5px] text-navy-900 hover:text-[#5a9100]"><span class="w-6 font-mono text-[12px] leading-6 text-navy-300">08</span>FAQ</a></li>
+          </ol>
+    </details>
+    </div>
+
+    {# Agent run card (option 1, 2026-12-08): plays an agent working through a
+       goal from the use cases below, on a loop. Decorative: hidden from screen
+       readers; with reduced motion it shows every step done and stays still. #}
+    <div class="agent-card rounded-2xl border border-navy-100/60 bg-white shadow-[0_30px_60px_-30px_rgba(15,23,42,0.35)]" aria-hidden="true" data-reveal>
+      <div class="flex items-center justify-between border-b border-navy-100/60 px-5 py-3">
+        <span class="font-mono text-[12px] text-navy-400">agent &middot; run #2048</span>
+        <span class="rounded-full bg-[#f4faea] px-2.5 py-0.5 font-mono text-[11px] text-[#5a8029]" data-agent-status>running</span>
+      </div>
+      <div class="px-5 py-4">
+        <p class="font-mono text-[11px] uppercase tracking-wider text-navy-300">Goal</p>
+        <p class="mt-1 text-[16px] font-medium leading-snug text-[#111827]">&ldquo;Process all invoices and update the financial dashboard daily&rdquo;</p>
+      </div>
+      <div class="h-[3px] bg-navy-100/50"><div class="agent-bar h-full w-0 bg-[#76B900]" data-agent-bar></div></div>
+      <ul class="space-y-3.5 px-5 py-5 text-[15px] text-[#111827]">
+            <li class="agent-step flex items-center gap-3" data-agent-step><span class="agent-dot h-3 w-3 flex-shrink-0 rounded-full border-2 border-navy-200" aria-hidden="true"></span>Plan the steps</li>
+            <li class="agent-step flex items-center gap-3" data-agent-step><span class="agent-dot h-3 w-3 flex-shrink-0 rounded-full border-2 border-navy-200" aria-hidden="true"></span>Extract data from every invoice</li>
+            <li class="agent-step flex items-center gap-3" data-agent-step><span class="agent-dot h-3 w-3 flex-shrink-0 rounded-full border-2 border-navy-200" aria-hidden="true"></span>Update the financial dashboard</li>
+            <li class="agent-step flex items-center gap-3" data-agent-step><span class="agent-dot h-3 w-3 flex-shrink-0 rounded-full border-2 border-navy-200" aria-hidden="true"></span><span><b class="font-semibold">Outcome delivered</b> &middot; billed</span></li>
+      </ul>
+    </div>
   </div>
+  <style>
+    .agent-step { opacity: .35; transition: opacity .4s ease; }
+    .agent-step.is-on { opacity: 1; }
+    .agent-step .agent-dot { transition: background-color .4s ease, border-color .4s ease; }
+    .agent-step.is-on .agent-dot { background: #76B900; border-color: #76B900; }
+    .agent-bar { transition: width .6s ease; }
+  </style>
+  <script>
+    (function () {
+      var card = document.querySelector('.agent-card');
+      if (!card) return;
+      var steps = card.querySelectorAll('[data-agent-step]');
+      var bar = card.querySelector('[data-agent-bar]');
+      var status = card.querySelector('[data-agent-status]');
+      var n = steps.length, i = 0, timer = null;
+      function show(k) {
+        for (var j = 0; j < n; j++) steps[j].classList.toggle('is-on', j < k);
+        bar.style.width = (Math.min(k, n) / n * 100) + '%';
+        status.textContent = k >= n ? 'outcome delivered' : 'running';
+      }
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { show(n); return; }
+      function tick() { i = (i + 1) % (n + 2); show(i); }
+      // Only animate while the card is on screen.
+      new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting) { if (!timer) timer = setInterval(tick, 1100); }
+        else { clearInterval(timer); timer = null; }
+      }).observe(card);
+    })();
+  </script>
 </section>
 
 {# =====================================================
    MAIN CONTENT
    ===================================================== #}
 <section class="bg-white px-4 pb-16 pt-4 md:px-6 md:pb-20">
-  <div class="mx-auto max-w-5xl">
-    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+  <div class="mx-auto max-w-[1200px]">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-20">
 
       {# Main Content Column #}
-      <div class="lg:col-span-8">
+      <div class="min-w-0">
         <article class="max-w-none">
 
           {# SECTION: Definition #}
@@ -246,9 +294,10 @@ faqs:
             <div class="mb-8 overflow-hidden overflow-x-auto rounded-2xl border border-navy-100/40 shadow-subtle">
               <table class="w-full min-w-[640px] border-collapse">
                 <thead>
-                  <tr class="bg-navy-950 text-white">
-                    <th class="px-4 py-3 text-left font-mono text-[11px] font-medium uppercase tracking-wider">Aspect</th>
-                    <th class="bg-sky-900/40 px-4 py-3 text-left font-mono text-[11px] font-medium uppercase tracking-wider text-sky-100">SaaS</th>
+                  <tr>
+                    {# Each header cell its own color (2026-12-08): Aspect light grey like its column, SaaS dark navy, GaaS green. #}
+                    <th class="border-b border-navy-100/60 bg-navy-50 px-4 py-3 text-left font-mono text-[11px] font-medium uppercase tracking-wider text-navy-500">Aspect</th>
+                    <th class="bg-navy-950 px-4 py-3 text-left font-mono text-[11px] font-medium uppercase tracking-wider text-white">SaaS</th>
                     <th class="bg-[#76B900] px-4 py-3 text-left font-mono text-[11px] font-medium uppercase tracking-wider text-navy-950">GaaS</th>
                   </tr>
                 </thead>
@@ -321,108 +370,233 @@ faqs:
               GaaS applies wherever repetitive cognitive work exists. Here are concrete examples across industries:
             </p>
 
-            {# Use Case Cards #}
-            <div class="space-y-4" data-reveal-stagger>
-
-              {# Use Case 1: Software Development #}
-              <div class="rounded-2xl border border-white/60 bg-gradient-to-br from-sky-100/60 via-sky-50/25 to-white/50 p-6 shadow-subtle backdrop-blur-sm">
+            {# Use cases as a scroll-driven card stack (2026-12-08, same idea as the
+               Orca page). While you scroll past, the section pins and the top card
+               swings off to one side on its own, revealing the next. Dots show
+               progress and jump to a card. Without JavaScript, with reduced motion,
+               or when the stack would not fit on screen, it is a plain list. Every
+               card's text stays in the HTML. #}
+            <div class="uc-deck" data-uc-deck>
+              <div class="uc-list space-y-4" data-uc-list>
+              <article class="uc-card rounded-2xl border border-navy-100/60 bg-white p-6 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)] sm:p-7" data-uc-card>
                 <div class="flex items-start gap-4">
-                  <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-navy-50">
+                  <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-navy-100/60 bg-[#F8FAFC]">
                     <svg class="h-6 w-6 text-navy-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
                     </svg>
                   </div>
-                  <div>
-                    <h3 class="mb-2 text-[17px] font-medium text-[#111827]">Software Development</h3>
-                    <p class="mb-3 text-navy-400">GaaS agents handle code review, write unit tests, fix bugs, update documentation, and deploy to staging environments—all autonomously.</p>
-                    <div class="text-[14px]">
-                      <span class="font-medium text-[#111827]">Example outcome:</span>
-                      <span class="text-navy-400"> "Review this PR, run tests, fix any issues, and deploy to staging" &rarr; Agent delivers a tested, deployed feature.</span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <h3 class="mb-2 text-[18px] font-medium text-[#111827]">Software Development</h3>
+                      <span class="uc-count hidden flex-shrink-0 font-mono text-[11px] text-navy-300">01 / 05</span>
+                    </div>
+                    <p class="text-navy-400">GaaS agents handle code review, write unit tests, fix bugs, update documentation, and deploy to staging environments—all autonomously.</p>
+                    <div class="mt-4 flex items-start gap-2.5 rounded-lg border border-[#76B900]/20 bg-[#f4faea] px-3.5 py-2.5 text-[14px] leading-relaxed">
+                      <svg class="mt-[3px] h-4 w-4 flex-shrink-0 text-[#5a8029]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                      <p><span class="font-medium text-[#111827]">Example outcome:</span>
+                      <span class="text-[#3f525b]"> "Review this PR, run tests, fix any issues, and deploy to staging" &rarr; Agent delivers a tested, deployed feature.</span></p>
                     </div>
                   </div>
                 </div>
-              </div>
-
-              {# Use Case 2: Customer Service #}
-              <div class="rounded-2xl border border-white/60 bg-gradient-to-br from-sky-100/60 via-sky-50/25 to-white/50 p-6 shadow-subtle backdrop-blur-sm">
+              </article>
+              <article class="uc-card rounded-2xl border border-navy-100/60 bg-white p-6 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)] sm:p-7" data-uc-card>
                 <div class="flex items-start gap-4">
-                  <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-navy-50">
+                  <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-navy-100/60 bg-[#F8FAFC]">
                     <svg class="h-6 w-6 text-navy-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/>
                     </svg>
                   </div>
-                  <div>
-                    <h3 class="mb-2 text-[17px] font-medium text-[#111827]">Customer Service</h3>
-                    <p class="mb-3 text-navy-400">Agents resolve support tickets, answer customer questions, process refunds, update account information, and escalate complex issues to humans.</p>
-                    <div class="text-[14px]">
-                      <span class="font-medium text-[#111827]">Example outcome:</span>
-                      <span class="text-navy-400"> "Handle all Tier 1 support tickets" &rarr; 70% of tickets resolved without human involvement.</span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <h3 class="mb-2 text-[18px] font-medium text-[#111827]">Customer Service</h3>
+                      <span class="uc-count hidden flex-shrink-0 font-mono text-[11px] text-navy-300">02 / 05</span>
+                    </div>
+                    <p class="text-navy-400">Agents resolve support tickets, answer customer questions, process refunds, update account information, and escalate complex issues to humans.</p>
+                    <div class="mt-4 flex items-start gap-2.5 rounded-lg border border-[#76B900]/20 bg-[#f4faea] px-3.5 py-2.5 text-[14px] leading-relaxed">
+                      <svg class="mt-[3px] h-4 w-4 flex-shrink-0 text-[#5a8029]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                      <p><span class="font-medium text-[#111827]">Example outcome:</span>
+                      <span class="text-[#3f525b]"> "Handle all Tier 1 support tickets" &rarr; 70% of tickets resolved without human involvement.</span></p>
                     </div>
                   </div>
                 </div>
-              </div>
-
-              {# Use Case 3: Data Operations #}
-              <div class="rounded-2xl border border-white/60 bg-gradient-to-br from-sky-100/60 via-sky-50/25 to-white/50 p-6 shadow-subtle backdrop-blur-sm">
+              </article>
+              <article class="uc-card rounded-2xl border border-navy-100/60 bg-white p-6 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)] sm:p-7" data-uc-card>
                 <div class="flex items-start gap-4">
-                  <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-navy-50">
+                  <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-navy-100/60 bg-[#F8FAFC]">
                     <svg class="h-6 w-6 text-navy-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                     </svg>
                   </div>
-                  <div>
-                    <h3 class="mb-2 text-[17px] font-medium text-[#111827]">Data Operations</h3>
-                    <p class="mb-3 text-navy-400">Agents extract data from documents, clean and transform datasets, generate reports, update dashboards, and alert teams to anomalies.</p>
-                    <div class="text-[14px]">
-                      <span class="font-medium text-[#111827]">Example outcome:</span>
-                      <span class="text-navy-400"> "Process all invoices and update the financial dashboard daily" &rarr; Zero manual data entry.</span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <h3 class="mb-2 text-[18px] font-medium text-[#111827]">Data Operations</h3>
+                      <span class="uc-count hidden flex-shrink-0 font-mono text-[11px] text-navy-300">03 / 05</span>
+                    </div>
+                    <p class="text-navy-400">Agents extract data from documents, clean and transform datasets, generate reports, update dashboards, and alert teams to anomalies.</p>
+                    <div class="mt-4 flex items-start gap-2.5 rounded-lg border border-[#76B900]/20 bg-[#f4faea] px-3.5 py-2.5 text-[14px] leading-relaxed">
+                      <svg class="mt-[3px] h-4 w-4 flex-shrink-0 text-[#5a8029]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                      <p><span class="font-medium text-[#111827]">Example outcome:</span>
+                      <span class="text-[#3f525b]"> "Process all invoices and update the financial dashboard daily" &rarr; Zero manual data entry.</span></p>
                     </div>
                   </div>
                 </div>
-              </div>
-
-              {# Use Case 4: Sales & Marketing #}
-              <div class="rounded-2xl border border-white/60 bg-gradient-to-br from-sky-100/60 via-sky-50/25 to-white/50 p-6 shadow-subtle backdrop-blur-sm">
+              </article>
+              <article class="uc-card rounded-2xl border border-navy-100/60 bg-white p-6 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)] sm:p-7" data-uc-card>
                 <div class="flex items-start gap-4">
-                  <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-navy-50">
+                  <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-navy-100/60 bg-[#F8FAFC]">
                     <svg class="h-6 w-6 text-navy-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                     </svg>
                   </div>
-                  <div>
-                    <h3 class="mb-2 text-[17px] font-medium text-[#111827]">Sales & Marketing</h3>
-                    <p class="mb-3 text-navy-400">Agents research prospects, personalize outreach emails, qualify leads, update CRM records, and schedule follow-up tasks.</p>
-                    <div class="text-[14px]">
-                      <span class="font-medium text-[#111827]">Example outcome:</span>
-                      <span class="text-navy-400"> "Research and send personalized emails to 500 prospects" &rarr; Qualified meetings booked automatically.</span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <h3 class="mb-2 text-[18px] font-medium text-[#111827]">Sales & Marketing</h3>
+                      <span class="uc-count hidden flex-shrink-0 font-mono text-[11px] text-navy-300">04 / 05</span>
+                    </div>
+                    <p class="text-navy-400">Agents research prospects, personalize outreach emails, qualify leads, update CRM records, and schedule follow-up tasks.</p>
+                    <div class="mt-4 flex items-start gap-2.5 rounded-lg border border-[#76B900]/20 bg-[#f4faea] px-3.5 py-2.5 text-[14px] leading-relaxed">
+                      <svg class="mt-[3px] h-4 w-4 flex-shrink-0 text-[#5a8029]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                      <p><span class="font-medium text-[#111827]">Example outcome:</span>
+                      <span class="text-[#3f525b]"> "Research and send personalized emails to 500 prospects" &rarr; Qualified meetings booked automatically.</span></p>
                     </div>
                   </div>
                 </div>
-              </div>
-
-              {# Use Case 5: Legal & Compliance #}
-              <div class="rounded-2xl border border-white/60 bg-gradient-to-br from-sky-100/60 via-sky-50/25 to-white/50 p-6 shadow-subtle backdrop-blur-sm">
+              </article>
+              <article class="uc-card rounded-2xl border border-navy-100/60 bg-white p-6 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)] sm:p-7" data-uc-card>
                 <div class="flex items-start gap-4">
-                  <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-navy-50">
+                  <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-navy-100/60 bg-[#F8FAFC]">
                     <svg class="h-6 w-6 text-navy-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                     </svg>
                   </div>
-                  <div>
-                    <h3 class="mb-2 text-[17px] font-medium text-[#111827]">Legal & Compliance</h3>
-                    <p class="mb-3 text-navy-400">Agents review contracts, flag unusual clauses, check regulatory compliance, extract key terms, and prepare summary documents.</p>
-                    <div class="text-[14px]">
-                      <span class="font-medium text-[#111827]">Example outcome:</span>
-                      <span class="text-navy-400"> "Review all vendor contracts for liability clauses" &rarr; Risk summary delivered in hours, not weeks.</span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <h3 class="mb-2 text-[18px] font-medium text-[#111827]">Legal & Compliance</h3>
+                      <span class="uc-count hidden flex-shrink-0 font-mono text-[11px] text-navy-300">05 / 05</span>
+                    </div>
+                    <p class="text-navy-400">Agents review contracts, flag unusual clauses, check regulatory compliance, extract key terms, and prepare summary documents.</p>
+                    <div class="mt-4 flex items-start gap-2.5 rounded-lg border border-[#76B900]/20 bg-[#f4faea] px-3.5 py-2.5 text-[14px] leading-relaxed">
+                      <svg class="mt-[3px] h-4 w-4 flex-shrink-0 text-[#5a8029]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                      <p><span class="font-medium text-[#111827]">Example outcome:</span>
+                      <span class="text-[#3f525b]"> "Review all vendor contracts for liability clauses" &rarr; Risk summary delivered in hours, not weeks.</span></p>
                     </div>
                   </div>
                 </div>
+              </article>
               </div>
-
+              <div class="uc-nav mt-6 hidden items-center justify-center gap-1.5" data-uc-dots></div>
             </div>
+            <style>
+              .uc-pin { position: sticky; display: grid; }
+              .uc-pin > .uc-card { grid-area: 1 / 1; margin: 0 !important; will-change: transform, opacity; }
+              .uc-pin > .uc-nav { grid-area: 2 / 1; display: flex; }
+              .uc-deck.is-stack .uc-count { display: inline; }
+              .uc-dot { height: 6px; width: 6px; border-radius: 9999px; background: #cbd5e1; transition: width .3s, background-color .3s; }
+              .uc-dot.is-on { width: 20px; background: #76B900; }
+            </style>
+            <script>
+              (() => {
+                const deck = document.querySelector('[data-uc-deck]');
+                if (!deck || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                const host = deck.querySelector('[data-uc-list]');
+                const cards = [...deck.querySelectorAll('[data-uc-card]')];
+                const nav = deck.querySelector('[data-uc-dots]');
+                if (cards.length < 2) return;
+                const PEEK = 14;      // px each card behind peeks out below the one in front
+                const SHRINK = 0.04;  // scale lost per step back in the stack
+                const STEP = 1.0;     // screen heights of scrolling per card
+                const EASE = 0.06;    // how far the cards close the gap to the scroll each frame (lower = slower)
+                const pin = document.createElement('div');
+                pin.className = 'uc-pin';
+                let on = false, step = 0, pinTop = 0, frame = 0, shown = 0;
+
+                const dots = cards.map((_, i) => {
+                  const b = document.createElement('button');
+                  b.type = 'button'; b.className = 'uc-dot';
+                  b.setAttribute('aria-label', 'Show use case ' + (i + 1));
+                  b.addEventListener('click', () => {
+                    if (!on) { cards[i].scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+                    const y = host.getBoundingClientRect().top + scrollY - pinTop + i * step + 2;
+                    scrollTo({ top: y, behavior: 'smooth' });
+                  });
+                  nav.appendChild(b); return b;
+                });
+
+                const enable = () => {
+                  deck.classList.add('is-stack');
+                  host.appendChild(pin);
+                  cards.forEach((c) => pin.appendChild(c));
+                  pin.appendChild(nav);
+                  on = true;
+                };
+                const disable = () => {
+                  cards.forEach((c) => {
+                    host.insertBefore(c, pin);
+                    c.style.transform = c.style.opacity = c.style.zIndex = c.style.minHeight = '';
+                    c.removeAttribute('aria-hidden');
+                  });
+                  deck.appendChild(nav);
+                  pin.remove();
+                  deck.classList.remove('is-stack');
+                  host.style.height = '';
+                  on = false;
+                };
+
+                const target = () => Math.min(cards.length - 1, Math.max(0, (pinTop - host.getBoundingClientRect().top) / step));
+                const update = () => {
+                  frame = 0;
+                  if (!on) return;
+                  // Ease toward the scroll position, so even a fast flick plays the swing slowly.
+                  const goal = target();
+                  shown += (goal - shown) * EASE;
+                  if (Math.abs(goal - shown) < 0.001) shown = goal;
+                  else frame = requestAnimationFrame(update);
+                  const p = shown;
+                  cards.forEach((c, i) => {
+                    const d = p - i;
+                    c.style.zIndex = String(100 - i);
+                    if (d > 0) {
+                      // Swinging off: alternate sides, tilt and fade as it goes.
+                      const k = Math.min(d, 1), side = i % 2 ? 1 : -1;
+                      c.style.transform = `translate(${side * k * 110}%, ${-k * 24}px) rotate(${side * k * 10}deg)`;
+                      c.style.opacity = String(1 - k);
+                    } else {
+                      // Waiting in the stack: lower and smaller the further back it is.
+                      const pos = -d;
+                      c.style.transform = `translateY(${pos * PEEK}px) scale(${1 - pos * SHRINK})`;
+                      c.style.opacity = String(Math.max(0, Math.min(1, 3 - pos)));
+                    }
+                    c.setAttribute('aria-hidden', Math.round(p) === i ? 'false' : 'true');
+                  });
+                  const cur = Math.round(p);
+                  dots.forEach((d, i) => d.classList.toggle('is-on', i === cur));
+                };
+                const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
+
+                const layout = () => {
+                  if (on) disable();
+                  const tallest = Math.max(...cards.map((c) => c.offsetHeight));
+                  const stackH = tallest + PEEK * 2 + 40; // + room for the dots
+                  if (stackH > innerHeight - 140) return; // doesn't fit on screen: plain list
+                  cards.forEach((c) => { c.style.minHeight = tallest + 'px'; });
+                  enable();
+                  step = innerHeight * STEP;
+                  pinTop = Math.max(110, (innerHeight - stackH) / 2 + 30);
+                  pin.style.top = `${pinTop}px`;
+                  host.style.height = `${stackH + step * (cards.length - 1)}px`;
+                  shown = target();
+                  update();
+                };
+
+                let resizeTimer = 0;
+                addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(layout, 150); });
+                addEventListener('scroll', queue, { passive: true });
+                if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+                layout();
+              })();
+            </script>
           </section>
 
-          {# SECTION: Benefits of GaaS #}
           <section id="benefits" class="mb-16" data-reveal>
             <h2 class="mb-6 text-[26px] font-semibold leading-[1.2] tracking-tight text-[#111827] md:text-[30px]">
               Benefits of GaaS for Businesses
@@ -561,35 +735,108 @@ faqs:
               Questions to put to any GaaS or agentic-as-a-service provider, in writing:
             </p>
 
-            <div class="mb-8 space-y-3">
-              <div class="rounded-xl border border-white/60 bg-gradient-to-br from-sky-100/60 via-sky-50/25 to-white/50 p-4 backdrop-blur-sm">
-                <p class="mb-1 font-medium text-[#111827]">1. Agent or workflow?</p>
-                <p class="text-[14px] text-navy-400">Which decisions does the model make, and which follow fixed code paths? A fixed workflow is not wrong, but it should not be priced or described as autonomy.</p>
+            {# Provider questions — scroll stepper (2026-12-09). Replaces the
+               clamped "See more" cards. A rail on the left fills green as the
+               list scrolls past the middle of the viewport; the question at
+               that line becomes the active (white) card. Every answer is fully
+               visible in the HTML; without JS the list reads as a plain
+               numbered list. #}
+            <div class="mb-8"
+              x-data="{
+                active: -1, fill: 0,
+                update() {
+                  const steps = this.$el.querySelectorAll('[data-q-step]');
+                  const mid = window.innerHeight * 0.55;
+                  let a = -1;
+                  steps.forEach((el, i) => { if (el.getBoundingClientRect().top <= mid) a = i; });
+                  this.active = a;
+                  const first = steps[0].getBoundingClientRect().top + 36;
+                  const last = steps[steps.length - 1].getBoundingClientRect().top + 36;
+                  this.fill = Math.min(1, Math.max(0, (mid - first) / Math.max(1, last - first)));
+                }
+              }"
+              x-init="update()"
+              @scroll.window.passive="update()"
+              @resize.window.debounce.100ms="update()">
+              <div class="mb-5 flex items-center justify-between gap-4">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-navy-400">Provider checklist</span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-navy-400" aria-hidden="true"><span class="text-[#5a8029]" x-text="String(Math.max(active + 1, 0)).padStart(2, '0')">00</span> / 07</span>
               </div>
-              <div class="rounded-xl border border-white/60 bg-gradient-to-br from-sky-100/60 via-sky-50/25 to-white/50 p-4 backdrop-blur-sm">
-                <p class="mb-1 font-medium text-[#111827]">2. Does the task need an agent at all?</p>
-                <p class="text-[14px] text-navy-400">Ask the provider to explain why your process meets the criteria above rather than a rules-based approach.</p>
-              </div>
-              <div class="rounded-xl border border-white/60 bg-gradient-to-br from-sky-100/60 via-sky-50/25 to-white/50 p-4 backdrop-blur-sm">
-                <p class="mb-1 font-medium text-[#111827]">3. What happens on failure?</p>
-                <p class="text-[14px] text-navy-400">OpenAI's guide names exceeding failure thresholds and high-risk actions as triggers for human intervention. Ask what limits and approval gates exist, and who sets them.</p>
-              </div>
-              <div class="rounded-xl border border-white/60 bg-gradient-to-br from-sky-100/60 via-sky-50/25 to-white/50 p-4 backdrop-blur-sm">
-                <p class="mb-1 font-medium text-[#111827]">4. What access does the agent hold?</p>
-                <p class="text-[14px] text-navy-400">List the systems, credentials and data it can reach. NIST's AI Agent Standards Initiative includes agent security and identity as a research pillar, so expect a specific answer, not reassurance.</p>
-              </div>
-              <div class="rounded-xl border border-white/60 bg-gradient-to-br from-sky-100/60 via-sky-50/25 to-white/50 p-4 backdrop-blur-sm">
-                <p class="mb-1 font-medium text-[#111827]">5. How is performance shown?</p>
-                <p class="text-[14px] text-navy-400">Benchmark scores are not your workload. Ask for a pilot on your own tasks with agreed measures and visible logs.</p>
-              </div>
-              <div class="rounded-xl border border-white/60 bg-gradient-to-br from-sky-100/60 via-sky-50/25 to-white/50 p-4 backdrop-blur-sm">
-                <p class="mb-1 font-medium text-[#111827]">6. What exactly is billed?</p>
-                <p class="text-[14px] text-navy-400">Per seat, per usage or per outcome: ask how an outcome is defined, who decides it was delivered, and how failed attempts are handled. <a href="/blog/outcome-based-pricing-for-ai-agents-per-seat-per-task-per-outcome/" class="underline">Read the pricing guide</a>.</p>
-              </div>
-              <div class="rounded-xl border border-white/60 bg-gradient-to-br from-sky-100/60 via-sky-50/25 to-white/50 p-4 backdrop-blur-sm">
-                <p class="mb-1 font-medium text-[#111827]">7. How do you leave?</p>
-                <p class="text-[14px] text-navy-400">Ask what logs, data and configuration you can take with you.</p>
-              </div>
+              <ol x-ref="list" class="relative">
+                <span class="pointer-events-none absolute bottom-9 left-5 top-9 w-px -translate-x-1/2 bg-navy-100" aria-hidden="true">
+                  <span class="absolute inset-x-0 top-0 origin-top bg-[#76B900]" style="height:100%; transform: scaleY(0)" :style="`height:100%; transform: scaleY(${fill})`"></span>
+                </span>
+                <li class="relative pb-4 pl-14 last:pb-0" data-q-step>
+                  <span class="absolute left-0 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border font-mono text-[13px] transition-all duration-300"
+                    :class="active >= 0 ? 'border-[#76B900] bg-[#76B900] text-white shadow-[0_0_0_5px_rgba(118,185,0,0.15)]' : 'border-navy-200 bg-white text-navy-400'"
+                    aria-hidden="true">01</span>
+                  <div class="rounded-xl border px-5 py-4 transition-all duration-300"
+                    :class="active === 0 ? 'border-[#76B900]/40 bg-white shadow-[0_12px_32px_-18px_rgba(15,23,42,0.25)]' : 'border-transparent bg-transparent'">
+                    <h3 class="mb-1.5 text-[17px] font-medium leading-snug transition-colors duration-300" :class="active === 0 ? 'text-[#111827]' : 'text-navy-500'"><span class="sr-only">1. </span>Agent or workflow?</h3>
+                    <p class="text-[15px] leading-relaxed text-navy-400">Which decisions does the model make, and which follow fixed code paths? A fixed workflow is not wrong, but it should not be priced or described as autonomy.</p>
+                  </div>
+                </li>
+                <li class="relative pb-4 pl-14 last:pb-0" data-q-step>
+                  <span class="absolute left-0 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border font-mono text-[13px] transition-all duration-300"
+                    :class="active >= 1 ? 'border-[#76B900] bg-[#76B900] text-white shadow-[0_0_0_5px_rgba(118,185,0,0.15)]' : 'border-navy-200 bg-white text-navy-400'"
+                    aria-hidden="true">02</span>
+                  <div class="rounded-xl border px-5 py-4 transition-all duration-300"
+                    :class="active === 1 ? 'border-[#76B900]/40 bg-white shadow-[0_12px_32px_-18px_rgba(15,23,42,0.25)]' : 'border-transparent bg-transparent'">
+                    <h3 class="mb-1.5 text-[17px] font-medium leading-snug transition-colors duration-300" :class="active === 1 ? 'text-[#111827]' : 'text-navy-500'"><span class="sr-only">2. </span>Does the task need an agent at all?</h3>
+                    <p class="text-[15px] leading-relaxed text-navy-400">Ask the provider to explain why your process meets the criteria above rather than a rules-based approach.</p>
+                  </div>
+                </li>
+                <li class="relative pb-4 pl-14 last:pb-0" data-q-step>
+                  <span class="absolute left-0 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border font-mono text-[13px] transition-all duration-300"
+                    :class="active >= 2 ? 'border-[#76B900] bg-[#76B900] text-white shadow-[0_0_0_5px_rgba(118,185,0,0.15)]' : 'border-navy-200 bg-white text-navy-400'"
+                    aria-hidden="true">03</span>
+                  <div class="rounded-xl border px-5 py-4 transition-all duration-300"
+                    :class="active === 2 ? 'border-[#76B900]/40 bg-white shadow-[0_12px_32px_-18px_rgba(15,23,42,0.25)]' : 'border-transparent bg-transparent'">
+                    <h3 class="mb-1.5 text-[17px] font-medium leading-snug transition-colors duration-300" :class="active === 2 ? 'text-[#111827]' : 'text-navy-500'"><span class="sr-only">3. </span>What happens on failure?</h3>
+                    <p class="text-[15px] leading-relaxed text-navy-400">OpenAI's guide names exceeding failure thresholds and high-risk actions as triggers for human intervention. Ask what limits and approval gates exist, and who sets them.</p>
+                  </div>
+                </li>
+                <li class="relative pb-4 pl-14 last:pb-0" data-q-step>
+                  <span class="absolute left-0 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border font-mono text-[13px] transition-all duration-300"
+                    :class="active >= 3 ? 'border-[#76B900] bg-[#76B900] text-white shadow-[0_0_0_5px_rgba(118,185,0,0.15)]' : 'border-navy-200 bg-white text-navy-400'"
+                    aria-hidden="true">04</span>
+                  <div class="rounded-xl border px-5 py-4 transition-all duration-300"
+                    :class="active === 3 ? 'border-[#76B900]/40 bg-white shadow-[0_12px_32px_-18px_rgba(15,23,42,0.25)]' : 'border-transparent bg-transparent'">
+                    <h3 class="mb-1.5 text-[17px] font-medium leading-snug transition-colors duration-300" :class="active === 3 ? 'text-[#111827]' : 'text-navy-500'"><span class="sr-only">4. </span>What access does the agent hold?</h3>
+                    <p class="text-[15px] leading-relaxed text-navy-400">List the systems, credentials and data it can reach. NIST's AI Agent Standards Initiative includes agent security and identity as a research pillar, so expect a specific answer, not reassurance.</p>
+                  </div>
+                </li>
+                <li class="relative pb-4 pl-14 last:pb-0" data-q-step>
+                  <span class="absolute left-0 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border font-mono text-[13px] transition-all duration-300"
+                    :class="active >= 4 ? 'border-[#76B900] bg-[#76B900] text-white shadow-[0_0_0_5px_rgba(118,185,0,0.15)]' : 'border-navy-200 bg-white text-navy-400'"
+                    aria-hidden="true">05</span>
+                  <div class="rounded-xl border px-5 py-4 transition-all duration-300"
+                    :class="active === 4 ? 'border-[#76B900]/40 bg-white shadow-[0_12px_32px_-18px_rgba(15,23,42,0.25)]' : 'border-transparent bg-transparent'">
+                    <h3 class="mb-1.5 text-[17px] font-medium leading-snug transition-colors duration-300" :class="active === 4 ? 'text-[#111827]' : 'text-navy-500'"><span class="sr-only">5. </span>How is performance shown?</h3>
+                    <p class="text-[15px] leading-relaxed text-navy-400">Benchmark scores are not your workload. Ask for a pilot on your own tasks with agreed measures and visible logs.</p>
+                  </div>
+                </li>
+                <li class="relative pb-4 pl-14 last:pb-0" data-q-step>
+                  <span class="absolute left-0 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border font-mono text-[13px] transition-all duration-300"
+                    :class="active >= 5 ? 'border-[#76B900] bg-[#76B900] text-white shadow-[0_0_0_5px_rgba(118,185,0,0.15)]' : 'border-navy-200 bg-white text-navy-400'"
+                    aria-hidden="true">06</span>
+                  <div class="rounded-xl border px-5 py-4 transition-all duration-300"
+                    :class="active === 5 ? 'border-[#76B900]/40 bg-white shadow-[0_12px_32px_-18px_rgba(15,23,42,0.25)]' : 'border-transparent bg-transparent'">
+                    <h3 class="mb-1.5 text-[17px] font-medium leading-snug transition-colors duration-300" :class="active === 5 ? 'text-[#111827]' : 'text-navy-500'"><span class="sr-only">6. </span>What exactly is billed?</h3>
+                    <p class="text-[15px] leading-relaxed text-navy-400">Per seat, per usage or per outcome: ask how an outcome is defined, who decides it was delivered, and how failed attempts are handled. <a href="/blog/outcome-based-pricing-for-ai-agents-per-seat-per-task-per-outcome/" class="text-zunkiree-600 hover:underline">Read the pricing guide</a>.</p>
+                  </div>
+                </li>
+                <li class="relative pb-4 pl-14 last:pb-0" data-q-step>
+                  <span class="absolute left-0 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border font-mono text-[13px] transition-all duration-300"
+                    :class="active >= 6 ? 'border-[#76B900] bg-[#76B900] text-white shadow-[0_0_0_5px_rgba(118,185,0,0.15)]' : 'border-navy-200 bg-white text-navy-400'"
+                    aria-hidden="true">07</span>
+                  <div class="rounded-xl border px-5 py-4 transition-all duration-300"
+                    :class="active === 6 ? 'border-[#76B900]/40 bg-white shadow-[0_12px_32px_-18px_rgba(15,23,42,0.25)]' : 'border-transparent bg-transparent'">
+                    <h3 class="mb-1.5 text-[17px] font-medium leading-snug transition-colors duration-300" :class="active === 6 ? 'text-[#111827]' : 'text-navy-500'"><span class="sr-only">7. </span>How do you leave?</h3>
+                    <p class="text-[15px] leading-relaxed text-navy-400">Ask what logs, data and configuration you can take with you.</p>
+                  </div>
+                </li>
+              </ol>
             </div>
 
             <p class="mb-6 leading-relaxed text-navy-400">
@@ -606,16 +853,69 @@ faqs:
           </section>
 
           {# SECTION: FAQ — the grey card used on blog and resource pages (one of the two FAQ designs) #}
-          <section id="faq" class="mb-16">
-            <div class="mt-10 p-6 bg-gray-50 rounded-lg border border-gray-200 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]" data-reveal><h2 class="mt-10 mb-4 text-[22px] font-semibold leading-[36px] tracking-tight text-[#111827]">Frequently asked questions</h2><div class="space-y-6">{% for item in faqs %}<div><p class="mt-6 mb-2 text-[18px] font-medium leading-[1.625] text-[#4a636e]">{{ item.question }}</p><p class="my-6 text-[18px] leading-[1.625] text-[#4a636e]">{{ item.answer }}</p></div>{% endfor %}</div></div>
+          <section id="faq" class="mb-16" aria-labelledby="faq-heading">
+            {# FAQ — same design as the home page FAQ (homepage-v2.njk, 2026-12-08):
+               centered mono eyebrow and light heading, then divider-separated
+               questions with a round plus that turns into an x. Answers stay in
+               the HTML (x-show only hides them), matching the FAQPage schema. #}
+            <div class="mb-10 text-center" data-reveal>
+              <span class="mb-4 block font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF]">Support</span>
+              <h2 id="faq-heading" class="text-[28px] font-light leading-[1.2] tracking-tight text-[#111827] sm:text-[32px] lg:text-[36px]">Frequently asked questions</h2>
+            </div>
+            <div data-reveal x-data="{ activeIndex: null }">
+              <div class="divide-y divide-navy-100">
+                {% for item in faqs %}
+                <div class="py-3">
+                  <h3>
+                  <button type="button"
+                    @click="activeIndex = (activeIndex === {{ loop.index }}) ? null : {{ loop.index }}"
+                    class="group flex w-full items-center justify-between gap-4 py-2 text-left"
+                    :aria-expanded="activeIndex === {{ loop.index }} ? 'true' : 'false'" aria-expanded="false"
+                    aria-controls="guide-faq-answer-{{ loop.index }}">
+                    <span class="text-[16px] font-medium leading-snug text-[#111827] transition-colors group-hover:text-navy-600 sm:text-[17px]">{{ item.question }}</span>
+                    <span class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-navy-200 text-navy-500 transition-transform duration-200" :class="activeIndex === {{ loop.index }} ? 'rotate-45' : ''">
+                      <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    </span>
+                  </button>
+                  </h3>
+                  <div id="guide-faq-answer-{{ loop.index }}" x-show="activeIndex === {{ loop.index }}" x-cloak
+                    x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+                    x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2"
+                    class="overflow-hidden">
+                    <p class="pt-3 pr-10 text-[14px] leading-relaxed text-[#6B7280] sm:text-[15px]">{{ item.answer }}</p>
+                  </div>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
           </section>
 
         </article>
       </div>
 
       {# Sidebar Column #}
-      <aside class="lg:col-span-4">
+      {# Sidebar: the contents list and the quick reference stay in view while
+         reading (sticky inside the flex-1 wrapper, which ends where Related
+         Resources begins, so they never overlap it); Related Resources and
+         the CTA follow at the end of the article. #}
+      <aside class="flex flex-col gap-6 ">
+        <div class="lg:flex-1">
         <div class="space-y-6 lg:sticky lg:top-24">
+
+          {# In this guide — every section, current one highlighted #}
+          <nav class="hidden rounded-2xl border border-navy-100/60 bg-white p-6 shadow-subtle lg:block" aria-label="In this guide">
+            <p class="mb-3 font-mono text-[11px] font-medium uppercase tracking-wider text-navy-400">In this guide</p>
+            <ol>
+              <li><a href="#definition" data-toc-link class="toc-link flex gap-3 rounded-md py-1.5 text-[14px] leading-snug text-navy-700 transition-colors hover:text-[#111827]"><span class="w-6 flex-shrink-0 font-mono text-[12px] leading-5 text-navy-300">01</span><span>What is GaaS?</span></a></li>
+              <li><a href="#how-it-works" data-toc-link class="toc-link flex gap-3 rounded-md py-1.5 text-[14px] leading-snug text-navy-700 transition-colors hover:text-[#111827]"><span class="w-6 flex-shrink-0 font-mono text-[12px] leading-5 text-navy-300">02</span><span>How GaaS works</span></a></li>
+              <li><a href="#gaas-vs-saas" data-toc-link class="toc-link flex gap-3 rounded-md py-1.5 text-[14px] leading-snug text-navy-700 transition-colors hover:text-[#111827]"><span class="w-6 flex-shrink-0 font-mono text-[12px] leading-5 text-navy-300">03</span><span>GaaS vs SaaS comparison</span></a></li>
+              <li><a href="#use-cases" data-toc-link class="toc-link flex gap-3 rounded-md py-1.5 text-[14px] leading-snug text-navy-700 transition-colors hover:text-[#111827]"><span class="w-6 flex-shrink-0 font-mono text-[12px] leading-5 text-navy-300">04</span><span>Real-world use cases</span></a></li>
+              <li><a href="#benefits" data-toc-link class="toc-link flex gap-3 rounded-md py-1.5 text-[14px] leading-snug text-navy-700 transition-colors hover:text-[#111827]"><span class="w-6 flex-shrink-0 font-mono text-[12px] leading-5 text-navy-300">05</span><span>Benefits of GaaS</span></a></li>
+              <li><a href="#getting-started" data-toc-link class="toc-link flex gap-3 rounded-md py-1.5 text-[14px] leading-snug text-navy-700 transition-colors hover:text-[#111827]"><span class="w-6 flex-shrink-0 font-mono text-[12px] leading-5 text-navy-300">06</span><span>Getting started</span></a></li>
+              <li><a href="#compare-delivery-models" data-toc-link class="toc-link flex gap-3 rounded-md py-1.5 text-[14px] leading-snug text-navy-700 transition-colors hover:text-[#111827]"><span class="w-6 flex-shrink-0 font-mono text-[12px] leading-5 text-navy-300">07</span><span>Compare delivery models</span></a></li>
+              <li><a href="#faq" data-toc-link class="toc-link flex gap-3 rounded-md py-1.5 text-[14px] leading-snug text-navy-700 transition-colors hover:text-[#111827]"><span class="w-6 flex-shrink-0 font-mono text-[12px] leading-5 text-navy-300">08</span><span>FAQ</span></a></li>
+            </ol>
+          </nav>
 
           {# GaaS Quick Reference Card #}
           <div class="relative overflow-hidden rounded-2xl bg-navy-950 p-6 text-white" data-reveal style="box-shadow: 0 30px 50px -25px rgba(15, 23, 42, 0.45);">
@@ -647,6 +947,10 @@ faqs:
             </dl>
           </div>
 
+        </div>
+        </div>
+
+        <div class="space-y-6">
           {# Related Resources #}
           <div class="rounded-2xl border border-white/60 bg-gradient-to-br from-sky-100/60 via-sky-50/25 to-white/50 p-6 shadow-subtle backdrop-blur-sm" data-reveal>
             <h3 class="mb-4 font-mono text-[11px] font-medium uppercase tracking-wider text-navy-400">Related Resources</h3>
@@ -698,6 +1002,33 @@ faqs:
 
         </div>
       </aside>
+      <style>
+        .toc-link.is-active { color: #111827; font-weight: 600; }
+        .toc-link.is-active span:first-child { color: #76B900; }
+      </style>
+      <script>
+        (() => {
+          const links = [...document.querySelectorAll('[data-toc-link]')];
+          const targets = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+          if (!targets.length || !('IntersectionObserver' in window)) return;
+          const setActive = (id) => links.forEach((a) => {
+            const on = a.getAttribute('href') === '#' + id;
+            a.classList.toggle('is-active', on);
+            if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+          });
+          // The active section is the last one whose top has passed ~30% down the screen.
+          const pick = () => {
+            const line = innerHeight * 0.3;
+            let current = targets[0];
+            targets.forEach((t) => { if (t.getBoundingClientRect().top <= line) current = t; });
+            setActive(current.id);
+          };
+          const io = new IntersectionObserver(pick, { rootMargin: '0px 0px -70% 0px' });
+          targets.forEach((t) => io.observe(t));
+          addEventListener('scroll', () => requestAnimationFrame(pick), { passive: true });
+          pick();
+        })();
+      </script>
 
     </div>
   </div>
