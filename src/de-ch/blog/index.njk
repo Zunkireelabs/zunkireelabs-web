@@ -20,3 +20,5 @@ permalink: "{{ '/de-ch/blog/' if pagination.pageNumber == 0 else '/de-ch/blog/pa
    post (Eleventy emits no pages for an empty collection), so an empty
    locale never publishes an empty index. Markup lives in the shared partial. #}
 {% include "partials/blog-index-locale.njk" %}
+
+<!-- SEOAI:SCHEMA:START --><script type="application/ld+json">{"@type":"Article","@context":"https://schema.org","headline":"Blog | KI- und Technologie-Einblicke von Zunkiree Labs (CH)","publisher":{"name":"Zunkiree Labs","@type":"Organization"},"inLanguage":"de","description":"Praxisnahe Einblicke zu KI-Entwicklung und produktionsreifer KI-Infrastruktur. Vom Team von Zunkiree Labs.","datePublished":"2026-12-09"}</script><!-- SEOAI:SCHEMA:END -->

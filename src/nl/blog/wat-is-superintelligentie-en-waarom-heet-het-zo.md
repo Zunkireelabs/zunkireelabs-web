@@ -90,3 +90,9 @@ Lees ons overzicht van [AI-trends en voorspellingen voor 2026](/blog/ai-trends-a
 - Nick Bostrom, *Superintelligence: Paths, Dangers, Strategies*, Oxford University Press, 2014
 
 </div>
+<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
+  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/nl/blog/wat-is-machine-learning-hoe-het-werkt-en-waar-het-wordt-gebruikt/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">Wat is machine learning?</a></li>
+  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/blog/what-is-deep-learning-neural-networks-explained/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">What Is Deep Learning?</a></li>
+  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/blog/gemini-4-argon-how-to-read-a-frontier-model-release/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">Gemini 4 Argon Release Date</a></li>
+  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/blog/enterprise-ai-anthropic-openai-google-who-is-winning/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">Anthropic, OpenAI, Google in Enterprise</a></li>
+</ul><!-- SEOAI:INTERNALLINKS:END -->

@@ -1,7 +1,8 @@
 ---
 templateEngineOverride: "njk, md"
 title: "Superintelligenz: Bedeutung, Herkunft und Unterschied zu AGI"
-description: "Was ist Superintelligenz? Bedeutung, Herkunft und Unterschied zu AGI einfach erklärt, plus warum der Begriff für Unternehmen mit KI-Einsatz wichtig ist."
+seoTitle: "Superintelligenz einfach erklärt: Bedeutung und Herkunft" # SEOAI:TITLE
+description: "Superintelligenz ist eine hypothetische KI, die Menschen in nahezu allen Bereichen weit überlegen wäre. Erfahren Sie mehr über Herkunft und Bedeutung für Unternehmen mit KI-Einsatz." # SEOAI:METADESCRIPTION
 date: "2026-10-02"
 featuredImage: "/assets/images/blog/was-ist-superintelligenz-und-warum-heisst-sie-so.svg"
 featuredImageAlt: "Abstrakter Farbverlauf als Hintergrund"
