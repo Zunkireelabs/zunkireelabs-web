@@ -1,0 +1,233 @@
+{# Four-step contact wizard (email → name → phone/country → request). Swaps content in place, no page reload. Used by /contact/ and /contact/details/. Posts to /api/submit-lead?form=contact #}
+        <div class="relative flex flex-col bg-white p-5 sm:min-h-[431px]"
+            x-data="{
+              fullName: '',
+              workEmail: '',
+              step: 0,
+              stepError: false,
+              website: '',
+              countryCodes: {{ countryCodes | dump }},
+              phoneCode: '+977',
+              phoneCountryName: 'Nepal',
+              phoneFlag: '🇳🇵',
+              phone: '',
+              country: '',
+              connect: '',
+              message: '',
+              optIn: false,
+              submitting: false,
+              submitted: false,
+              error: false,
+              firstName() { return this.fullName.trim().split(/\s+/)[0] || ''; },
+              lastName() { return this.fullName.trim().split(/\s+/).slice(1).join(' '); },
+              validEmail() { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.workEmail.trim()); },
+              init() {
+                /* ?email=... (agents, shared links) skips straight to the name step */
+                try { const q = new URLSearchParams(location.search).get('email'); if (q) { this.workEmail = q.trim(); if (this.validEmail()) this.step = 1; } } catch (e) {}
+              },
+              next() {
+                this.stepError = false;
+                if (this.step === 0 && !this.validEmail()) { this.stepError = true; return; }
+                if (this.step === 1 && !this.fullName.trim()) { this.stepError = true; return; }
+                if (this.step === 2 && this.phone.replace(/\D/g, '').length < 6) { this.stepError = true; return; }
+                if (this.step < 3) { this.step++; this.$nextTick(() => { const f = [...this.$refs['step' + this.step].querySelectorAll('input:not([type=hidden]), textarea')].find(e => e.offsetParent); if (f) f.focus(); }); }
+              },
+              back() { this.stepError = false; if (this.step > 0) this.step--; },
+              async submitContactForm() {
+                if (this.step < 3) { this.next(); return; }
+                if (!this.connect) { this.stepError = true; return; }
+                if (this.website) { this.submitted = true; return; }
+                this.submitting = true;
+                this.error = false;
+                try {
+                  const res = await fetch('/api/submit-lead?form=contact', {
+                    method: 'POST',
+                    headers: {
+                      'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                      first_name: this.firstName(),
+                      last_name: this.lastName() || '-',
+                      email: this.workEmail.trim(),
+                      phone: this.phone.trim() ? (this.phoneCode + ' ' + this.phone.trim()) : null,
+                      country: this.country.trim() || null,
+                      how_would_you_like_to_connect_with_us: this.connect,
+                      what_can_we_help_you_with: this.message.trim() || null,
+                      opt_in_for_marketing_communication: this.optIn
+                    })
+                  });
+                  if (!res.ok) throw new Error('Submit failed: ' + res.status);
+                  this.submitted = true;
+                } catch (err) {
+                  console.error('[contact form] submit error', err);
+                  this.error = true;
+                } finally {
+                  this.submitting = false;
+                }
+              }
+            }"
+          >
+            {# Success state #}
+            <div x-show="submitted" x-cloak class="my-auto py-10 text-center">
+              <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#F0F5E8] text-[#5a9100]">
+                <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <h3 class="text-[18px] font-medium text-[#111827]">Thanks for reaching out</h3>
+              <p class="mt-1.5 text-[14px] leading-relaxed text-[#6B7280]">A Zunkiree Labs team member will get back to you shortly.</p>
+            </div>
+
+            {# Form #}
+            <form x-show="!submitted" @submit.prevent="submitContactForm()" novalidate class="flex flex-1 flex-col">
+              {# Progress + locked email #}
+              <div class="mb-5">
+                <div class="flex min-h-[20px] items-center justify-end gap-3">
+                  <p class="sr-only" aria-live="polite">Step <span x-text="step + 1"></span> of 4</p>
+                  <p x-show="step > 0" x-cloak class="truncate text-[13px] text-[#6B7280]"><span x-text="workEmail"></span> · <button type="button" @click="stepError = false; step = 0" class="font-medium text-[#5a9100] underline underline-offset-2">Change email</button></p>
+                </div>
+                <div class="mt-3 flex gap-1.5" aria-hidden="true">
+                  <template x-for="i in 4"><span class="h-1 flex-1 rounded-full" :class="step + 1 >= i ? 'bg-[#76B900]' : 'bg-[#E5E7EB]'"></span></template>
+                </div>
+              </div>
+
+              <div class="flex flex-1 flex-col py-2">
+              <div class="flex flex-1 flex-col justify-center">
+              <div x-show="step === 0" x-ref="step0" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+                <h3 class="mb-2 text-[24px] font-medium leading-tight tracking-tight text-[#111827]">First, what's your email?</h3>
+                <p class="mb-5 text-[15px] leading-relaxed text-[#6B7280]" x-text="validEmail() ? 'Lovely, thanks! Hit continue and we\'ll ask your name next.' : 'We\'ll use it to reply to you.'">We'll use it to reply to you.</p>
+                <div class="mx-auto w-full max-w-[380px]">
+                <label for="contact_email" class="mb-1.5 block font-mono text-[13px] font-semibold uppercase tracking-wider text-navy-900">Work Email <span class="text-red-500">*</span></label>
+                <input type="email" id="contact_email" name="email" x-model="workEmail" required autocomplete="email" inputmode="email" placeholder="you@company.com"
+                  class="w-full rounded-xl border border-transparent bg-[#F3F6F9] px-4 py-3 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:bg-white focus:ring-2 focus:ring-[#76B900]/25">
+                </div>
+              </div>
+              <div x-show="step === 1" x-ref="step1" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+                <h3 class="mb-5 text-[24px] font-medium leading-tight tracking-tight text-[#111827]">Great! What's your name?</h3>
+                <div class="mx-auto w-full max-w-[380px]">
+              <div>
+                <label for="full_name" class="mb-1.5 block font-mono text-[13px] font-semibold uppercase tracking-wider text-navy-900">Name <span class="text-red-500">*</span></label>
+                <input type="text" id="full_name" name="name" x-model="fullName" required autocomplete="name" placeholder="Your name"
+                  class="w-full rounded-xl border border-transparent bg-[#F3F6F9] px-4 py-3 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:bg-white focus:ring-2 focus:ring-[#76B900]/25">
+              </div>
+              </div>
+                </div>
+              </div>
+
+              <div x-show="step === 2" x-ref="step2" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+                <h3 class="mb-5 text-[24px] font-medium leading-tight tracking-tight text-[#111827]" x-text="'Nice to meet you, ' + firstName() + '. How can we reach you?'">How can we reach you?</h3>
+                <div class="mx-auto w-full max-w-[380px]">
+              <div class="mt-5">
+                <div>
+                  <label for="phone" class="mb-1.5 block font-mono text-[13px] font-semibold uppercase tracking-wider text-navy-900">Phone <span class="text-red-500">*</span></label>
+                  <div class="flex gap-2">
+                    {# Searchable country-code picker — matches the same UX
+                       EdgeX's own native form uses for this field
+                       (edgex.zunkireelabs.com/form/zunkireelabs-crm/contact-us),
+                       not an invented pattern. #}
+                    <div class="relative" x-data="{ codeOpen: false, codeSearch: '' }" @click.outside="codeOpen = false">
+                      <button type="button" @click="codeOpen = !codeOpen"
+                        class="flex w-[92px] flex-shrink-0 items-center justify-between gap-1 rounded-xl border border-transparent bg-[#F3F6F9] px-3 py-3 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:bg-white focus:ring-2 focus:ring-[#76B900]/25">
+                        <span class="flex items-center gap-1">
+                          <span x-text="phoneFlag"></span>
+                          <span x-text="phoneCode"></span>
+                        </span>
+                        <svg class="h-3 w-3 flex-shrink-0 text-navy-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 9l6 6 6-6"></path>
+                        </svg>
+                      </button>
+                      <div x-show="codeOpen" x-cloak x-transition
+                        class="absolute z-20 mt-1 w-72 overflow-hidden rounded-md border border-navy-100 bg-white shadow-lg">
+                        <div class="border-b border-navy-100 p-2">
+                          <input type="text" x-model="codeSearch" placeholder="Search country…"
+                            class="w-full rounded border border-navy-100/60 px-2 py-1.5 text-[13px] outline-none focus:border-[#76B900]">
+                        </div>
+                        <div class="country-scroll max-h-64 overflow-y-auto overscroll-contain py-1" data-lenis-prevent>
+                          <button type="button" x-show="!codeSearch" @click="codeOpen = false"
+                            class="flex w-full items-center gap-2 bg-[#F0F5E8] px-3 py-2.5 text-left text-[13px] font-medium text-[#111827]">
+                            <span x-text="phoneFlag"></span>
+                            <span x-text="phoneCountryName + ' (' + phoneCode + ')'"></span>
+                          </button>
+                          <template x-for="c in countryCodes.filter(c => c.name !== phoneCountryName && (c.name.toLowerCase().includes(codeSearch.toLowerCase()) || c.code.includes(codeSearch)))" :key="c.name">
+                            <button type="button" @click="phoneCode = c.code; phoneCountryName = c.name; phoneFlag = c.flag; codeOpen = false; codeSearch = ''"
+                              class="flex w-full items-center gap-2 px-3 py-2.5 text-left text-[13px] text-[#111827] transition-colors hover:bg-navy-50">
+                              <span x-text="c.flag"></span>
+                              <span x-text="c.name + ' (' + c.code + ')'"></span>
+                            </button>
+                          </template>
+                        </div>
+                      </div>
+                    </div>
+                    <input type="tel" id="phone" name="phone" x-model="phone" placeholder="98XXXXXXXX"
+                      class="w-full rounded-xl border border-transparent bg-[#F3F6F9] px-4 py-3 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:bg-white focus:ring-2 focus:ring-[#76B900]/25">
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-5">
+                <label for="country" class="mb-1.5 block font-mono text-[13px] font-semibold uppercase tracking-wider text-navy-900">Country <span class="font-sans text-[12px] font-normal normal-case tracking-normal text-[#9CA3AF]">(optional)</span></label>
+                <input type="text" id="country" name="country" x-model="country" autocomplete="country-name"
+                  class="w-full rounded-xl border border-transparent bg-[#F3F6F9] px-4 py-3 text-[14px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:bg-white focus:ring-2 focus:ring-[#76B900]/25">
+              </div>
+                </div>
+              </div>
+
+              <div x-show="step === 3" x-ref="step3" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+                <h3 class="mb-5 text-[24px] font-medium leading-tight tracking-tight text-[#111827]" x-text="'Almost done, ' + firstName() + '. How can we help?'">How can we help?</h3>
+                <div class="mx-auto w-full max-w-[380px]">
+              <fieldset>
+                <legend class="sr-only">How would you like to connect with us? (required)</legend>
+                <div class="grid grid-cols-2 gap-2" role="radiogroup">
+                  {% for option in ["Talk to AI Expert", "Book a Demo", "Partnership", "General Inquiry"] %}
+                  <label class="block cursor-pointer">
+                    <input type="radio" name="how_would_you_like_to_connect_with_us" value="{{ option }}" x-model="connect" required class="peer sr-only">
+                    <span class="flex w-full items-center justify-center rounded-full border border-navy-100 bg-white px-4 py-1.5 text-[14px] text-[#111827] transition-colors hover:border-[#76B900]/60 peer-checked:border-[#76B900] peer-checked:bg-[#F0F5E8] peer-checked:font-medium peer-focus-visible:ring-2 peer-focus-visible:ring-[#76B900]/40">{{ option }}</span>
+                  </label>
+                  {% endfor %}
+                </div>
+              </fieldset>
+
+              <div class="mt-4">
+                <label for="message" class="sr-only">What can we help you with?</label>
+                <textarea id="message" name="what_can_we_help_you_with" x-model="message" rows="2" placeholder="Tell us a little about what you need (optional)"
+                  @input="$el.style.height = 'auto'; $el.style.height = Math.min($el.scrollHeight, 150) + 'px'"
+                  class="w-full resize-none rounded-xl border border-transparent bg-[#F3F6F9] px-4 py-3 text-[14px] text-[#111827] outline-none transition-colors placeholder:text-[#9CA3AF] focus:border-[#76B900] focus:bg-white focus:ring-2 focus:ring-[#76B900]/25"></textarea>
+              </div>
+
+              <label class="mt-4 flex items-start gap-2.5 text-[13px] leading-relaxed text-[#6B7280]">
+                <input type="checkbox" id="opt_in_for_marketing_communication" x-model="optIn" class="mt-0.5 h-4 w-4 flex-shrink-0 rounded border-navy-200 text-[#76B900] focus:ring-[#76B900]/30">
+                Opt in to marketing updates from Zunkiree Labs.
+              </label>
+                </div>
+              </div>
+
+              </div>
+
+              {# Honeypot: hidden from people, bots fill it #}
+              <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+                <label for="website">Leave this empty</label>
+                <input type="text" id="website" name="website" x-model="website" tabindex="-1" autocomplete="off">
+              </div>
+              <p x-show="error" x-cloak class="mt-4 text-[13px] font-medium text-red-600">
+                Something went wrong submitting your message. Please try again or email us directly.
+              </p>
+              <p x-show="stepError" x-cloak class="mt-4 text-[13px] font-medium text-red-600" x-text="step === 0 ? 'Please enter a valid email address.' : step === 1 ? 'Please enter your name.' : step === 2 ? 'Please enter a valid phone number.' : 'Please choose how you would like to connect.'"></p>
+
+              <div class="mt-auto flex items-center gap-3 pt-5">
+                <button type="button" x-show="step > 0" x-cloak @click="back()" class="rounded-xl border border-navy-100 bg-white px-5 py-2.5 text-[14px] font-medium text-[#111827] transition-colors hover:border-[#76B900]/50">Back</button>
+                <button type="button" x-show="step < 3" @click="next()" class="ml-auto flex items-center justify-center gap-2 rounded-xl bg-[#76B900] px-5 py-2.5 text-[14px] font-medium text-white shadow-[0_10px_24px_-12px_rgba(118,185,0,0.7)] transition-colors hover:bg-[#5a9100]">Continue<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></button>
+              <button type="submit" x-show="step === 3" x-cloak :disabled="submitting"
+                class="ml-auto flex w-auto items-center justify-center gap-2 rounded-xl bg-[#76B900] px-5 py-2.5 text-[14px] font-medium text-white shadow-[0_10px_24px_-12px_rgba(118,185,0,0.7)] transition-colors hover:bg-[#5a9100] disabled:cursor-not-allowed disabled:opacity-60">
+                <span x-show="!submitting" class="inline-flex items-center gap-2">Submit<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span>
+                <span x-show="submitting" class="flex items-center gap-2">
+                  <svg class="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                  Submitting…
+                </span>
+              </button>
+              </div>
+              </div>
+            </form>
+        </div>

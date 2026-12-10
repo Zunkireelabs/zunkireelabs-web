@@ -13,6 +13,10 @@ Leading AI company in Nepal building production-grade AI systems, RAG pipelines,
 - [Understanding Agentic as a Service (GaaS) Solutions](https://zunkireelabs.com/agentic-as-a-service/): What Agentic as a Service (GaaS) is, how it differs from SaaS, Cost-per-Outcome pricing, and the technical infrastructure behind Zunkiree Labs' GaaS platform.
 - [Global AI & Software Delivery](https://zunkireelabs.com/global-delivery/): How Zunkiree Labs delivers AI development, custom software, and AEO/SEO work to clients globally, including the US, UK, India, Australia, Canada, Switzerland, and the Netherlands.
 
+## Contact
+- [Contact Zunkiree Labs](https://zunkireelabs.com/contact/): Step 1 of 4 (email). It continues to https://zunkireelabs.com/contact/details/?email=you@example.com, a three-step form: name, then phone/city/country, then what you need help with.
+- [Contact API (OpenAPI)](https://zunkireelabs.com/.well-known/openapi.yaml): Agents can submit an inquiry directly with POST https://zunkireelabs.com/api/submit-lead?form=contact. A person at Zunkiree Labs reviews every inquiry; identify yourself as an agent in the message.
+
 ## Solutions
 - [AEO & SEO: AI Search and Classic SEO | Zunkiree Labs](https://zunkireelabs.com/solutions/aeo-seo/): Get found by Google and AI systems like ChatGPT, Perplexity, and AI Overviews. Search optimization for the AI era. 3x AI citation rates with AEO.
 - [AI Customer Experience and Support | Zunkiree Labs](https://zunkireelabs.com/solutions/ai-customer-experience/): Transform customer support with AI that resolves inquiries instantly. Reduce support tickets by 40% while improving satisfaction scores. 24/7 intelligent automation.
