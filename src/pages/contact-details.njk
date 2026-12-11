@@ -54,11 +54,13 @@ excludeFromSitemap: true
 <section class="px-4 pb-10 sm:px-6 lg:px-8" aria-labelledby="contact-form-heading">
   <div class="mx-auto max-w-[1100px]">
     <h2 id="contact-form-heading" class="sr-only">Contact form</h2>
-    <div class="mx-auto max-w-[640px] overflow-hidden rounded-3xl border border-navy-100/60 bg-white shadow-[0_24px_60px_-36px_rgba(15,23,42,0.25)]" data-reveal>
+    <div class="relative isolate mx-auto max-w-[640px]">
+    <div class="pointer-events-none absolute -inset-x-8 -inset-y-5 -z-10 rounded-[32px] bg-[radial-gradient(120%_90%_at_50%_0%,#E9F5CF,#F6F9F2_60%,rgba(255,255,255,0))]" aria-hidden="true"></div>
+    <div class="overflow-hidden rounded-[18px] border border-white/90 bg-white/65 shadow-[0_20px_50px_-30px_rgba(90,145,0,0.5),inset_0_0_0_1px_rgba(118,185,0,0.12)] backdrop-blur-xl" data-reveal>
       <div>
 {% include "partials/contact-wizard.njk" %}
       </div>
-
+    </div>
     </div>
     {% include "partials/contact-panel.njk" %}
   </div>

@@ -1,11 +1,18 @@
-# Lead-form submission proxy sidecar. Separate from the main Dockerfile
-# (which builds the static site + nginx) because that image has no Node
-# runtime — see server/submit-lead-server.js's header comment for why this
-# container exists at all.
+# API sidecar: lead-form proxy, email-domain check and the contact chat.
+# Separate from the main Dockerfile (which builds the static site + nginx)
+# because that image has no Node runtime — see server/submit-lead-server.js's
+# header comment for why this container exists at all.
 FROM node:20-alpine
 
 WORKDIR /app
-COPY server/lead-proxy-core.js server/submit-lead-server.js ./server/
+
+# The chat's only npm dependency. Installed on its own (pinned to the version
+# in package-lock.json) rather than `npm ci`, which would pull in the whole
+# site build toolchain.
+RUN npm install --no-save --no-audit --no-fund @anthropic-ai/sdk@1.20.0
+
+COPY server/lead-proxy-core.js server/email-check-core.js server/rate-limit.js \
+     server/concierge-core.js server/concierge-prompt.js server/booking-core.js server/submit-lead-server.js ./server/
 
 EXPOSE 3001
 CMD ["node", "server/submit-lead-server.js"]

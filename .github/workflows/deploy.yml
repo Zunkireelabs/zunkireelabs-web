@@ -43,6 +43,10 @@ jobs:
             # compose for the `api` sidecar's EDGEX_CRM_TOKEN substitution
             # (docker-compose.yml). See server/submit-lead-server.js.
             echo "EDGEX_CRM_TOKEN=${{ secrets.EDGEX_CRM_TOKEN }}" > .env
+            # Contact chat (server/concierge-core.js); empty = demo mode.
+            echo "ANTHROPIC_API_KEY=${{ secrets.ANTHROPIC_API_KEY }}" >> .env
+            echo "CONCIERGE_SECRET=${{ secrets.CONCIERGE_SECRET }}" >> .env
+            echo "CALENDLY_TOKEN=${{ secrets.CALENDLY_TOKEN }}" >> .env
             docker compose up -d --build
             echo "Waiting for containers to be healthy..."
             sleep 10

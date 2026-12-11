@@ -74,7 +74,7 @@ hreflangAlternates:
 <section class="relative flex flex-col items-center justify-center px-4 pb-6 pt-20 sm:px-6 lg:px-8" aria-labelledby="hero-heading">
   <div class="relative z-10 mx-auto flex max-w-[56rem] flex-col items-center text-center" data-reveal-stagger>
 
-    <span class="mb-5 inline-flex items-center rounded-full border border-navy-100/60 bg-white px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-navy-500 shadow-subtle">
+    <span class="mb-5 inline-flex items-center rounded-full border border-sky-200/60 bg-gradient-to-br from-sky-50 to-white px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-navy-500 shadow-subtle">
       Contact
     </span>
 
@@ -98,12 +98,16 @@ hreflangAlternates:
 <section class="px-4 pb-10 sm:px-6 lg:px-8" aria-labelledby="contact-form-heading">
   <div class="mx-auto max-w-[1100px]">
     <h2 id="contact-form-heading" class="sr-only">Contact form</h2>
-    <div class="mx-auto max-w-[640px] overflow-hidden rounded-3xl border border-navy-100/60 bg-white shadow-[0_24px_60px_-36px_rgba(15,23,42,0.25)]" data-reveal>
+    <div class="relative isolate mx-auto max-w-[640px]">
+    <div class="pointer-events-none absolute -inset-x-8 -inset-y-5 -z-10 rounded-[32px] bg-[radial-gradient(120%_90%_at_50%_0%,#E9F5CF,#F6F9F2_60%,rgba(255,255,255,0))]" aria-hidden="true"></div>
+    <div class="overflow-hidden rounded-[18px] border border-white/90 bg-white/65 shadow-[0_20px_50px_-30px_rgba(90,145,0,0.5),inset_0_0_0_1px_rgba(118,185,0,0.12)] backdrop-blur-xl" data-reveal>
 
 
       <div>
-{% include "partials/contact-wizard.njk" %}
+{# Zunkiree Concierge (AI chat). To go back to the scripted wizard, include partials/contact-wizard.njk here instead. #}
+{% include "partials/concierge.njk" %}
       </div>
+    </div>
     </div>
     {% include "partials/contact-panel.njk" %}
   </div>

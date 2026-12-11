@@ -1,0 +1,724 @@
+{# Zunkiree Concierge: AI contact chat on /contact/. Talks to /api/concierge (server/concierge-core.js), which streams replies as newline-delimited JSON.
+   Steps: email -> name -> how to connect (4 cards) -> country (required, Nepal by default) + phone (optional) + Submit -> optional AI chat.
+   Leads go to /api/submit-lead?form=contact. Normally one: on Submit, with the connect choice, country and phone. A visitor who gives email +
+   name but leaves before Submit is sent as a short lead as the page closes (sendStartLead), so they can still be followed up. A follow-up
+   lead, marked as one, goes only if the visitor later reviews an AI summary, ticks consent and presses Send.
+   After Submit, "Book a Demo" and "Talk to AI Expert" also get a "Pick a time" button. It opens Calendly (site.calendlyUrl) inside the chat
+   box, name and email filled in; when Calendly reports a booking (postMessage from calendly.com), the chat confirms it.
+   The conversation, email, name and connect choice live in this browser only (localStorage; the phone number is never stored); assistant
+   messages carry a server signature so earlier replies cannot be edited.
+   The scripted wizard (partials/contact-wizard.njk) is untouched and still used on /contact/details/. #}
+<style>@keyframes zl-shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-9px)}30%{transform:translateX(8px)}45%{transform:translateX(-7px)}60%{transform:translateX(5px)}75%{transform:translateX(-3px)}90%{transform:translateX(2px)}}.zl-shake{animation:zl-shake .5s cubic-bezier(.36,.07,.19,.97)}@media(prefers-reduced-motion:reduce){.zl-shake{animation:none}}</style>
+<script>
+  window.zlConcierge = function () {
+    const ASK_EMAIL = "Hi there! 👋 Welcome to Zunkiree Labs. What's the best email to reach you on? Our team may follow up there.";
+    const ASK_NAME = "Thanks! What's your name?";
+    const askConnect = (first) => 'Nice to meet you, ' + first + '! How would you like to connect with us?';
+    const ASK_DETAILS = "Great. Which country are you in? Add a phone number too if you'd like (optional), then press Submit.";
+    const DEFAULT_COUNTRY = 'Nepal';
+    /* The same CRM values the scripted wizard sends for how_would_you_like_to_connect_with_us. */
+    const CONNECT = ['Talk to AI Expert', 'Book a Demo', 'Partnership', 'General Inquiry'];
+    /* Same text as WELCOME_MESSAGE in server/concierge-prompt.js: keep them in step. */
+    const done = (first, email) => 'All set, ' + first + '! 🎉 Someone from our team will email ' + email + ' within one business day.\n\nIf you\'d like, tell me a bit about what you\'re working on and I\'ll pass it along.';
+    const COUNTRIES = {{ countryCodes | dump | safe }};
+    const CALENDLY = {{ (env.CALENDLY_URL or site.calendlyUrl) | dump | safe }};
+    const BOOK_TEXT = "Want to pick a time now? Choose a 30-minute slot that suits you, and we'll see you there.";
+    /* Common email providers, for catching typos like gamil.com or gmail.con. Real domains near these (mail.com, gmx.com) are listed so they match exactly. */
+    const EMAIL_DOMAINS = ['gmail.com', 'googlemail.com', 'yahoo.com', 'ymail.com', 'hotmail.com', 'outlook.com', 'live.com', 'msn.com', 'icloud.com', 'me.com', 'mac.com', 'aol.com', 'proton.me', 'protonmail.com', 'zoho.com', 'gmx.com', 'mail.com', 'yandex.com', 'rediffmail.com', 'yahoo.co.in', 'yahoo.co.uk', 'hotmail.co.uk', 'outlook.in'];
+    /* Edit distance where swapping two neighbouring letters counts as one edit (gamil -> gmail). */
+    const editDistance = (a, b) => {
+      const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+      for (let j = 1; j <= b.length; j++) d[0][j] = j;
+      for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+      return d[a.length][b.length];
+    };
+    /* "abc@gamil.com" -> "abc@gmail.com"; null when the domain looks fine. */
+    const emailTypoFix = (email) => {
+      const at = email.lastIndexOf('@'); const domain = email.slice(at + 1).toLowerCase();
+      if (EMAIL_DOMAINS.includes(domain)) return null;
+      let best = null, bestD = 3;
+      for (const good of EMAIL_DOMAINS) {
+        const dist = editDistance(domain, good);
+        if (dist < bestD && dist <= (good.length >= 9 ? 2 : 1)) { best = good; bestD = dist; }
+      }
+      return best ? email.slice(0, at + 1) + best : null;
+    };
+    const STORE = 'zl-concierge-v3'; /* v3: email, name, connect, details; older conversations start fresh */
+    const newId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'c-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    const blankForm = (name, email) => ({ name: name || '', email: email || '', phone: '', consent: false, website: '' });
+
+    return {
+      id: '',
+      msgs: [],
+      input: '',
+      stage: 'email', /* email -> name -> connect -> details -> chat */
+      email: '',
+      name: '',
+      connect: '',
+      connectOptions: CONNECT,
+      countries: COUNTRIES,
+      country: '',
+      phoneCountry: '', /* the phone code's country: follows the country field until the visitor picks a different code */
+      codeOpen: false,
+      countryOpen: false,
+      countrySearch: '',
+      countryActive: 0,
+      panelStyle: {}, /* where the open country or code list sits on screen (an object, so it never overrides x-show) */
+      codeSearch: '',
+      phone: '',
+      submitting: false,
+      busy: false,
+      draft: '',
+      error: '',
+      expired: false,
+      mock: false,
+      human: false,
+      review: null,
+      sent: false,
+      leadSent: false, /* the short lead for a visitor who left before Submit */
+      sending: false,
+      formError: '',
+      form: blankForm(),
+      ctl: null,
+      typoKept: '', /* an address the visitor confirmed after we asked "did you mean" */
+      shake: false,
+      calOpen: false, /* the Calendly panel over the chat */
+      booked: false,
+
+      init() {
+        const t = this.$refs.thread;
+        const stick = () => { t.scrollTop = t.scrollHeight; };
+        /* attributes too: the connect cards and details form appear by x-show, not by adding nodes */
+        new MutationObserver(stick).observe(t, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['style'] });
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+          if (saved && saved.id && Array.isArray(saved.msgs) && saved.msgs.length) {
+            this.id = saved.id; this.msgs = saved.msgs; this.review = saved.review || null; this.sent = !!saved.sent; this.leadSent = !!saved.leadSent;
+            this.email = saved.email || ''; this.name = saved.name || ''; this.connect = saved.connect || ''; this.country = saved.country || DEFAULT_COUNTRY; this.phoneCountry = saved.phoneCountry || this.country;
+            this.stage = ['email', 'name', 'connect', 'details', 'chat'].includes(saved.stage) ? saved.stage : 'email';
+            this.form = blankForm(this.name, this.email);
+            this.booked = !!saved.booked;
+          }
+        } catch (e) {}
+        if (!this.msgs.length) this.fresh();
+        /* Calendly tells the page when a time is booked. Only trust messages from calendly.com. */
+        window.addEventListener('message', (e) => {
+          if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled') this.onBooked(e.data.payload);
+        });
+        /* Leaving (closing the tab, going to another page) before Submit: send the short lead then. */
+        window.addEventListener('pagehide', () => this.sendStartLead());
+        this.$nextTick(stick);
+      },
+      fresh() {
+        this.id = newId();
+        this.msgs = [{ from: 'z', text: ASK_EMAIL, local: true }];
+        this.stage = 'email'; this.email = ''; this.name = ''; this.connect = ''; this.country = DEFAULT_COUNTRY; this.phoneCountry = DEFAULT_COUNTRY; this.phone = ''; this.codeOpen = false; this.codeSearch = ''; this.countryOpen = false; this.countrySearch = '';
+        this.submitting = false;
+        this.review = null; this.sent = false; this.leadSent = false; this.booked = false; this.calOpen = false; this.error = ''; this.expired = false; this.human = false;
+        this.form = blankForm();
+        this.save();
+      },
+      restart() {
+        if (this.ctl) this.ctl.abort();
+        this.busy = false; this.draft = ''; this.input = '';
+        this.fresh();
+        this.focusInput();
+      },
+      /* A mistake in what the visitor typed: the bot says so in the chat, and the box they are typing in shakes
+         (and the phone vibrates, where supported). One hint at a time: a new one replaces the last. Hints are cleared
+         once the step succeeds, and never sent to the AI (local). */
+      nudge(text, chips) {
+        const last = this.msgs[this.msgs.length - 1];
+        if (last && last.hint) this.msgs.pop();
+        this.msgs.push(chips ? { from: 'z', text, local: true, hint: true, chips } : { from: 'z', text, local: true, hint: true });
+        this.save();
+        this.shake = false; this.$nextTick(() => { this.shake = true; setTimeout(() => { this.shake = false; }, 520); });
+        try { if (navigator.vibrate) navigator.vibrate([40, 30, 40]); } catch (e) {}
+        if (this.stage === 'details') this.$nextTick(() => this.$refs.phone && this.$refs.phone.focus()); else this.focusInput();
+      },
+      clearHints() { this.msgs = this.msgs.filter((m) => !m.hint); },
+      save() {
+        /* The conversation, summary, email, name, connect choice and country; the phone number is never stored. */
+        try { localStorage.setItem(STORE, JSON.stringify({ id: this.id, msgs: this.msgs, review: this.review, sent: this.sent, leadSent: this.leadSent, booked: this.booked, stage: this.stage, email: this.email, name: this.name, connect: this.connect, country: this.country, phoneCountry: this.phoneCountry })); } catch (e) {}
+      },
+      focusInput() { this.$nextTick(() => { const i = this.$refs.field; if (i && i.offsetParent) i.focus({ preventScroll: true }); }); },
+      showComposer() { return !this.expired && ['email', 'name', 'chat'].includes(this.stage); },
+
+      lastChips() {
+        if (this.busy || this.expired) return [];
+        const m = this.msgs[this.msgs.length - 1];
+        return (m && m.from === 'z' && m.chips) || [];
+      },
+      history() {
+        return this.msgs.filter((m) => !m.local).map((m) => m.from === 'u'
+          ? { role: 'user', text: m.text }
+          : { role: 'assistant', text: m.text, note: m.note || '', sig: m.sig });
+      },
+
+      send(text) {
+        const v = (text == null ? this.input : text).trim();
+        if (this.busy || this.expired) return;
+        if (!v) return;
+        if (this.stage === 'email') { this.takeEmail(v); return; }
+        if (this.stage === 'name') { this.takeName(v); return; }
+        if (this.stage !== 'chat') return;
+        if (v.length > 2000) { this.nudge('That message is a bit long. Please keep it under 2,000 characters.'); return; }
+        this.error = ''; this.clearHints();
+        /* Any new message closes an open summary card; a correction makes the AI propose an updated one. */
+        this.review = null;
+        this.msgs.push({ from: 'u', text: v });
+        if (text == null) this.input = '';
+        this.save();
+        this.reply();
+      },
+
+      /* Step one: the email (checked that its domain can receive mail). Not sent to the AI. */
+      async takeEmail(v) {
+        v = v.replace(/^(Yes, use|No, keep) /, ''); /* the did-you-mean chips */
+        if (!this.validEmail(v)) { this.nudge("Hmm, that doesn't look like an email address. Mind checking it?"); return; }
+        /* Looks like a typo of a common provider: ask once. Tapping (or typing) the same address again keeps it. */
+        const fix = emailTypoFix(v);
+        if (fix && v.toLowerCase() !== this.typoKept.toLowerCase()) {
+          this.typoKept = v; this.input = v;
+          this.nudge('Did you mean ' + fix + '?', ['Yes, use ' + fix, 'No, keep ' + v]);
+          return;
+        }
+        this.error = ''; this.busy = true;
+        const domain = v.split('@')[1];
+        const ok = await this.domainOk(domain);
+        this.busy = false;
+        if (!ok) { this.nudge(domain + " doesn't seem to accept email. Could you check it?"); return; }
+        this.clearHints();
+        this.email = v; this.form.email = v; this.stage = 'name'; this.input = '';
+        this.msgs.push({ from: 'u', text: v, local: true });
+        this.msgs.push({ from: 'z', text: ASK_NAME, local: true });
+        this.save(); this.focusInput();
+      },
+      /* Step two: the name. Nothing is sent yet: Submit sends one lead with everything (or sendStartLead, if they leave first). */
+      first() { return (this.name.trim().split(/\s+/)[0] || ''); },
+      takeName(v) {
+        if (v.length > 60 || !/^[\p{L}][\p{L}\p{M} .'-]*$/u.test(v)) { this.nudge('Please enter just your name, using letters.'); return; }
+        this.error = ''; this.clearHints();
+        this.name = v.replace(/\s+/g, ' '); this.form.name = this.name; this.stage = 'connect'; this.input = '';
+        this.msgs.push({ from: 'u', text: this.name, local: true });
+        this.msgs.push({ from: 'z', text: askConnect(this.first()), local: true });
+        this.save();
+      },
+      /* Step three: how they'd like to connect (one of the four CRM options). */
+      pickConnect(c) {
+        if (this.stage !== 'connect' || !CONNECT.includes(c)) return;
+        this.connect = c; this.stage = 'details';
+        this.msgs.push({ from: 'u', text: c, local: true });
+        this.msgs.push({ from: 'z', text: ASK_DETAILS, local: true });
+        this.save();
+      },
+      /* Step four: optional country and phone, then Submit sends the lead with everything so far. */
+      flagOf(name) { const c = COUNTRIES.find((x) => x.name === name); return c ? c.flag : ''; },
+      phoneCode() { const c = COUNTRIES.find((x) => x.name === this.phoneCountry); return c ? c.code : ''; },
+      codeMatches() { const q = this.codeSearch.trim().toLowerCase(); return q ? COUNTRIES.filter((c) => c.name.toLowerCase().includes(q) || c.code.includes(q)) : COUNTRIES; },
+      pickCode(c) { this.phoneCountry = c.name; this.codeOpen = false; this.codeSearch = ''; this.countryOpen = false; this.countrySearch = ''; this.$nextTick(() => this.$refs.phone && this.$refs.phone.focus()); },
+      /* The number must fit the chosen code's country (length and allowed prefixes, from libphonenumber).
+         Returns it in international format, e.g. "+977 980-0000000", or null if it does not fit.
+         If the rules cannot load, falls back to a plain 6-15 digit check. */
+      async checkPhone(raw) {
+        const iso = this.isoOf(this.phoneCountry);
+        try {
+          const lib = await window.zlLoadPhone();
+          const n = lib.parsePhoneNumberFromString(raw, iso);
+          return n && n.isValid() && (!iso || n.country === iso || n.countryCallingCode === this.phoneCode().replace(/\D/g, '')) ? n.formatInternational() : null;
+        } catch (e) {
+          console.error('[concierge] phone rules did not load', e);
+          const d = raw.replace(/\D/g, '');
+          return d.length >= 6 && d.length <= 15 ? this.phoneCode() + ' ' + raw : null;
+        }
+      },
+      /* Two-letter country code, read from the flag emoji (two regional-indicator letters). */
+      isoOf(name) {
+        const f = this.flagOf(name);
+        const cps = [...f].map((ch) => ch.codePointAt(0) - 0x1F1E6);
+        return cps.length === 2 && cps.every((n) => n >= 0 && n < 26) ? String.fromCharCode(65 + cps[0], 65 + cps[1]) : undefined;
+      },
+      /* Choosing a country also sets the phone code; the visitor can still pick another code. */
+      changeCountry() { this.phoneCountry = this.country; },
+      /* The chat thread scrolls and would clip a list inside it, so open lists are placed on the screen next to their
+         button (position: fixed), above or below, whichever has more room. Any page scroll or resize closes them. */
+      placePanel(btn) {
+        const r = btn.getBoundingClientRect(); const vh = window.innerHeight;
+        const up = r.top > vh - r.bottom; const room = (up ? r.top : vh - r.bottom) - 16;
+        const w = Math.min(Math.max(r.width, 256), window.innerWidth - 16); const left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8));
+        const max = Math.round(Math.min(320, room)) + 'px';
+        this.panelStyle = up
+          ? { position: 'fixed', left: Math.round(left) + 'px', width: Math.round(w) + 'px', maxHeight: max, top: 'auto', bottom: Math.round(vh - r.top + 6) + 'px' }
+          : { position: 'fixed', left: Math.round(left) + 'px', width: Math.round(w) + 'px', maxHeight: max, top: Math.round(r.bottom + 6) + 'px', bottom: 'auto' };
+      },
+      closeLists() { this.countryOpen = false; this.codeOpen = false; },
+      countryMatches() { const q = this.countrySearch.trim().toLowerCase(); return q ? COUNTRIES.filter((c) => c.name.toLowerCase().startsWith(q)).concat(COUNTRIES.filter((c) => !c.name.toLowerCase().startsWith(q) && c.name.toLowerCase().includes(q))) : COUNTRIES; },
+      openCountry() {
+        this.countryOpen = !this.countryOpen; if (!this.countryOpen) return;
+        this.codeOpen = false; this.countrySearch = '';
+        this.countryActive = Math.max(0, COUNTRIES.findIndex((c) => c.name === this.country));
+        this.placePanel(this.$refs.countryBtn);
+        this.$nextTick(() => { this.$refs.countrySearch.focus({ preventScroll: true }); this.scrollCountry(); });
+      },
+      scrollCountry() { this.$nextTick(() => { const list = this.$refs.countryList; const el = list && list.querySelectorAll('[role=option]')[this.countryActive]; if (!el) return;
+        if (el.offsetTop < list.scrollTop) list.scrollTop = el.offsetTop; else if (el.offsetTop + el.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = el.offsetTop + el.offsetHeight - list.clientHeight; }); },
+      pickCountry(c) { this.country = c.name; this.changeCountry(); this.countryOpen = false; this.countrySearch = ''; this.save(); this.$nextTick(() => this.$refs.countryBtn.focus()); },
+      async submitDetails() {
+        if (this.submitting || this.stage !== 'details') return;
+        if (!COUNTRIES.some((c) => c.name === this.country)) { this.nudge('Please choose your country.'); return; }
+        this.submitting = true;
+        let phone = null;
+        if (this.phone.trim()) {
+          phone = await this.checkPhone(this.phone.trim());
+          if (!phone) { this.submitting = false; this.nudge('That isn\'t a valid ' + this.phoneCountry + ' phone number. Check the number and country code, or leave it blank.'); return; }
+        }
+        const parts = this.name.split(/\s+/);
+        try {
+          const res = await fetch('/api/submit-lead?form=contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              first_name: parts[0],
+              last_name: parts.slice(1).join(' ') || '-',
+              email: this.email,
+              phone,
+              country: this.country,
+              how_would_you_like_to_connect_with_us: this.connect,
+              what_can_we_help_you_with: 'Source: Zunkiree Concierge (AI chat on /contact/).',
+              opt_in_for_marketing_communication: false
+            })
+          });
+          if (!res.ok) throw new Error('Submit failed: ' + res.status);
+        } catch (e) {
+          console.error('[concierge] submit details error', e);
+          this.submitting = false;
+          this.nudge("That didn't go through. Please try again, or email contact@zunkireelabs.com.");
+          return;
+        }
+        this.submitting = false; this.clearHints();
+        const shown = [this.country, phone].filter(Boolean).join(' · ');
+        if (shown) this.msgs.push({ from: 'u', text: shown, local: true });
+        this.phone = ''; this.stage = 'chat';
+        this.msgs.push({ from: 'z', text: done(this.first(), this.email), local: true });
+        if (CALENDLY && (this.connect === 'Book a Demo' || this.connect === 'Talk to AI Expert')) {
+          this.msgs.push({ from: 'z', text: BOOK_TEXT, local: true, book: true });
+        }
+        this.save(); this.focusInput();
+      },
+      /* A visitor who gave email + name but leaves before Submit: send what we have as the page closes, so they can still be
+         followed up. Once per conversation, never after Submit (that lead has everything). keepalive lets the request
+         finish after the page is gone. */
+      sendStartLead() {
+        if (this.leadSent || !this.email || !this.name || !['connect', 'details'].includes(this.stage)) return;
+        this.leadSent = true; this.save();
+        const parts = this.name.split(/\s+/);
+        try {
+          fetch('/api/submit-lead?form=contact', {
+            method: 'POST',
+            keepalive: true,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              first_name: parts[0],
+              last_name: parts.slice(1).join(' ') || '-',
+              email: this.email,
+              phone: null,
+              country: null,
+              how_would_you_like_to_connect_with_us: this.connect || 'General Inquiry',
+              what_can_we_help_you_with: 'Source: Zunkiree Concierge (AI chat on /contact/). Gave email and name, then left before submitting the rest.',
+              opt_in_for_marketing_communication: false
+            })
+          }).catch((e) => console.error('[concierge] start lead error', e));
+        } catch (e) { console.error('[concierge] start lead error', e); }
+      },
+      /* Calendly's inline embed: the same page, told it is embedded here, in the site's green. */
+      calSrc() {
+        const u = new URL(this.bookUrl());
+        u.searchParams.set('embed_domain', location.host);
+        u.searchParams.set('embed_type', 'Inline');
+        u.searchParams.set('hide_gdpr_banner', '1');
+        u.searchParams.set('hide_event_type_details', '1');
+        u.searchParams.set('primary_color', '76b900');
+        return u.toString();
+      },
+      openCal() { this.calOpen = true; this.$nextTick(() => this.$refs.calBack && this.$refs.calBack.focus()); },
+      closeCal() { this.calOpen = false; this.focusInput(); },
+      /* Confirm at once, then add the day, date and time once the server has looked them up (/api/booking, which
+         asks Calendly). If that fails, the confirmation simply stays without the time. */
+      async onBooked(payload) {
+        if (this.booked) return;
+        this.booked = true; this.calOpen = false;
+        const tail = 'A calendar invite with the meeting link is on its way to ' + this.email + '. See you there.';
+        const msg = { from: 'z', local: true, text: "You're booked, " + this.first() + '! 🎉 ' + tail };
+        this.msgs.push(msg);
+        this.save(); this.focusInput();
+        const uri = payload && payload.event && payload.event.uri;
+        if (!uri) return;
+        try {
+          const r = await fetch('/api/booking?event=' + encodeURIComponent(uri), { signal: AbortSignal.timeout(8000) });
+          if (!r.ok) return;
+          const t = await r.json(); const when = this.whenText(t.start, t.end);
+          if (!when) return;
+          const m = this.msgs.find((x) => x === msg) || this.msgs.find((x) => x.text === msg.text);
+          if (!m) return;
+          m.text = "You're booked, " + this.first() + '! 🎉\n\n' + when + '\n\n' + tail;
+          this.save();
+        } catch (e) { console.error('[concierge] booking time lookup failed', e); }
+      },
+      /* "📅 Tuesday, December 15, 2026 / 🕑 2:30 PM – 3:00 PM (GMT+5:45)", in the visitor's own time zone. */
+      whenText(start, end) {
+        const s = new Date(start); if (isNaN(s)) return '';
+        const e = end ? new Date(end) : null;
+        const day = s.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+        const time = (d, zone) => d.toLocaleTimeString('en-US', zone ? { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' } : { hour: 'numeric', minute: '2-digit' });
+        const span = e && !isNaN(e) ? time(s) + ' – ' + time(e, true) : time(s, true);
+        return '📅 ' + day + '\n🕑 ' + span.replace(/ (GMT[^ ]*|[A-Z]{2,5})$/, ' ($1)');
+      },
+      bookUrl() {
+        if (!CALENDLY) return '';
+        const u = new URL(CALENDLY);
+        if (this.name) u.searchParams.set('name', this.name);
+        if (this.email) u.searchParams.set('email', this.email);
+        return u.toString();
+      },
+
+      async reply() {
+        this.busy = true; this.draft = ''; this.error = '';
+        const ctl = new AbortController(); this.ctl = ctl;
+        let finished = false;
+        const handle = (ev) => {
+          if (ev.t === 'meta') this.mock = !!ev.mock;
+          else if (ev.t === 'delta') this.draft += ev.text;
+          else if (ev.t === 'done') {
+            finished = true;
+            const m = { from: 'z', text: ev.text, note: ev.note || '', sig: ev.sig };
+            if (ev.chips && ev.chips.length) m.chips = ev.chips;
+            if (ev.summary) { m.summary = true; this.review = ev.summary; this.sent = false; if (!this.form.email) this.form.email = this.email; if (!this.form.name) this.form.name = this.name; }
+            this.msgs.push(m);
+            this.busy = false; this.draft = '';
+            this.save(); this.focusInput();
+          } else if (ev.t === 'error') { finished = true; this.fail(ev.code, ev.message); }
+        };
+        let res;
+        try {
+          res = await fetch('/api/concierge', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ conversationId: this.id, visitorName: this.first(), visitorTopic: this.connect, messages: this.history() }),
+            signal: ctl.signal
+          });
+        } catch (e) { if (!ctl.signal.aborted) this.fail('network'); return; }
+        if (!res.ok) {
+          let j = {}; try { j = await res.json(); } catch (e) {}
+          this.fail(j.code || 'unavailable', j.message); return;
+        }
+        try {
+          const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = '';
+          for (;;) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buf += dec.decode(value, { stream: true });
+            let i;
+            while ((i = buf.indexOf('\n')) >= 0) {
+              const line = buf.slice(0, i); buf = buf.slice(i + 1);
+              if (line.trim()) handle(JSON.parse(line));
+            }
+          }
+        } catch (e) { if (ctl.signal.aborted) return; }
+        if (!finished && !ctl.signal.aborted) this.fail('network');
+      },
+
+      fail(code, message) {
+        this.busy = false; this.draft = '';
+        if (code === 'expired' || code === 'too_long') {
+          this.expired = true;
+          this.error = message || 'This conversation has expired. Please start over.';
+          return;
+        }
+        /* Take back the unanswered message so it can be sent again. */
+        const last = this.msgs[this.msgs.length - 1];
+        if (last && last.from === 'u') { this.msgs.pop(); this.input = last.text; this.save(); }
+        this.error = message || (code === 'network'
+          ? 'The connection dropped before I could reply. Your message is back in the box: press Send to try again.'
+          : "I'm having trouble replying right now. Please try again in a moment, or use Talk to a human.");
+        this.focusInput();
+      },
+
+      /* ---------- enquiry review ---------- */
+      validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); },
+      async domainOk(domain) {
+        try {
+          const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 3500);
+          const r = await fetch('/api/check-email?domain=' + encodeURIComponent(domain), { signal: ctl.signal });
+          clearTimeout(t);
+          if (!r.ok) return true;
+          return (await r.json()).valid !== false;
+        } catch (e) { return true; }
+      },
+      summaryText() {
+        const s = this.review; if (!s) return '';
+        const lines = [
+          'Source: Zunkiree Concierge (AI chat on /contact/)',
+          this.stage === 'chat' ? 'Follow-up: this visitor already sent their contact details through the chat; these are the project details.' : '',
+          'Service: ' + s.service,
+          'Objective: ' + s.objective,
+          'Project: ' + s.project,
+          'Main problem: ' + s.problem,
+          s.features.length ? 'Features: ' + s.features.join('; ') : '',
+          'Suggested by the AI: ' + s.recommendation,
+          'Why: ' + s.why,
+          s.missing.length ? 'Still needed: ' + s.missing.join('; ') : '',
+          'Next step: ' + s.next_step
+        ];
+        return lines.filter(Boolean).join('\n').slice(0, 4000);
+      },
+      async submit() {
+        if (this.sending || this.sent || !this.review) return;
+        const f = this.form;
+        const name = f.name.trim(); const email = f.email.trim(); const phone = f.phone.trim();
+        if (!name || name.length > 80) { this.formError = 'Please add your name.'; return; }
+        if (!this.validEmail(email)) { this.formError = "That email doesn't look right. Mind checking it?"; return; }
+        if (phone && phone.replace(/\D/g, '').length < 6) { this.formError = 'That phone number looks too short. Check it, or leave it blank.'; return; }
+        if (!f.consent) { this.formError = 'Please tick the box so the team may contact you.'; return; }
+        this.formError = ''; this.sending = true;
+        if (!(await this.domainOk(email.split('@')[1]))) { this.sending = false; this.formError = email.split('@')[1] + " doesn't seem to accept email. Please check it."; return; }
+        if (f.website) { this.sending = false; this.sent = true; return; } /* honeypot */
+        const parts = name.split(/\s+/);
+        try {
+          const res = await fetch('/api/submit-lead?form=contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              first_name: parts[0],
+              last_name: parts.slice(1).join(' ') || '-',
+              email,
+              phone: phone || null,
+              country: this.country || null,
+              how_would_you_like_to_connect_with_us: this.connect || (/AI/.test(this.review.service) ? 'Talk to AI Expert' : 'General Inquiry'),
+              what_can_we_help_you_with: this.summaryText(),
+              opt_in_for_marketing_communication: false
+            })
+          });
+          if (!res.ok) throw new Error('Submit failed: ' + res.status);
+          /* Close the card so the thank-you is the last thing in the thread; a later, updated summary opens a new one. */
+          this.sent = true; this.sending = false; this.review = null;
+          this.msgs.push({ from: 'z', local: true, text: 'Thanks, ' + parts[0] + "! Your summary is with the Zunkiree Labs team, and a person will email " + email + ' within one business day. Feel free to keep chatting in the meantime.' });
+          this.form = { name: this.name, email: this.email, phone: '', consent: false, website: '' };
+          this.save();
+        } catch (e) {
+          console.error('[concierge] submit error', e);
+          this.sending = false;
+          this.formError = "That didn't go through. Please try again, or email contact@zunkireelabs.com.";
+        }
+      },
+      dismissReview() {
+        this.send("Let's keep chatting for now.");
+      }
+    };
+  };
+</script>
+{# Height follows the window so the contact links and the address line below the card stay above the fold on laptops (~500px leaves the hero, the links below and some breathing room under the header). #}
+<div class="relative flex h-[clamp(400px,calc(100dvh-500px),560px)] flex-col font-sans" x-data="zlConcierge()">
+  <div class="flex items-center gap-3 border-b border-[#F1F2F4] px-4 py-3">
+    <img src="/assets/images/favicon.png" alt="" width="36" height="36" class="h-9 w-9 flex-none rounded-md object-cover">
+    <div class="min-w-0 flex-1">
+      <p class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[14px] font-semibold leading-tight text-[#111827]">Zunkiree Concierge
+        <span class="whitespace-nowrap rounded-full bg-[#F0F5E8] px-1.5 py-px text-[10.5px] font-medium text-[#5a9100]">AI assistant</span>
+        <span x-show="mock" x-cloak class="whitespace-nowrap rounded-full bg-[#FEF3C7] px-1.5 py-px text-[10.5px] font-medium text-[#92400E]" title="No AI key is set: replies are scripted">Demo mode</span>
+      </p>
+      <p class="flex items-center gap-1.5 text-[12px] leading-tight text-[#6B7280]"><span class="h-1.5 w-1.5 rounded-full bg-[#76B900]"></span>Answers now<span class="hidden sm:inline"> · a person follows up within a business day</span></p>
+    </div>
+    <button type="button" @click="human = !human" :aria-expanded="human" class="flex-none rounded-lg border border-[#E5E7EB] px-2.5 py-1 text-[12px] font-medium text-[#111827] transition-colors hover:border-[#76B900] hover:bg-[#F4F9E9]">Talk to a human</button>
+    <button type="button" x-show="msgs.length > 1" x-cloak @click="restart()" class="flex-none text-[12px] font-medium text-[#5a9100] underline underline-offset-2">Start over</button>
+  </div>
+
+  <div x-show="human" x-cloak x-transition.opacity class="border-b border-[#F1F2F4] bg-[#F9FAFB] px-4 py-3 text-[13px] text-[#111827]">
+    <p class="font-medium">Reach a person at Zunkiree Labs</p>
+    <div class="mt-2 flex flex-wrap gap-2">
+      <a href="/schedule-a-call/" class="rounded-lg bg-[#76B900] px-3 py-1.5 font-medium text-white hover:bg-[#5a9100]">Book a 30-minute call</a>
+      <a href="mailto:{{ site.email }}" class="rounded-lg border border-[#D1D5DB] bg-white px-3 py-1.5 hover:border-[#76B900]">{{ site.email }}</a>
+    </div>
+  </div>
+
+  <div x-ref="thread" role="log" aria-live="polite" aria-label="Conversation with Zunkiree Concierge" class="flex-1 space-y-3 overflow-y-auto px-4 py-4" data-lenis-prevent>
+    <template x-for="(m, i) in msgs" :key="i">
+      <div class="flex items-end gap-2" :class="m.from === 'u' ? 'flex-row-reverse' : ''">
+        <template x-if="m.from === 'z'"><img src="/assets/images/favicon.png" alt="" width="28" height="28" class="h-7 w-7 flex-none rounded-md object-cover"></template>
+        <div class="max-w-[80%]">
+          <p class="whitespace-pre-line break-words rounded-xl px-3.5 py-2 text-[14px] leading-snug" :class="m.from === 'u' ? 'rounded-br-[2px] bg-[#76B900] text-white' : 'rounded-bl-[2px] bg-[#F3F4F6] text-[#111827]'" x-text="m.text"></p>
+          <template x-if="m.book && bookUrl() && !booked">
+            <button type="button" @click="openCal()" class="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#76B900] px-3.5 py-2 text-[13px] font-medium text-white transition-colors hover:bg-[#5a9100] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900] focus-visible:ring-offset-2">
+              <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Pick a time
+            </button>
+          </template>
+        </div>
+      </div>
+    </template>
+
+    {# Streaming reply: hidden from screen readers until it is complete (then it joins the log above). #}
+    <div x-show="busy" x-cloak class="flex items-end gap-2" aria-hidden="true">
+      <img src="/assets/images/favicon.png" alt="" width="28" height="28" class="h-7 w-7 flex-none rounded-md object-cover">
+      <p x-show="draft" class="max-w-[80%] whitespace-pre-line break-words rounded-xl rounded-bl-[2px] bg-[#F3F4F6] px-3.5 py-2 text-[14px] leading-snug text-[#111827]" x-text="draft"></p>
+      <span x-show="!draft" class="inline-flex items-center gap-1 rounded-xl rounded-bl-[2px] bg-[#F3F4F6] px-3.5 py-3"><i class="h-1.5 w-1.5 animate-bounce rounded-full bg-[#9CA3AF] motion-reduce:animate-none" style="animation-delay:0ms"></i><i class="h-1.5 w-1.5 animate-bounce rounded-full bg-[#9CA3AF] motion-reduce:animate-none" style="animation-delay:150ms"></i><i class="h-1.5 w-1.5 animate-bounce rounded-full bg-[#9CA3AF] motion-reduce:animate-none" style="animation-delay:300ms"></i></span>
+    </div>
+    <p x-show="busy && !draft" x-cloak class="sr-only" role="status">Zunkiree Concierge is typing</p>
+
+    {# Step three: how to connect. Radio-style cards; choosing one moves on. #}
+    <div x-show="stage === 'connect'" x-cloak class="pl-9" role="radiogroup" aria-label="How would you like to connect with us?">
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <template x-for="c in connectOptions" :key="c">
+          <button type="button" role="radio" :aria-checked="connect === c" @click="pickConnect(c)"
+            class="flex items-center gap-3 rounded-[11px] border border-[#E5E7EB] bg-white/80 px-4 py-3 text-left text-[14px] text-[#111827] transition-colors hover:border-[#76B900] hover:bg-[#F4F9E9] focus-visible:border-[#76B900] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900]/40">
+            <span class="flex h-5 w-5 flex-none items-center justify-center rounded-full border-[1.5px] border-[#6B7280]" :class="connect === c ? 'border-[#76B900]' : ''" aria-hidden="true"><span x-show="connect === c" class="h-2.5 w-2.5 rounded-full bg-[#76B900]"></span></span>
+            <span x-text="c"></span>
+          </button>
+        </template>
+      </div>
+    </div>
+
+    {# Step four: country (required, Nepal by default) and phone (optional), then Submit. #}
+    <form x-show="stage === 'details'" x-cloak @submit.prevent="submitDetails()" novalidate :class="shake ? 'zl-shake' : ''" class="ml-9 space-y-3 text-[13px]">
+      <div class="grid gap-2 rounded-xl border border-[#E5E7EB] bg-white p-3 sm:grid-cols-2">
+        <div class="block">
+          <span id="concierge_country_label" class="mb-1 block text-[12px] text-[#6B7280]">Country</span>
+          {# A custom list (not a native select) so every country can show its flag; the search box filters as you type. #}
+          <div class="relative" @click.window="if (countryOpen && !$el.contains($event.target) && !($refs.countryPanel && $refs.countryPanel.contains($event.target))) countryOpen = false">
+            <button x-ref="countryBtn" type="button" @click="openCountry()" :aria-expanded="countryOpen" aria-haspopup="listbox" aria-labelledby="concierge_country_label concierge_country_value"
+              class="flex h-10 w-full items-center gap-2 rounded-[10px] border border-transparent bg-[#F3F6F9] px-3 text-left text-[13px] text-[#111827] outline-none focus:border-[#76B900] focus:bg-white" :class="countryOpen ? 'border-[#76B900] bg-white' : ''">
+              <span class="text-[15px] leading-none" x-text="flagOf(country)" aria-hidden="true"></span>
+              <span id="concierge_country_value" class="flex-1 truncate" x-text="country"></span>
+              <svg class="h-3.5 w-3.5 text-[#6B7280]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <template x-teleport="body">
+<div x-ref="countryPanel" @keydown.escape.stop="closeLists(); $refs.countryBtn.focus()" x-show="countryOpen" x-cloak :style="panelStyle" @scroll.window="closeLists()" @resize.window="closeLists()" class="z-50 flex flex-col overflow-hidden rounded-[10px] border border-[#E5E7EB] bg-white shadow-lg">
+              <div class="border-b border-[#F1F2F4] p-2">
+                <input x-ref="countrySearch" type="text" x-model="countrySearch" @input="countryActive = 0" placeholder="Search country…" aria-label="Search country" autocomplete="off"
+                  @keydown.down.prevent="countryActive = Math.min(countryActive + 1, countryMatches().length - 1); scrollCountry()"
+                  @keydown.up.prevent="countryActive = Math.max(countryActive - 1, 0); scrollCountry()"
+                  @keydown.enter.prevent="countryMatches()[countryActive] && pickCountry(countryMatches()[countryActive])"
+                  class="w-full rounded-md border border-[#E5E7EB] px-2 py-1.5 text-[13px] outline-none focus:border-[#76B900]">
+              </div>
+              <div x-ref="countryList" class="relative min-h-0 flex-1 overflow-y-auto overscroll-contain py-1" data-lenis-prevent role="listbox" aria-labelledby="concierge_country_label">
+                <template x-for="(c, i) in countryMatches()" :key="c.name">
+                  <button type="button" role="option" :aria-selected="c.name === country" @click="pickCountry(c)" @mouseenter="countryActive = i"
+                    class="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-[#111827]" :class="[i === countryActive ? 'bg-[#F4F9E9]' : '', c.name === country ? 'font-medium' : '']">
+                    <span class="text-[15px] leading-none" x-text="c.flag" aria-hidden="true"></span><span class="flex-1" x-text="c.name"></span>
+                    <svg x-show="c.name === country" class="h-3.5 w-3.5 text-[#76B900]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                  </button>
+                </template>
+                <p x-show="!countryMatches().length" class="px-3 py-2 text-[13px] text-[#6B7280]">No match</p>
+              </div>
+            </div>
+</template>
+          </div>
+        </div>
+        <div class="block">
+          <span class="mb-1 block text-[12px] text-[#6B7280]">Phone <span class="text-[#9CA3AF]">(optional)</span></span>
+          <span class="relative flex h-10 items-center rounded-[10px] border border-transparent bg-[#F3F6F9] focus-within:border-[#76B900] focus-within:bg-white" @click.window="if (codeOpen && !$el.contains($event.target) && !($refs.codePanel && $refs.codePanel.contains($event.target))) codeOpen = false">
+            <button type="button" x-ref="codeBtn" @click="codeOpen = !codeOpen; countryOpen = false; if (codeOpen) { placePanel($refs.codeBtn); $nextTick(() => $refs.codeSearch.focus({ preventScroll: true })) }" :aria-expanded="codeOpen" :aria-label="'Country code: ' + phoneCountry + ' ' + phoneCode()"
+              class="flex h-full flex-none items-center gap-1.5 rounded-l-[10px] border-r border-[#E5E7EB] pl-3 pr-2 text-[13px] text-[#111827] hover:bg-black/[0.03]">
+              <span class="text-[15px] leading-none" x-text="flagOf(phoneCountry)" aria-hidden="true"></span><span x-text="phoneCode()"></span>
+              <svg class="h-3 w-3 text-[#6B7280]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <template x-teleport="body">
+<div x-ref="codePanel" @keydown.escape.stop="closeLists(); $refs.codeBtn.focus()" x-show="codeOpen" x-cloak :style="panelStyle" @scroll.window="closeLists()" @resize.window="closeLists()" class="z-50 flex flex-col overflow-hidden rounded-[10px] border border-[#E5E7EB] bg-white shadow-lg">
+              <div class="border-b border-[#F1F2F4] p-2">
+                <input x-ref="codeSearch" type="text" x-model="codeSearch" placeholder="Search country or code…" aria-label="Search country code" class="w-full rounded-md border border-[#E5E7EB] px-2 py-1.5 text-[13px] outline-none focus:border-[#76B900]">
+              </div>
+              <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain py-1" data-lenis-prevent role="listbox" aria-label="Country codes">
+                <template x-for="c in codeMatches()" :key="c.name">
+                  <button type="button" role="option" :aria-selected="c.name === phoneCountry" @click="pickCode(c)"
+                    class="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-[#111827] hover:bg-[#F4F9E9]" :class="c.name === phoneCountry ? 'bg-[#F0F5E8] font-medium' : ''">
+                    <span class="text-[15px] leading-none" x-text="c.flag" aria-hidden="true"></span><span class="flex-1" x-text="c.name"></span><span class="text-[#6B7280]" x-text="c.code"></span>
+                  </button>
+                </template>
+                <p x-show="!codeMatches().length" class="px-3 py-2 text-[13px] text-[#6B7280]">No match</p>
+              </div>
+            </div>
+</template>
+            <input x-ref="phone" x-model="phone" type="tel" aria-label="Phone number (optional)" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="Phone number" class="h-full min-w-0 flex-1 border-0 bg-transparent px-3 text-[13px] text-[#111827] shadow-none outline-none ring-0 placeholder:text-[#9CA3AF] focus:border-0 focus:shadow-none focus:outline-none focus:ring-0 focus-visible:!ring-0 focus-visible:!ring-offset-0">
+          </span>
+        </div>
+      </div>
+      <div class="flex items-center justify-center">
+        <button type="submit" :disabled="submitting" class="rounded-lg bg-[#76B900] px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-[#5a9100] disabled:opacity-60" x-text="submitting ? 'Submitting…' : 'Submit'"></button>
+      </div>
+    </form>
+
+    {# Enquiry review: the visitor checks the AI's summary, adds details and consents before anything is sent. #}
+    <template x-if="review">
+      <div class="ml-9 overflow-hidden rounded-xl border border-[#E5E7EB] bg-white text-[13px]">
+        <div class="border-b border-[#F3F4F6] bg-[#F9FAFB] px-3 py-2">
+          <p class="font-semibold text-[#111827]">Your project summary</p>
+          <p class="text-[12px] text-[#6B7280]">Written by the AI from our chat. Check it before sending.</p>
+        </div>
+        <dl class="divide-y divide-[#F3F4F6]">
+          <template x-for="row in [['Service', review.service], ['Goal', review.objective], ['Project', review.project], ['Main problem', review.problem], ['Features', review.features.join(', ')], ['Suggested', review.recommendation], ['Why it fits', review.why], ['Still needed', review.missing.join(', ')], ['Next step', review.next_step]]" :key="row[0]">
+            <div x-show="row[1]" class="flex gap-3 px-3 py-1.5">
+              <dt class="w-[88px] flex-none text-[#6B7280]" x-text="row[0]"></dt>
+              <dd class="min-w-0 flex-1 text-[#111827]" x-text="row[1]"></dd>
+            </div>
+          </template>
+        </dl>
+        <div x-show="!sent" class="space-y-2 border-t border-[#F3F4F6] px-3 py-3">
+          <p class="text-[12px] text-[#4B5563]">Something wrong? Tell me in the chat and I'll update it.</p>
+          <div class="grid gap-2 sm:grid-cols-2">
+            <label class="block"><span class="sr-only">Your name</span><input x-model="form.name" type="text" autocomplete="name" maxlength="80" placeholder="Your name" class="h-9 w-full rounded-[10px] border border-transparent bg-[#F3F6F9] px-3 text-[13px] text-[#111827] outline-none placeholder:text-[#9CA3AF] focus:border-[#76B900] focus:bg-white"></label>
+            <label class="block"><span class="sr-only">Email</span><input x-model="form.email" type="email" autocomplete="email" inputmode="email" maxlength="160" placeholder="you@company.com" class="h-9 w-full rounded-[10px] border border-transparent bg-[#F3F6F9] px-3 text-[13px] text-[#111827] outline-none placeholder:text-[#9CA3AF] focus:border-[#76B900] focus:bg-white"></label>
+            <label class="block sm:col-span-2"><span class="sr-only">Phone (optional)</span><input x-model="form.phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="Phone, with country code (optional)" class="h-9 w-full rounded-[10px] border border-transparent bg-[#F3F6F9] px-3 text-[13px] text-[#111827] outline-none placeholder:text-[#9CA3AF] focus:border-[#76B900] focus:bg-white"></label>
+          </div>
+          <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true"><input x-model="form.website" type="text" tabindex="-1" autocomplete="off" placeholder="Website"></div>
+          <label class="flex items-start gap-2 text-[12.5px] text-[#374151]"><input x-model="form.consent" type="checkbox" class="mt-0.5 h-4 w-4 flex-none accent-[#76B900]"><span>Share this summary and my details with the Zunkiree Labs team so they can contact me about it. See our <a href="/privacy-policy-zunkiree-labs/" class="underline underline-offset-2">privacy policy</a>.</span></label>
+          <p x-show="formError" x-cloak class="text-[12px] font-medium text-red-600" role="alert" x-text="formError"></p>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" @click="submit()" :disabled="sending" class="rounded-lg bg-[#76B900] px-3.5 py-1.5 font-medium text-white transition-colors hover:bg-[#5a9100] disabled:opacity-60" x-text="sending ? 'Sending…' : 'Send to the team'"></button>
+            <button type="button" @click="dismissReview()" :disabled="busy || sending" class="rounded-lg border border-[#D1D5DB] px-3.5 py-1.5 text-[#374151] hover:border-[#76B900]">Keep chatting</button>
+          </div>
+          <p class="text-[11.5px] text-[#6B7280]">Rather not share details here? Email <a href="mailto:{{ site.email }}" class="underline underline-offset-2">{{ site.email }}</a> or <a href="/schedule-a-call/" class="underline underline-offset-2">book a call</a>.</p>
+        </div>
+        <p x-show="sent" x-cloak class="border-t border-[#F3F4F6] px-3 py-2 text-[12.5px] font-medium text-[#5a9100]">✓ Sent to the team</p>
+      </div>
+    </template>
+
+    <div x-show="lastChips().length" x-cloak class="flex flex-wrap gap-2 pl-9">
+      <template x-for="c in lastChips()" :key="c">
+        <button type="button" @click="send(c)" class="rounded-lg border border-[#D1D5DB] px-3.5 py-1.5 text-[13px] text-[#111827] transition-colors hover:border-[#76B900] hover:bg-[#F0F5E8]" x-text="c"></button>
+      </template>
+    </div>
+  </div>
+
+  <div x-show="error" x-cloak class="flex items-center gap-2 border-t border-[#FDE68A] bg-[#FFFBEB] px-4 py-2 text-[12.5px] text-[#92400E]" role="alert">
+    <span class="flex-1" x-text="error"></span>
+    <button type="button" x-show="expired" @click="restart()" class="flex-none font-medium underline underline-offset-2">Start over</button>
+  </div>
+
+  <form x-show="showComposer()" @submit.prevent="send()" novalidate :class="shake ? 'zl-shake' : ''" class="border-t border-[#F1F2F4] px-3 pb-3 pt-2">
+    <div class="flex items-center gap-2">
+      <label for="concierge_input" class="sr-only" x-text="stage === 'email' ? 'Your email address' : stage === 'name' ? 'Your name' : 'Message Zunkiree Concierge'">Message Zunkiree Concierge</label>
+      <input x-ref="field" x-model="input" id="concierge_input" maxlength="2000" :disabled="busy" @input="if (stage !== 'chat') error = ''"
+        :type="stage === 'email' ? 'email' : 'text'" :inputmode="stage === 'email' ? 'email' : 'text'" :autocomplete="stage === 'email' ? 'email' : stage === 'name' ? 'name' : 'off'" :placeholder="stage === 'email' ? 'you@company.com' : stage === 'name' ? 'Your name' : 'Type your message…'"
+        class="h-10 min-w-0 flex-1 rounded-[10px] border border-transparent bg-[#F3F6F9] px-4 text-[14px] text-[#111827] outline-none transition-colors placeholder:text-[#9CA3AF] focus:border-[#76B900] focus:bg-white focus:ring-2 focus:ring-[#76B900]/25 disabled:opacity-60">
+      <button type="submit" aria-label="Send" :disabled="busy || !input.trim()" class="flex h-10 w-10 flex-none items-center justify-center rounded-lg bg-[#76B900] text-white transition-colors hover:bg-[#5a9100] disabled:opacity-50">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <p class="mt-1.5 px-1 text-[11px] text-[#9CA3AF]">AI assistant: replies can be wrong. Don't share passwords or payment details.</p>
+  </form>
+
+  {# Calendly, over the whole chat box ("Pick a time"). The iframe loads only when opened. #}
+  <div x-show="calOpen" x-cloak @keydown.escape="closeCal()" role="dialog" aria-modal="false" aria-label="Pick a time for a call" class="absolute inset-0 z-30 flex flex-col overflow-hidden rounded-[inherit] bg-white">
+    <div class="flex flex-none items-center justify-between gap-2 border-b border-[#E5E7EB] px-3 py-2">
+      <button type="button" x-ref="calBack" @click="closeCal()" class="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[13px] font-medium text-[#111827] hover:bg-[#F3F4F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900]">
+        <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        Back to chat
+      </button>
+      <a :href="bookUrl()" target="_blank" rel="noopener" class="text-[12px] font-medium text-[#5a9100] underline underline-offset-2">Open in a new tab</a>
+    </div>
+    <template x-if="calOpen">
+      <iframe :src="calSrc()" title="Pick a time with Zunkiree Labs (Calendly)" class="w-full flex-1 border-0" loading="lazy"></iframe>
+    </template>
+  </div>
+</div>

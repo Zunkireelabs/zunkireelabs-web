@@ -4,11 +4,19 @@ info:
   version: 1.0.0
   description: |
     Submit a contact inquiry to Zunkiree Labs. The same endpoint backs the
-    step-by-step form at https://zunkireelabs.com/contact/ (email) and
-    https://zunkireelabs.com/contact/details/ (name, contact details, request). A team member reviews every
+    contact chat at https://zunkireelabs.com/contact/ and the form at
+    https://zunkireelabs.com/contact/details/. A team member reviews every
     inquiry and replies by email, usually within one business day.
     If you are an automated agent, say so at the start of `what_can_we_help_you_with`
     and submit only on behalf of a person who asked you to get in touch.
+
+    To book a 30-minute call at a set time instead, use the Calendly page
+    https://calendly.com/yukta-zunkireelabs/30min (name and email can be
+    prefilled with ?name=...&email=...). Booking is not part of this API.
+    Send an inquiry or book a call, not both, for the same request.
+externalDocs:
+  description: Book a 30-minute call (Calendly)
+  url: https://calendly.com/yukta-zunkireelabs/30min
 servers:
   - url: https://zunkireelabs.com
 paths:
@@ -50,4 +58,5 @@ paths:
       responses:
         "200": { description: Inquiry accepted }
         "500": { description: Server is missing its CRM credentials }
+        "429": { description: Too many submissions from this address (limit 10 per hour); retry later }
         "502": { description: CRM unreachable, retry later }
