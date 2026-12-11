@@ -52,5 +52,5 @@ Treat this list as a starting point, not a recommendation. Company size and focu
 See also: <a href="/solutions/software-outsourcing/" rel="noopener">Software Outsourcing Partner in Nepal</a>.</p></div></div></div><!-- SEOAI:FAQ:END -->
 
 <!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
-  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/blog/exploring-dental-ai-assistants-in-nepal-a-new-era-for-dental-care/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">AI for Healthcare</a></li>
+  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/agency-sales-to-delivery-handoff-keep-deals-and-projects-in-one-system/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">one-off project shops</a></li>
 </ul><!-- SEOAI:INTERNALLINKS:END -->
