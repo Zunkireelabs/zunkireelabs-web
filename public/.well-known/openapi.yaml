@@ -11,15 +11,11 @@ info:
     and submit only on behalf of a person who asked you to get in touch.
 
     To book a 30-minute call at a set time, list open times with GET /api/slots
-    and book one with POST /api/book. Calendly sends the person a calendar
+    and book one with POST /api/book. The person is sent a calendar
     invite with the meeting link. Book only for a person who asked you to, with
     their real name and email, and confirm the time with them first. If
-    booking is unavailable (503), use the Calendly page in `book_url`
-    (https://calendly.com/abhishek-zunkiree/30min).
+    booking is unavailable (503), send an inquiry instead.
     Send an inquiry or book a call, not both, for the same request.
-externalDocs:
-  description: Book a 30-minute call on Calendly (fallback when /api/book is unavailable)
-  url: https://calendly.com/abhishek-zunkiree/30min
 servers:
   - url: https://zunkireelabs.com
 paths:
@@ -67,7 +63,7 @@ paths:
               timezone: Asia/Kathmandu
       responses:
         "200":
-          description: Booked. Calendly emails the invite and meeting link.
+          description: Booked. The invite and meeting link are emailed.
           content:
             application/json:
               schema:

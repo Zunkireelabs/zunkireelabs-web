@@ -4,9 +4,8 @@
    name but leaves before Submit is sent as a short lead as the page closes (sendStartLead), so they can still be followed up. A follow-up
    lead, marked as one, goes only if the visitor later reviews an AI summary, ticks consent and presses Send.
    After Submit, "Book a Demo" and "Talk to AI Expert" also get open call times as buttons (day, then time, then Confirm), booked by our server
-   through Calendly's API (/api/slots, /api/book: server/scheduling-core.js). Plain buttons and no robot check, so browser AIs can book too.
-   If that is not available (no token, Calendly refuses), a "Pick a time" button opens Calendly's own calendar inside the chat box instead;
-   when Calendly reports a booking there (postMessage from calendly.com), the chat confirms it.
+   in Google Calendar (/api/slots, /api/book: server/scheduling-core.js). Plain buttons and no robot check, so browser AIs can
+   book too. If booking is not available, the chat asks the visitor to email instead.
    The conversation, email, name and connect choice live in this browser only (localStorage; the phone number is never stored); assistant
    messages carry a server signature so earlier replies cannot be edited.
    The scripted wizard (partials/contact-wizard.njk) is untouched and still used on /contact/details/. #}
@@ -23,7 +22,6 @@
     /* Same text as WELCOME_MESSAGE in server/concierge-prompt.js: keep them in step. */
     const done = (first, email) => 'All set, ' + first + '! 🎉 Someone from our team will email ' + email + ' within one business day.\n\nIf you\'d like, tell me a bit about what you\'re working on and I\'ll pass it along.';
     const COUNTRIES = {{ countryCodes | dump | safe }};
-    const CALENDLY = {{ (env.CALENDLY_URL or site.calendlyUrl) | dump | safe }};
     const BOOK_TEXT = "Want to pick a time now? Choose a 30-minute slot that suits you, and we'll see you there.";
     const MORE_YES = 'Yes, I have a question';
     const MORE_NO = "No, that's all";
@@ -90,10 +88,9 @@
       ctl: null,
       typoKept: '', /* an address the visitor confirmed after we asked "did you mean" */
       shake: false,
-      calOpen: false, /* the Calendly panel over the chat */
       booked: false,
       slots: [], /* open call times (UTC ISO), from /api/slots */
-      slotState: '', /* '' | loading | ok | fallback (Calendly's calendar) */
+      slotState: '', /* '' | loading | ok | unavailable */
       slotDay: '',
       calMonth: '', /* the month shown in the booking calendar, YYYY-MM */
       slotPick: '',
@@ -116,10 +113,6 @@
         } catch (e) {}
         if (!this.msgs.length) this.fresh();
         else if (!this.booked && this.msgs.some((m) => m.book)) this.loadSlots();
-        /* Calendly tells the page when a time is booked. Only trust messages from calendly.com. */
-        window.addEventListener('message', (e) => {
-          if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled') this.onBooked(e.data.payload);
-        });
         /* Leaving (closing the tab, going to another page) before Submit: send the short lead then. */
         window.addEventListener('pagehide', () => this.sendStartLead());
         this.$nextTick(stick);
@@ -129,7 +122,7 @@
         this.msgs = [{ from: 'z', text: ASK_EMAIL, local: true }];
         this.stage = 'email'; this.email = ''; this.name = ''; this.connect = ''; this.country = DEFAULT_COUNTRY; this.phoneCountry = DEFAULT_COUNTRY; this.phone = ''; this.codeOpen = false; this.codeSearch = ''; this.countryOpen = false; this.countrySearch = '';
         this.submitting = false;
-        this.review = null; this.sent = false; this.leadSent = false; this.booked = false; this.calOpen = false; this.slots = []; this.slotState = ''; this.slotDay = ''; this.slotPick = ''; this.booking = false; this.error = ''; this.expired = false; this.human = false;
+        this.review = null; this.sent = false; this.leadSent = false; this.booked = false; this.slots = []; this.slotState = ''; this.slotDay = ''; this.slotPick = ''; this.booking = false; this.error = ''; this.expired = false; this.human = false;
         this.form = blankForm();
         this.save();
       },
@@ -321,7 +314,7 @@
         if (shown) this.msgs.push({ from: 'u', text: shown, local: true });
         this.phone = ''; this.stage = 'chat';
         this.msgs.push({ from: 'z', text: done(this.first(), this.email), local: true });
-        if (CALENDLY && (this.connect === 'Book a Demo' || this.connect === 'Talk to AI Expert')) {
+        if (this.connect === 'Book a Demo' || this.connect === 'Talk to AI Expert') {
           this.msgs.push({ from: 'z', text: BOOK_TEXT, local: true, book: true });
           this.loadSlots();
         }
@@ -352,16 +345,6 @@
           }).catch((e) => console.error('[concierge] start lead error', e));
         } catch (e) { console.error('[concierge] start lead error', e); }
       },
-      /* Calendly's inline embed: the same page, told it is embedded here, in the site's green. */
-      calSrc() {
-        const u = new URL(this.bookUrl());
-        u.searchParams.set('embed_domain', location.host);
-        u.searchParams.set('embed_type', 'Inline');
-        u.searchParams.set('hide_gdpr_banner', '1');
-        u.searchParams.set('hide_event_type_details', '1');
-        u.searchParams.set('primary_color', '76b900');
-        return u.toString();
-      },
       /* Open call times, shown as day and time buttons in the visitor's time zone. */
       async loadSlots() {
         this.slotState = 'loading';
@@ -369,10 +352,10 @@
           const r = await fetch('/api/slots', { signal: AbortSignal.timeout(10000) });
           const d = r.ok ? await r.json() : null;
           this.slots = (d && Array.isArray(d.slots)) ? d.slots.filter((t) => !isNaN(Date.parse(t))) : [];
-          this.slotState = this.slots.length ? 'ok' : 'fallback';
+          this.slotState = this.slots.length ? 'ok' : 'unavailable';
           if (this.slotState === 'ok' && !this.slotDays().includes(this.slotDay)) this.slotDay = this.slotDays()[0];
           if (this.slotDay) this.calMonth = this.slotDay.slice(0, 7);
-        } catch (e) { this.slotState = 'fallback'; }
+        } catch (e) { this.slotState = 'unavailable'; }
       },
       dayKey(t) { return new Date(t).toLocaleDateString('en-CA', { timeZone: TZ }); },
       slotDays() { return [...new Set(this.slots.map((t) => this.dayKey(t)))]; },
@@ -422,8 +405,8 @@
           } else if (r.status === 429) {
             this.nudge(d.error || 'Too many tries. Please try again later.');
           } else {
-            this.slotState = 'fallback'; this.slotPick = '';
-            this.nudge("I couldn't book that here. Use \"Pick a time\" to choose on our calendar instead.");
+            this.slotState = 'unavailable'; this.slotPick = '';
+            this.nudge("I couldn't book that just now.");
           }
         } catch (e) {
           console.error('[concierge] booking failed', e);
@@ -435,30 +418,6 @@
         this.msgs.push({ from: 'z', local: true, text: 'Is there anything else I can help you with?', chips: [MORE_YES, MORE_NO] });
         this.save();
       },
-      openCal() { this.calOpen = true; this.$nextTick(() => this.$refs.calBack && this.$refs.calBack.focus()); },
-      closeCal() { this.calOpen = false; this.focusInput(); },
-      /* Confirm at once, then add the day, date and time once the server has looked them up (/api/booking, which
-         asks Calendly). If that fails, the confirmation simply stays without the time. */
-      async onBooked(payload) {
-        if (this.booked) return;
-        this.booked = true; this.calOpen = false;
-        const tail = 'A calendar invite with the meeting link is on its way to ' + this.email + '. See you there.';
-        const msg = { from: 'z', local: true, text: "You're booked, " + this.first() + '! 🎉 ' + tail };
-        this.msgs.push(msg);
-        this.askMore(); this.focusInput();
-        const uri = payload && payload.event && payload.event.uri;
-        if (!uri) return;
-        try {
-          const r = await fetch('/api/booking?event=' + encodeURIComponent(uri), { signal: AbortSignal.timeout(8000) });
-          if (!r.ok) return;
-          const t = await r.json(); const when = this.whenText(t.start, t.end);
-          if (!when) return;
-          const m = this.msgs.find((x) => x === msg) || this.msgs.find((x) => x.text === msg.text);
-          if (!m) return;
-          m.text = "You're booked, " + this.first() + '! 🎉\n\n' + when + '\n\n' + tail;
-          this.save();
-        } catch (e) { console.error('[concierge] booking time lookup failed', e); }
-      },
       /* "📅 Tuesday, December 15, 2026 / 🕑 2:30 PM – 3:00 PM (GMT+5:45)", in the visitor's own time zone. */
       whenText(start, end) {
         const s = new Date(start); if (isNaN(s)) return '';
@@ -468,14 +427,6 @@
         const span = e && !isNaN(e) ? time(s) + ' – ' + time(e, true) : time(s, true);
         return '📅 ' + day + '\n🕑 ' + span.replace(/ (GMT[^ ]*|[A-Z]{2,5})$/, ' ($1)');
       },
-      bookUrl() {
-        if (!CALENDLY) return '';
-        const u = new URL(CALENDLY);
-        if (this.name) u.searchParams.set('name', this.name);
-        if (this.email) u.searchParams.set('email', this.email);
-        return u.toString();
-      },
-
       async reply() {
         this.busy = true; this.draft = ''; this.error = '';
         const ctl = new AbortController(); this.ctl = ctl;
@@ -678,7 +629,7 @@
                   <button type="button" role="radio" :aria-checked="slotPick === t" :data-start="t" @click="slotPick = t" class="whitespace-nowrap rounded-lg border px-1 py-1 text-[12.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900]" :class="slotPick === t ? 'border-[#76B900] bg-[#76B900] text-white' : 'border-[#E5E7EB] bg-white text-[#111827] hover:border-[#76B900]'" x-text="timeLabel(t)"></button>
                 </template>
               </div>
-              <p class="text-[11px] text-[#9CA3AF]">Times in <span x-text="tzLabel()"></span>. <button type="button" @click="openCal()" class="underline underline-offset-2 hover:text-[#5a9100]">More times on our calendar</button></p>
+              <p class="text-[11px] text-[#9CA3AF]">Times in <span x-text="tzLabel()"></span>. </p>
               <button type="button" x-show="slotPick" @click="bookSlot()" :disabled="booking" class="inline-flex flex-none items-center justify-center gap-1.5 rounded-lg bg-[#76B900] px-3 py-1.5 text-[12.5px] font-medium text-white transition-colors hover:bg-[#5a9100] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900] focus-visible:ring-offset-2">
                 <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                 <span x-text="booking ? 'Booking…' : 'Confirm ' + pickLabel()"></span>
@@ -687,12 +638,9 @@
               </div>
             </div>
           </template>
-          {# Fallback: Calendly's own calendar inside the chat box. #}
-          <template x-if="m.book && bookUrl() && !booked && slotState === 'fallback'">
-            <button type="button" @click="openCal()" class="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#76B900] px-3.5 py-2 text-[13px] font-medium text-white transition-colors hover:bg-[#5a9100] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900] focus-visible:ring-offset-2">
-              <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-              Pick a time
-            </button>
+          {# Booking not available: say how to reach us instead. #}
+          <template x-if="m.book && !booked && slotState === 'unavailable'">
+            <p class="mt-2 text-[13px] text-[#374151]">Online booking isn't available right now. Email <a href="mailto:{{ site.email }}" class="font-medium text-[#5a9100] underline underline-offset-2">{{ site.email }}</a> and we'll set up a time.</p>
           </template>
         </div>
       </div>
@@ -847,18 +795,4 @@
     </div>
     <p class="mt-1.5 px-1 text-[11px] text-[#9CA3AF]">AI assistant: replies can be wrong. Don't share passwords or payment details.</p>
   </form>
-
-  {# Calendly, over the whole chat box ("Pick a time"). The iframe loads only when opened. #}
-  <div x-show="calOpen" x-cloak @keydown.escape="closeCal()" role="dialog" aria-modal="false" aria-label="Pick a time for a call" class="absolute inset-0 z-30 flex flex-col overflow-hidden rounded-[inherit] bg-white">
-    <div class="flex flex-none items-center justify-between gap-2 border-b border-[#E5E7EB] px-3 py-2">
-      <button type="button" x-ref="calBack" @click="closeCal()" class="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[13px] font-medium text-[#111827] hover:bg-[#F3F4F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900]">
-        <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-        Back to chat
-      </button>
-      <a :href="bookUrl()" target="_blank" rel="noopener" class="text-[12px] font-medium text-[#5a9100] underline underline-offset-2">Open in a new tab</a>
-    </div>
-    <template x-if="calOpen">
-      <iframe :src="calSrc()" title="Pick a time with Zunkiree Labs (Calendly)" class="w-full flex-1 border-0" loading="lazy"></iframe>
-    </template>
-  </div>
 </div>
