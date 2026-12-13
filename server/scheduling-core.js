@@ -21,7 +21,7 @@ import { limiter, clientIp } from './rate-limit.js';
 
 const API = 'https://api.calendly.com';
 const TOKEN = () => process.env.CALENDLY_TOKEN;
-const EVENT_URL = () => (process.env.CALENDLY_URL || 'https://calendly.com/yukta-zunkireelabs/30min').replace(/\/+$/, '');
+const EVENT_URL = () => (process.env.CALENDLY_URL || 'https://calendly.com/abhishek-zunkiree/30min').replace(/\/+$/, '');
 const DAYS = 30; // Calendly allows up to 31 days per lookup
 
 // Office hours for calls, on top of the Calendly account's own availability:

@@ -15,11 +15,11 @@ info:
     invite with the meeting link. Book only for a person who asked you to, with
     their real name and email, and confirm the time with them first. If
     booking is unavailable (503), use the Calendly page in `book_url`
-    (https://calendly.com/yukta-zunkireelabs/30min).
+    (https://calendly.com/abhishek-zunkiree/30min).
     Send an inquiry or book a call, not both, for the same request.
 externalDocs:
   description: Book a 30-minute call on Calendly (fallback when /api/book is unavailable)
-  url: https://calendly.com/yukta-zunkireelabs/30min
+  url: https://calendly.com/abhishek-zunkiree/30min
 servers:
   - url: https://zunkireelabs.com
 paths:
