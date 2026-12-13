@@ -53,7 +53,7 @@
       ]
     },
     {
-      "source": "/(.*)\\.ya?ml",
+      "source": "/(.*)\\.(yaml|yml)",
       "headers": [
         {
           "key": "Content-Type",
