@@ -10,7 +10,6 @@ import http from 'node:http';
 import { proxyLeadSubmission, resolveFormKey } from './lead-proxy-core.js';
 import { checkEmailDomain } from './email-check-core.js';
 import { handleConcierge } from './concierge-core.js';
-import { handleBooking } from './booking-core.js';
 import { handleSlots, handleBook } from './scheduling-core.js';
 import { limiter, clientIp } from './rate-limit.js';
 
@@ -52,11 +51,6 @@ const server = http.createServer(async (req, res) => {
   // chat and for AI agents (see server/scheduling-core.js).
   if (url.pathname === '/api/slots') return handleSlots(req, res);
   if (url.pathname === '/api/book') return handleBook(req, res);
-
-  // GET /api/booking: the time of a call just booked in the chat's Calendly panel.
-  if (url.pathname === '/api/booking') {
-    return handleBooking(req, res);
-  }
 
   // GET /api/check-email?domain=example.com: does this domain accept mail?
   // Used by the contact chat to catch made-up domains. Only the domain is sent.

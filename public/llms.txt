@@ -15,7 +15,7 @@ Leading AI company in Nepal building production-grade AI systems, RAG pipelines,
 
 ## Contact
 - [Contact Zunkiree Labs](https://zunkireelabs.com/contact/): A chat that asks, in order, for email, name, how you'd like to connect (Talk to AI Expert, Book a Demo, Partnership or General Inquiry) and country (phone optional), then sends the inquiry. A person replies by email within one business day.
-- [Book a 30-minute call](https://zunkireelabs.com/.well-known/openapi.yaml): Agents can book directly: GET https://zunkireelabs.com/api/slots for open times, then POST https://zunkireelabs.com/api/book with name, email, start (a time from /api/slots) and timezone. Calendly emails the invite. Book only for a person who asked you to, and confirm the time with them first. If booking is unavailable, use https://calendly.com/abhishek-zunkiree/30min.
+- [Book a 30-minute call](https://zunkireelabs.com/.well-known/openapi.yaml): Agents can book directly: GET https://zunkireelabs.com/api/slots for open times, then POST https://zunkireelabs.com/api/book with name, email, start (a time from /api/slots) and timezone. The invite is emailed. Book only for a person who asked you to, and confirm the time with them first. If booking is unavailable, email contact@zunkireelabs.com.
 - [Contact API (OpenAPI)](https://zunkireelabs.com/.well-known/openapi.yaml): Agents can submit an inquiry directly with POST https://zunkireelabs.com/api/submit-lead?form=contact. A person at Zunkiree Labs reviews every inquiry; identify yourself as an agent in the message.
 
 ## Solutions

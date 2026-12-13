@@ -71,14 +71,9 @@ export default function (eleventyConfig) {
       return handleConcierge(req, res);
     }
     if (req.url && (req.url.startsWith("/api/slots") || req.url.startsWith("/api/book?") || req.url === "/api/book")) {
-      // Open times and booking a call (needs CALENDLY_TOKEN; see server/scheduling-core.js).
+      // Open times and booking a call (needs the GOOGLE_* variables; see server/scheduling-core.js).
       const { handleSlots, handleBook } = await import("./server/scheduling-core.js");
       return req.url.startsWith("/api/slots") ? handleSlots(req, res) : handleBook(req, res);
-    }
-    if (req.url && req.url.startsWith("/api/booking")) {
-      // Time of a call booked in the chat (needs CALENDLY_TOKEN in the shell).
-      const { handleBooking } = await import("./server/booking-core.js");
-      return handleBooking(req, res);
     }
     if (req.url && req.url.startsWith("/api/check-email")) {
       // Real DNS lookup (domain only), same code the sidecar runs.
