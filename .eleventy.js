@@ -70,6 +70,11 @@ export default function (eleventyConfig) {
       const { handleConcierge } = await import("./server/concierge-core.js");
       return handleConcierge(req, res);
     }
+    if (req.url && (req.url.startsWith("/api/slots") || req.url.startsWith("/api/book?") || req.url === "/api/book")) {
+      // Open times and booking a call (needs CALENDLY_TOKEN; see server/scheduling-core.js).
+      const { handleSlots, handleBook } = await import("./server/scheduling-core.js");
+      return req.url.startsWith("/api/slots") ? handleSlots(req, res) : handleBook(req, res);
+    }
     if (req.url && req.url.startsWith("/api/booking")) {
       // Time of a call booked in the chat (needs CALENDLY_TOKEN in the shell).
       const { handleBooking } = await import("./server/booking-core.js");

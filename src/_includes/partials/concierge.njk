@@ -3,8 +3,10 @@
    Leads go to /api/submit-lead?form=contact. Normally one: on Submit, with the connect choice, country and phone. A visitor who gives email +
    name but leaves before Submit is sent as a short lead as the page closes (sendStartLead), so they can still be followed up. A follow-up
    lead, marked as one, goes only if the visitor later reviews an AI summary, ticks consent and presses Send.
-   After Submit, "Book a Demo" and "Talk to AI Expert" also get a "Pick a time" button. It opens Calendly (site.calendlyUrl) inside the chat
-   box, name and email filled in; when Calendly reports a booking (postMessage from calendly.com), the chat confirms it.
+   After Submit, "Book a Demo" and "Talk to AI Expert" also get open call times as buttons (day, then time, then Confirm), booked by our server
+   through Calendly's API (/api/slots, /api/book: server/scheduling-core.js). Plain buttons and no robot check, so browser AIs can book too.
+   If that is not available (no token, Calendly refuses), a "Pick a time" button opens Calendly's own calendar inside the chat box instead;
+   when Calendly reports a booking there (postMessage from calendly.com), the chat confirms it.
    The conversation, email, name and connect choice live in this browser only (localStorage; the phone number is never stored); assistant
    messages carry a server signature so earlier replies cannot be edited.
    The scripted wizard (partials/contact-wizard.njk) is untouched and still used on /contact/details/. #}
@@ -23,6 +25,9 @@
     const COUNTRIES = {{ countryCodes | dump | safe }};
     const CALENDLY = {{ (env.CALENDLY_URL or site.calendlyUrl) | dump | safe }};
     const BOOK_TEXT = "Want to pick a time now? Choose a 30-minute slot that suits you, and we'll see you there.";
+    const MORE_YES = 'Yes, I have a question';
+    const MORE_NO = "No, that's all";
+    const TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; } })();
     /* Common email providers, for catching typos like gamil.com or gmail.con. Real domains near these (mail.com, gmx.com) are listed so they match exactly. */
     const EMAIL_DOMAINS = ['gmail.com', 'googlemail.com', 'yahoo.com', 'ymail.com', 'hotmail.com', 'outlook.com', 'live.com', 'msn.com', 'icloud.com', 'me.com', 'mac.com', 'aol.com', 'proton.me', 'protonmail.com', 'zoho.com', 'gmx.com', 'mail.com', 'yandex.com', 'rediffmail.com', 'yahoo.co.in', 'yahoo.co.uk', 'hotmail.co.uk', 'outlook.in'];
     /* Edit distance where swapping two neighbouring letters counts as one edit (gamil -> gmail). */
@@ -87,6 +92,12 @@
       shake: false,
       calOpen: false, /* the Calendly panel over the chat */
       booked: false,
+      slots: [], /* open call times (UTC ISO), from /api/slots */
+      slotState: '', /* '' | loading | ok | fallback (Calendly's calendar) */
+      slotDay: '',
+      calMonth: '', /* the month shown in the booking calendar, YYYY-MM */
+      slotPick: '',
+      booking: false,
 
       init() {
         const t = this.$refs.thread;
@@ -104,6 +115,7 @@
           }
         } catch (e) {}
         if (!this.msgs.length) this.fresh();
+        else if (!this.booked && this.msgs.some((m) => m.book)) this.loadSlots();
         /* Calendly tells the page when a time is booked. Only trust messages from calendly.com. */
         window.addEventListener('message', (e) => {
           if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled') this.onBooked(e.data.payload);
@@ -117,7 +129,7 @@
         this.msgs = [{ from: 'z', text: ASK_EMAIL, local: true }];
         this.stage = 'email'; this.email = ''; this.name = ''; this.connect = ''; this.country = DEFAULT_COUNTRY; this.phoneCountry = DEFAULT_COUNTRY; this.phone = ''; this.codeOpen = false; this.codeSearch = ''; this.countryOpen = false; this.countrySearch = '';
         this.submitting = false;
-        this.review = null; this.sent = false; this.leadSent = false; this.booked = false; this.calOpen = false; this.error = ''; this.expired = false; this.human = false;
+        this.review = null; this.sent = false; this.leadSent = false; this.booked = false; this.calOpen = false; this.slots = []; this.slotState = ''; this.slotDay = ''; this.slotPick = ''; this.booking = false; this.error = ''; this.expired = false; this.human = false;
         this.form = blankForm();
         this.save();
       },
@@ -167,6 +179,12 @@
         if (this.stage !== 'chat') return;
         if (v.length > 2000) { this.nudge('That message is a bit long. Please keep it under 2,000 characters.'); return; }
         this.error = ''; this.clearHints();
+        if ((v === MORE_YES || v === MORE_NO) && this.lastChips().includes(v)) {
+          this.msgs.push({ from: 'u', text: v, local: true });
+          this.msgs.push({ from: 'z', local: true, text: v === MORE_YES ? 'Sure, what would you like to know?' : "You're all set, " + this.first() + '. Have a great day! 👋' });
+          this.input = ''; this.save(); this.focusInput();
+          return;
+        }
         /* Any new message closes an open summary card; a correction makes the AI propose an updated one. */
         this.review = null;
         this.msgs.push({ from: 'u', text: v });
@@ -305,6 +323,7 @@
         this.msgs.push({ from: 'z', text: done(this.first(), this.email), local: true });
         if (CALENDLY && (this.connect === 'Book a Demo' || this.connect === 'Talk to AI Expert')) {
           this.msgs.push({ from: 'z', text: BOOK_TEXT, local: true, book: true });
+          this.loadSlots();
         }
         this.save(); this.focusInput();
       },
@@ -343,6 +362,79 @@
         u.searchParams.set('primary_color', '76b900');
         return u.toString();
       },
+      /* Open call times, shown as day and time buttons in the visitor's time zone. */
+      async loadSlots() {
+        this.slotState = 'loading';
+        try {
+          const r = await fetch('/api/slots', { signal: AbortSignal.timeout(10000) });
+          const d = r.ok ? await r.json() : null;
+          this.slots = (d && Array.isArray(d.slots)) ? d.slots.filter((t) => !isNaN(Date.parse(t))) : [];
+          this.slotState = this.slots.length ? 'ok' : 'fallback';
+          if (this.slotState === 'ok' && !this.slotDays().includes(this.slotDay)) this.slotDay = this.slotDays()[0];
+          if (this.slotDay) this.calMonth = this.slotDay.slice(0, 7);
+        } catch (e) { this.slotState = 'fallback'; }
+      },
+      dayKey(t) { return new Date(t).toLocaleDateString('en-CA', { timeZone: TZ }); },
+      slotDays() { return [...new Set(this.slots.map((t) => this.dayKey(t)))]; },
+      /* Month grid for the booking calendar: blanks before the 1st (weeks start on Sunday), then each day with
+         whether it has open times. Dates are calendar dates, so they do not depend on the time zone. */
+      calCells() {
+        if (!this.calMonth) return [];
+        const [y, m] = this.calMonth.split('-').map(Number);
+        const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(); const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+        const open = new Set(this.slotDays()); const today = this.dayKey(new Date());
+        const cells = Array.from({ length: first }, (_, i) => ({ key: 'b' + i, blank: true }));
+        for (let d = 1; d <= days; d++) {
+          const key = this.calMonth + '-' + String(d).padStart(2, '0');
+          cells.push({ key, day: d, open: open.has(key), today: key === today });
+        }
+        return cells;
+      },
+      calTitle() { if (!this.calMonth) return ''; const [y, m] = this.calMonth.split('-').map(Number); return new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }); },
+      calMonths() { return [...new Set(this.slotDays().map((k) => k.slice(0, 7)))]; },
+      calStep(n) { const ms = this.calMonths(); const i = ms.indexOf(this.calMonth) + n; if (i >= 0 && i < ms.length) { this.calMonth = ms[i]; const d = this.slotDays().find((k) => k.startsWith(this.calMonth)); if (d) { this.slotDay = d; this.slotPick = ''; } } },
+      calDayLabel(key) { const [y, m, d] = key.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' }); },
+      dayLabel(key) { const t = this.slots.find((x) => this.dayKey(x) === key); return t ? new Date(t).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: TZ }) : key; },
+      dayTimes() { return this.slots.filter((t) => this.dayKey(t) === this.slotDay); },
+      timeLabel(t) { return new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: TZ }); },
+      pickLabel() { return this.slotPick ? new Date(this.slotPick).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: TZ }) + ' at ' + this.timeLabel(this.slotPick) : ''; },
+      tzLabel() { try { return new Intl.DateTimeFormat('en-US', { timeZoneName: 'short', timeZone: TZ }).formatToParts(new Date()).find((p) => p.type === 'timeZoneName').value; } catch (e) { return TZ; } },
+      async bookSlot() {
+        if (!this.slotPick || this.booking || this.booked) return;
+        this.booking = true;
+        try {
+          const r = await fetch('/api/book', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: this.name, email: this.email, start: this.slotPick, timezone: TZ }),
+            signal: AbortSignal.timeout(20000)
+          });
+          const d = await r.json().catch(() => ({}));
+          if (r.ok && d.ok) {
+            this.booked = true; this.slotPick = '';
+            const when = this.whenText(d.start, d.end);
+            this.msgs.push({ from: 'z', local: true, text: "You're booked, " + this.first() + '! 🎉\n\n' + when + '\n\nA calendar invite with the meeting link is on its way to ' + this.email + '. See you there.' });
+            this.askMore(); this.focusInput();
+          } else if (r.status === 409) {
+            this.slotPick = '';
+            if (Array.isArray(d.slots)) this.slots = d.slots; else await this.loadSlots();
+            this.nudge('Sorry, that time was just taken. Please choose another.');
+          } else if (r.status === 429) {
+            this.nudge(d.error || 'Too many tries. Please try again later.');
+          } else {
+            this.slotState = 'fallback'; this.slotPick = '';
+            this.nudge("I couldn't book that here. Use \"Pick a time\" to choose on our calendar instead.");
+          }
+        } catch (e) {
+          console.error('[concierge] booking failed', e);
+          this.nudge("That didn't go through. Please try again.");
+        } finally { this.booking = false; }
+      },
+      /* After a booking, keep the conversation going. */
+      askMore() {
+        this.msgs.push({ from: 'z', local: true, text: 'Is there anything else I can help you with?', chips: [MORE_YES, MORE_NO] });
+        this.save();
+      },
       openCal() { this.calOpen = true; this.$nextTick(() => this.$refs.calBack && this.$refs.calBack.focus()); },
       closeCal() { this.calOpen = false; this.focusInput(); },
       /* Confirm at once, then add the day, date and time once the server has looked them up (/api/booking, which
@@ -353,7 +445,7 @@
         const tail = 'A calendar invite with the meeting link is on its way to ' + this.email + '. See you there.';
         const msg = { from: 'z', local: true, text: "You're booked, " + this.first() + '! 🎉 ' + tail };
         this.msgs.push(msg);
-        this.save(); this.focusInput();
+        this.askMore(); this.focusInput();
         const uri = payload && payload.event && payload.event.uri;
         if (!uri) return;
         try {
@@ -546,9 +638,57 @@
     <template x-for="(m, i) in msgs" :key="i">
       <div class="flex items-end gap-2" :class="m.from === 'u' ? 'flex-row-reverse' : ''">
         <template x-if="m.from === 'z'"><img src="/assets/images/favicon.png" alt="" width="28" height="28" class="h-7 w-7 flex-none rounded-md object-cover"></template>
-        <div class="max-w-[80%]">
+        <div class="min-w-0" :class="m.book && !booked && slotState === 'ok' ? 'flex-1' : 'max-w-[80%]'">
           <p class="whitespace-pre-line break-words rounded-xl px-3.5 py-2 text-[14px] leading-snug" :class="m.from === 'u' ? 'rounded-br-[2px] bg-[#76B900] text-white' : 'rounded-bl-[2px] bg-[#F3F4F6] text-[#111827]'" x-text="m.text"></p>
-          <template x-if="m.book && bookUrl() && !booked">
+          {# Open times as buttons: day, then time, then Confirm. Booked through our server, so browser AIs can book too. #}
+          <template x-if="m.book && !booked && slotState === 'loading'">
+            <p class="mt-2 text-[12px] text-[#6B7280]">Loading open times…</p>
+          </template>
+          <template x-if="m.book && !booked && slotState === 'ok'">
+            <div class="mt-2 flex w-full flex-col gap-3 sm:flex-row" role="group" aria-label="Book a 30-minute call">
+              {# Month calendar: days with open times are clickable, others are greyed out. #}
+              <div class="w-full max-w-[300px] flex-none self-start rounded-xl border border-[#E5E7EB] bg-white p-2.5 sm:w-[280px]">
+                <div class="mb-1.5 flex items-center justify-between">
+                  <button type="button" @click="calStep(-1)" :disabled="calMonths().indexOf(calMonth) <= 0" aria-label="Previous month" class="rounded-md p-1 text-[#374151] hover:bg-[#F3F4F6] disabled:opacity-30 disabled:hover:bg-transparent"><svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+                  <p class="text-[13px] font-semibold text-[#111827]" x-text="calTitle()" aria-live="polite"></p>
+                  <button type="button" @click="calStep(1)" :disabled="calMonths().indexOf(calMonth) >= calMonths().length - 1" aria-label="Next month" class="rounded-md p-1 text-[#374151] hover:bg-[#F3F4F6] disabled:opacity-30 disabled:hover:bg-transparent"><svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+                </div>
+                <div class="grid grid-cols-7 text-center text-[10.5px] font-medium uppercase text-[#9CA3AF]" aria-hidden="true">
+                  <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div class="mt-1 grid grid-cols-7 gap-0.5" role="radiogroup" aria-label="Day">
+                  <template x-for="c in calCells()" :key="c.key">
+                    <div class="flex justify-center">
+                      <template x-if="c.blank"><span class="h-8 w-8"></span></template>
+                      <template x-if="!c.blank">
+                        <button type="button" role="radio" :aria-checked="slotDay === c.key" :disabled="!c.open" :aria-label="calDayLabel(c.key) + (c.open ? '' : ', no open times')" :data-date="c.key" @click="slotDay = c.key; slotPick = ''"
+                          class="relative h-8 w-8 rounded-full text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900]"
+                          :class="slotDay === c.key ? 'bg-[#76B900] font-semibold text-white' : (c.open ? 'bg-[#F0F5E8] font-semibold text-[#3f6600] hover:bg-[#E2EDCF]' : 'cursor-default text-[#C4C8CE]')"
+                          x-text="c.day"></button>
+                      </template>
+                    </div>
+                  </template>
+                </div>
+              </div>
+              <div class="relative min-w-0 flex-1">
+              <div class="flex flex-col gap-2 sm:absolute sm:inset-0">
+              <p x-show="slotDay" class="text-[12px] font-medium text-[#374151]" x-text="slotDay ? calDayLabel(slotDay) : ''"></p>
+              <div class="grid min-h-0 grid-cols-3 content-start gap-1.5 p-0.5 sm:flex-1 sm:overflow-y-auto" data-lenis-prevent role="radiogroup" :aria-label="'Time on ' + dayLabel(slotDay) + ' (' + tzLabel() + ')'">
+                <template x-for="t in dayTimes()" :key="t">
+                  <button type="button" role="radio" :aria-checked="slotPick === t" :data-start="t" @click="slotPick = t" class="whitespace-nowrap rounded-lg border px-1 py-1 text-[12.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900]" :class="slotPick === t ? 'border-[#76B900] bg-[#76B900] text-white' : 'border-[#E5E7EB] bg-white text-[#111827] hover:border-[#76B900]'" x-text="timeLabel(t)"></button>
+                </template>
+              </div>
+              <p class="text-[11px] text-[#9CA3AF]">Times in <span x-text="tzLabel()"></span>. <button type="button" @click="openCal()" class="underline underline-offset-2 hover:text-[#5a9100]">More times on our calendar</button></p>
+              <button type="button" x-show="slotPick" @click="bookSlot()" :disabled="booking" class="inline-flex flex-none items-center justify-center gap-1.5 rounded-lg bg-[#76B900] px-3 py-1.5 text-[12.5px] font-medium text-white transition-colors hover:bg-[#5a9100] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900] focus-visible:ring-offset-2">
+                <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <span x-text="booking ? 'Booking…' : 'Confirm ' + pickLabel()"></span>
+              </button>
+              </div>
+              </div>
+            </div>
+          </template>
+          {# Fallback: Calendly's own calendar inside the chat box. #}
+          <template x-if="m.book && bookUrl() && !booked && slotState === 'fallback'">
             <button type="button" @click="openCal()" class="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#76B900] px-3.5 py-2 text-[13px] font-medium text-white transition-colors hover:bg-[#5a9100] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900] focus-visible:ring-offset-2">
               <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
               Pick a time

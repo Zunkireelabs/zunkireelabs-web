@@ -11,6 +11,7 @@ import { proxyLeadSubmission, resolveFormKey } from './lead-proxy-core.js';
 import { checkEmailDomain } from './email-check-core.js';
 import { handleConcierge } from './concierge-core.js';
 import { handleBooking } from './booking-core.js';
+import { handleSlots, handleBook } from './scheduling-core.js';
 import { limiter, clientIp } from './rate-limit.js';
 
 // Per visitor (see server/rate-limit.js). A real visitor sends one or two
@@ -46,6 +47,11 @@ const server = http.createServer(async (req, res) => {
   if (url.pathname === '/api/concierge') {
     return handleConcierge(req, res);
   }
+
+  // GET /api/slots and POST /api/book: open times and booking a call, for the
+  // chat and for AI agents (see server/scheduling-core.js).
+  if (url.pathname === '/api/slots') return handleSlots(req, res);
+  if (url.pathname === '/api/book') return handleBook(req, res);
 
   // GET /api/booking: the time of a call just booked in the chat's Calendly panel.
   if (url.pathname === '/api/booking') {
