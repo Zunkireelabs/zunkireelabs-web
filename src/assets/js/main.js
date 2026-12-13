@@ -1,6 +1,10 @@
 // Import GA4 analytics tracking
 import './analytics.js';
 
+// Phone number rules per country, for the contact chat (partials/concierge.njk).
+// Loaded on demand as a separate chunk, so pages that never check a phone number do not download it.
+window.zlLoadPhone = () => import('libphonenumber-js/min');
+
 // Import Alpine.js and plugins
 import Alpine from 'alpinejs';
 import collapse from '@alpinejs/collapse';

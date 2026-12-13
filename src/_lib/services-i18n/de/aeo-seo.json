@@ -204,49 +204,49 @@
       "name": "Ahrefs",
       "category": "SEO-Tool",
       "description": "Backlink-Analyse",
-      "logo": "https://cdn.simpleicons.org/ahrefs/FF6600"
+      "logo": "/assets/images/tech/ahrefs.svg"
     },
     {
       "name": "Semrush",
       "category": "SEO-Tool",
       "description": "Keyword-Recherche",
-      "logo": "https://cdn.worldvectorlogo.com/logos/semrush.svg"
+      "logo": "/assets/images/tech/semrush.svg"
     },
     {
       "name": "Screaming Frog",
       "category": "Crawler",
       "description": "Technisches Audit",
-      "logo": "https://cdn.simpleicons.org/screamingfrog/9DCA31"
+      "logo": "/assets/images/tech/screamingfrog.png"
     },
     {
       "name": "Google Search Console",
       "category": "Analytics",
       "description": "Suchdaten",
-      "logo": "https://cdn.worldvectorlogo.com/logos/google-search-console.svg"
+      "logo": "/assets/images/tech/googlesearchconsole.svg"
     },
     {
       "name": "Schema.org",
       "category": "Strukturierte Daten",
       "description": "Markup-Standard",
-      "logo": "https://schema.org/docs/favicon.ico"
+      "logo": "/assets/images/tech/schemadotorg.png"
     },
     {
       "name": "PageSpeed Insights",
       "category": "Performance",
       "description": "Core Web Vitals",
-      "logo": "https://cdn.worldvectorlogo.com/logos/google-lighthouse.svg"
+      "logo": "/assets/images/tech/lighthouse.svg"
     },
     {
       "name": "Clearscope",
       "category": "Content",
       "description": "Content-Optimierung",
-      "logo": "https://cdn.simpleicons.org/c/5046E5"
+      "logo": "/assets/images/tech/clearscope.png"
     },
     {
       "name": "Surfer SEO",
       "category": "Content",
       "description": "On-Page-SEO",
-      "logo": "https://cdn.simpleicons.org/surfshark/178BF1"
+      "logo": "/assets/images/tech/surfer.svg"
     }
   ],
   "faq": [

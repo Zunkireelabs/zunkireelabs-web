@@ -211,49 +211,49 @@
       "name": "React",
       "category": "Frontend",
       "description": "UI-framework",
-      "logo": "https://cdn.worldvectorlogo.com/logos/react-2.svg"
+      "logo": "/assets/images/tech/react.svg"
     },
     {
       "name": "Node.js",
       "category": "Backend",
       "description": "Serverruntime",
-      "logo": "https://cdn.worldvectorlogo.com/logos/nodejs-icon.svg"
+      "logo": "/assets/images/tech/nodedotjs.svg"
     },
     {
       "name": "PostgreSQL",
       "category": "Database",
       "description": "Gegevensopslag",
-      "logo": "https://cdn.worldvectorlogo.com/logos/postgresql.svg"
+      "logo": "/assets/images/tech/postgresql.svg"
     },
     {
       "name": "TypeScript",
       "category": "Taal",
       "description": "Typeveiligheid",
-      "logo": "https://cdn.worldvectorlogo.com/logos/typescript.svg"
+      "logo": "/assets/images/tech/typescript.svg"
     },
     {
       "name": "Next.js",
       "category": "Framework",
       "description": "Full stack",
-      "logo": "https://cdn.worldvectorlogo.com/logos/next-js.svg"
+      "logo": "/assets/images/tech/nextdotjs.svg"
     },
     {
       "name": "Prisma",
       "category": "ORM",
       "description": "Datalaag",
-      "logo": "https://cdn.worldvectorlogo.com/logos/prisma-2.svg"
+      "logo": "/assets/images/tech/prisma.svg"
     },
     {
       "name": "AWS",
       "category": "Cloud",
       "description": "Infrastructuur",
-      "logo": "https://cdn.worldvectorlogo.com/logos/aws-2.svg"
+      "logo": "/assets/images/tech/amazonaws.svg"
     },
     {
       "name": "Docker",
       "category": "DevOps",
       "description": "Containers",
-      "logo": "https://cdn.worldvectorlogo.com/logos/docker-4.svg"
+      "logo": "/assets/images/tech/docker.svg"
     }
   ],
   "faq": [

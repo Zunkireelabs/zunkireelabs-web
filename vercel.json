@@ -53,6 +53,15 @@
       ]
     },
     {
+      "source": "/(.*)\\.(yaml|yml)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/yaml; charset=utf-8"
+        }
+      ]
+    },
+    {
       "source": "/(.*)\\.md",
       "headers": [
         {
