@@ -99,3 +99,10 @@ Spider 2.0 showed that models which looked excellent on tidy benchmarks struggle
 - Spider 2.0 project, [benchmark and leaderboard page](https://spider2-sql.github.io/), accessed October 2026
 
 </div>
+
+<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
+  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/agency-utilization-and-resourcing-see-overbooked-vs-capacity-in-real-time/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">agency resourcing</a></li>
+  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/agency-utilization-and-resourcing-see-overbooked-vs-capacity-in-real-time/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">spotting overbooking</a></li>
+  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/agency-utilization-and-resourcing-see-overbooked-vs-capacity-in-real-time/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">agency utilization and resourcing</a></li>
+</ul><!-- SEOAI:INTERNALLINKS:END -->
+
