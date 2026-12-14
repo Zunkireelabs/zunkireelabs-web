@@ -1,9 +1,9 @@
 ---
 title: "Microsoft Agent 365: How It Governs Enterprise AI Agents"
-seoTitle: "Microsoft Agent 365: Governing Enterprise AI Agents"
+seoTitle: "What Is Microsoft Agent 365? Overview and Key Capabilities" # SEOAI:TITLE
 shortLabel: "Microsoft Agent 365"
 translationKey: "microsoft-agent-365-what-it-is-and-how-it-governs-enterprise-ai-agents"
-description: "Microsoft's Ignite 2026 Agent 365 update adds agent identities, discovery and cost controls. What is live, what is preview, and what a mid-sized firm should do."
+description: "Microsoft Agent 365 finds, identifies, controls and costs AI agents, including other vendors' agents. Some features remain in preview; no prices are listed." # SEOAI:METADESCRIPTION
 date: 2026-11-20
 lastUpdated: 2026-11-20
 category: Insights
