@@ -56,6 +56,18 @@ services:
     restart: unless-stopped
     environment:
       - EDGEX_CRM_TOKEN=${EDGEX_CRM_TOKEN}
+      # Contact chat (server/concierge-core.js). Without ANTHROPIC_API_KEY the
+      # chat runs in demo mode. CONCIERGE_SECRET signs chat history so it
+      # survives restarts; CONCIERGE_DAILY_CAP limits AI replies per day.
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - CONCIERGE_SECRET=${CONCIERGE_SECRET:-}
+      - CONCIERGE_DAILY_CAP=${CONCIERGE_DAILY_CAP:-2000}
+      # Google Calendar booking (server/google-calendar.js). Without the three
+      # credentials, in-chat booking is unavailable.
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET:-}
+      - GOOGLE_REFRESH_TOKEN=${GOOGLE_REFRESH_TOKEN:-}
+      - GOOGLE_CALENDAR_ID=${GOOGLE_CALENDAR_ID:-}
     healthcheck:
       test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:3001/health"]
       interval: 30s

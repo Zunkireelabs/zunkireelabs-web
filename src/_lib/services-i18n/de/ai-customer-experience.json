@@ -218,49 +218,49 @@
       "name": "OpenAI",
       "category": "LLM",
       "description": "GPT-4 Turbo",
-      "logo": "https://cdn.worldvectorlogo.com/logos/openai-2.svg"
+      "logo": "/assets/images/tech/openai.svg"
     },
     {
       "name": "Intercom",
       "category": "Plattform",
       "description": "Kundenkommunikation",
-      "logo": "https://cdn.worldvectorlogo.com/logos/intercom-1.svg"
+      "logo": "/assets/images/tech/intercom.svg"
     },
     {
       "name": "Zendesk",
       "category": "Plattform",
       "description": "Helpdesk",
-      "logo": "https://cdn.worldvectorlogo.com/logos/zendesk-1.svg"
+      "logo": "/assets/images/tech/zendesk.svg"
     },
     {
       "name": "Twilio",
       "category": "Sprache",
       "description": "Sprache & SMS",
-      "logo": "https://cdn.worldvectorlogo.com/logos/twilio-2.svg"
+      "logo": "/assets/images/tech/twilio.svg"
     },
     {
       "name": "Segment",
       "category": "Daten",
       "description": "Kundendaten",
-      "logo": "https://cdn.worldvectorlogo.com/logos/segment-1.svg"
+      "logo": "/assets/images/tech/segment.svg"
     },
     {
       "name": "Python",
       "category": "Programmiersprache",
       "description": "Backend-Logik",
-      "logo": "https://cdn.worldvectorlogo.com/logos/python-5.svg"
+      "logo": "/assets/images/tech/python.svg"
     },
     {
       "name": "Redis",
       "category": "Cache",
       "description": "Sitzungsstatus",
-      "logo": "https://cdn.worldvectorlogo.com/logos/redis.svg"
+      "logo": "/assets/images/tech/redis.svg"
     },
     {
       "name": "AWS",
       "category": "Cloud",
       "description": "Infrastruktur",
-      "logo": "https://cdn.worldvectorlogo.com/logos/aws-2.svg"
+      "logo": "/assets/images/tech/amazonaws.svg"
     }
   ],
   "faq": [

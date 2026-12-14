@@ -217,49 +217,49 @@
         "name": "OpenAI",
         "category": "LLM",
         "description": "GPT-4, Embeddings",
-        "logo": "https://cdn.worldvectorlogo.com/logos/openai-2.svg"
+        "logo": "/assets/images/tech/openai.svg"
       },
       {
         "name": "Anthropic",
         "category": "LLM",
         "description": "Claude, Safety",
-        "logo": "https://cdn.simpleicons.org/anthropic/191919"
+        "logo": "/assets/images/tech/anthropic.svg"
       },
       {
         "name": "LangChain",
         "category": "Framework",
         "description": "RAG Pipelines",
-        "logo": "https://cdn.worldvectorlogo.com/logos/langchain-1.svg"
+        "logo": "/assets/images/tech/langchain.svg"
       },
       {
         "name": "Pinecone",
         "category": "Vector DB",
         "description": "Embeddings Storage",
-        "logo": "https://cdn.simpleicons.org/pinecone/000000"
+        "logo": "/assets/images/tech/pinecone.svg"
       },
       {
         "name": "Python",
         "category": "Language",
         "description": "ML & Backend",
-        "logo": "https://cdn.worldvectorlogo.com/logos/python-5.svg"
+        "logo": "/assets/images/tech/python.svg"
       },
       {
         "name": "FastAPI",
         "category": "Framework",
         "description": "API Development",
-        "logo": "https://cdn.worldvectorlogo.com/logos/fastapi-1.svg"
+        "logo": "/assets/images/tech/fastapi.svg"
       },
       {
         "name": "AWS",
         "category": "Cloud",
         "description": "Infrastructure",
-        "logo": "https://cdn.worldvectorlogo.com/logos/aws-2.svg"
+        "logo": "/assets/images/tech/amazonaws.svg"
       },
       {
         "name": "PostgreSQL",
         "category": "Database",
         "description": "Data Storage",
-        "logo": "https://cdn.worldvectorlogo.com/logos/postgresql.svg"
+        "logo": "/assets/images/tech/postgresql.svg"
       }
     ],
     "faq": [
@@ -512,49 +512,49 @@
         "name": "OpenAI",
         "category": "LLM",
         "description": "GPT-4 Turbo",
-        "logo": "https://cdn.worldvectorlogo.com/logos/openai-2.svg"
+        "logo": "/assets/images/tech/openai.svg"
       },
       {
         "name": "Intercom",
         "category": "Platform",
         "description": "Customer Messaging",
-        "logo": "https://cdn.worldvectorlogo.com/logos/intercom-1.svg"
+        "logo": "/assets/images/tech/intercom.svg"
       },
       {
         "name": "Zendesk",
         "category": "Platform",
         "description": "Help Desk",
-        "logo": "https://cdn.worldvectorlogo.com/logos/zendesk-1.svg"
+        "logo": "/assets/images/tech/zendesk.svg"
       },
       {
         "name": "Twilio",
         "category": "Voice",
         "description": "Voice & SMS",
-        "logo": "https://cdn.worldvectorlogo.com/logos/twilio-2.svg"
+        "logo": "/assets/images/tech/twilio.svg"
       },
       {
         "name": "Segment",
         "category": "Data",
         "description": "Customer Data",
-        "logo": "https://cdn.worldvectorlogo.com/logos/segment-1.svg"
+        "logo": "/assets/images/tech/segment.svg"
       },
       {
         "name": "Python",
         "category": "Language",
         "description": "Backend Logic",
-        "logo": "https://cdn.worldvectorlogo.com/logos/python-5.svg"
+        "logo": "/assets/images/tech/python.svg"
       },
       {
         "name": "Redis",
         "category": "Cache",
         "description": "Session State",
-        "logo": "https://cdn.worldvectorlogo.com/logos/redis.svg"
+        "logo": "/assets/images/tech/redis.svg"
       },
       {
         "name": "AWS",
         "category": "Cloud",
         "description": "Infrastructure",
-        "logo": "https://cdn.worldvectorlogo.com/logos/aws-2.svg"
+        "logo": "/assets/images/tech/amazonaws.svg"
       }
     ],
     "faq": [
@@ -816,49 +816,49 @@
         "name": "OpenAI",
         "category": "LLM",
         "description": "GPT-4 Turbo",
-        "logo": "https://cdn.worldvectorlogo.com/logos/openai-2.svg"
+        "logo": "/assets/images/tech/openai.svg"
       },
       {
         "name": "LangChain",
         "category": "Framework",
         "description": "Agent Framework",
-        "logo": "https://cdn.worldvectorlogo.com/logos/langchain-1.svg"
+        "logo": "/assets/images/tech/langchain.svg"
       },
       {
         "name": "Shopify",
         "category": "Platform",
         "description": "Ecommerce API",
-        "logo": "https://cdn.worldvectorlogo.com/logos/shopify.svg"
+        "logo": "/assets/images/tech/shopify.svg"
       },
       {
         "name": "WooCommerce",
         "category": "Platform",
         "description": "WordPress Ecommerce",
-        "logo": "https://cdn.worldvectorlogo.com/logos/woocommerce.svg"
+        "logo": "/assets/images/tech/woocommerce.svg"
       },
       {
         "name": "eSewa",
         "category": "Payments",
         "description": "Nepal Payments",
-        "logo": "/assets/images/esewa-logo.svg"
+        "logo": "/assets/images/tech/esewa.png"
       },
       {
         "name": "Khalti",
         "category": "Payments",
         "description": "Nepal Payments",
-        "logo": "/assets/images/khalti-logo.svg"
+        "logo": "/assets/images/tech/khalti.png"
       },
       {
         "name": "FastAPI",
         "category": "Framework",
         "description": "API Development",
-        "logo": "https://cdn.worldvectorlogo.com/logos/fastapi-1.svg"
+        "logo": "/assets/images/tech/fastapi.svg"
       },
       {
         "name": "PostgreSQL",
         "category": "Database",
         "description": "Data Storage",
-        "logo": "https://cdn.worldvectorlogo.com/logos/postgresql.svg"
+        "logo": "/assets/images/tech/postgresql.svg"
       }
     ],
     "faq": [
@@ -1124,49 +1124,49 @@
         "name": "Snowflake",
         "category": "Warehouse",
         "description": "Cloud DW",
-        "logo": "https://cdn.worldvectorlogo.com/logos/snowflake.svg"
+        "logo": "/assets/images/tech/snowflake.svg"
       },
       {
         "name": "dbt",
         "category": "Transform",
         "description": "Data Modeling",
-        "logo": "https://cdn.worldvectorlogo.com/logos/dbt.svg"
+        "logo": "/assets/images/tech/dbt.svg"
       },
       {
         "name": "Airflow",
         "category": "Orchestration",
         "description": "Workflow DAGs",
-        "logo": "https://cdn.worldvectorlogo.com/logos/apache-airflow.svg"
+        "logo": "/assets/images/tech/apacheairflow.svg"
       },
       {
         "name": "Fivetran",
         "category": "Ingestion",
         "description": "ELT Pipelines",
-        "logo": "https://cdn.simpleicons.org/fivetran/0073FF"
+        "logo": "/assets/images/tech/fivetran.png"
       },
       {
         "name": "Pinecone",
         "category": "Vector DB",
         "description": "Embeddings",
-        "logo": "https://cdn.simpleicons.org/pinecone/000000"
+        "logo": "/assets/images/tech/pinecone.svg"
       },
       {
         "name": "Spark",
         "category": "Processing",
         "description": "Big Data",
-        "logo": "https://cdn.worldvectorlogo.com/logos/apache-spark-5.svg"
+        "logo": "/assets/images/tech/apachespark.svg"
       },
       {
         "name": "Kafka",
         "category": "Streaming",
         "description": "Event Streams",
-        "logo": "https://cdn.worldvectorlogo.com/logos/kafka.svg"
+        "logo": "/assets/images/tech/apachekafka.svg"
       },
       {
         "name": "Databricks",
         "category": "Platform",
         "description": "Lakehouse",
-        "logo": "https://cdn.worldvectorlogo.com/logos/databricks.svg"
+        "logo": "/assets/images/tech/databricks.svg"
       }
     ],
     "faq": [
@@ -1428,49 +1428,49 @@
         "name": "React",
         "category": "Frontend",
         "description": "UI Framework",
-        "logo": "https://cdn.worldvectorlogo.com/logos/react-2.svg"
+        "logo": "/assets/images/tech/react.svg"
       },
       {
         "name": "Node.js",
         "category": "Backend",
         "description": "Server Runtime",
-        "logo": "https://cdn.worldvectorlogo.com/logos/nodejs-icon.svg"
+        "logo": "/assets/images/tech/nodedotjs.svg"
       },
       {
         "name": "PostgreSQL",
         "category": "Database",
         "description": "Data Storage",
-        "logo": "https://cdn.worldvectorlogo.com/logos/postgresql.svg"
+        "logo": "/assets/images/tech/postgresql.svg"
       },
       {
         "name": "TypeScript",
         "category": "Language",
         "description": "Type Safety",
-        "logo": "https://cdn.worldvectorlogo.com/logos/typescript.svg"
+        "logo": "/assets/images/tech/typescript.svg"
       },
       {
         "name": "Next.js",
         "category": "Framework",
         "description": "Full Stack",
-        "logo": "https://cdn.worldvectorlogo.com/logos/next-js.svg"
+        "logo": "/assets/images/tech/nextdotjs.svg"
       },
       {
         "name": "Prisma",
         "category": "ORM",
         "description": "Data Layer",
-        "logo": "https://cdn.worldvectorlogo.com/logos/prisma-2.svg"
+        "logo": "/assets/images/tech/prisma.svg"
       },
       {
         "name": "AWS",
         "category": "Cloud",
         "description": "Infrastructure",
-        "logo": "https://cdn.worldvectorlogo.com/logos/aws-2.svg"
+        "logo": "/assets/images/tech/amazonaws.svg"
       },
       {
         "name": "Docker",
         "category": "DevOps",
         "description": "Containers",
-        "logo": "https://cdn.worldvectorlogo.com/logos/docker-4.svg"
+        "logo": "/assets/images/tech/docker.svg"
       }
     ],
     "faq": [
@@ -1729,49 +1729,49 @@
         "name": "Next.js",
         "category": "Framework",
         "description": "Full Stack React",
-        "logo": "https://cdn.worldvectorlogo.com/logos/next-js.svg"
+        "logo": "/assets/images/tech/nextdotjs.svg"
       },
       {
         "name": "Stripe",
         "category": "Payments",
         "description": "Billing & Subscriptions",
-        "logo": "https://cdn.worldvectorlogo.com/logos/stripe-4.svg"
+        "logo": "/assets/images/tech/stripe.svg"
       },
       {
         "name": "PostgreSQL",
         "category": "Database",
         "description": "Multi-Tenant Data",
-        "logo": "https://cdn.worldvectorlogo.com/logos/postgresql.svg"
+        "logo": "/assets/images/tech/postgresql.svg"
       },
       {
         "name": "Auth0",
         "category": "Auth",
         "description": "Identity Management",
-        "logo": "https://cdn.worldvectorlogo.com/logos/auth0-icon.svg"
+        "logo": "/assets/images/tech/auth0.svg"
       },
       {
         "name": "Vercel",
         "category": "Platform",
         "description": "Edge Deployment",
-        "logo": "https://cdn.worldvectorlogo.com/logos/vercel.svg"
+        "logo": "/assets/images/tech/vercel.svg"
       },
       {
         "name": "Redis",
         "category": "Cache",
         "description": "Session & Cache",
-        "logo": "https://cdn.worldvectorlogo.com/logos/redis.svg"
+        "logo": "/assets/images/tech/redis.svg"
       },
       {
         "name": "TypeScript",
         "category": "Language",
         "description": "Type Safety",
-        "logo": "https://cdn.worldvectorlogo.com/logos/typescript.svg"
+        "logo": "/assets/images/tech/typescript.svg"
       },
       {
         "name": "AWS",
         "category": "Cloud",
         "description": "Infrastructure",
-        "logo": "https://cdn.worldvectorlogo.com/logos/aws-2.svg"
+        "logo": "/assets/images/tech/amazonaws.svg"
       }
     ],
     "faq": [
@@ -2031,49 +2031,49 @@
         "name": "Next.js",
         "category": "Framework",
         "description": "React Framework",
-        "logo": "https://cdn.worldvectorlogo.com/logos/next-js.svg"
+        "logo": "/assets/images/tech/nextdotjs.svg"
       },
       {
         "name": "Tailwind",
         "category": "Styling",
         "description": "CSS Framework",
-        "logo": "https://cdn.worldvectorlogo.com/logos/tailwindcss.svg"
+        "logo": "/assets/images/tech/tailwindcss.svg"
       },
       {
         "name": "Vercel",
         "category": "Platform",
         "description": "Edge Hosting",
-        "logo": "https://cdn.worldvectorlogo.com/logos/vercel.svg"
+        "logo": "/assets/images/tech/vercel.svg"
       },
       {
         "name": "Sanity",
         "category": "CMS",
         "description": "Headless CMS",
-        "logo": "https://cdn.worldvectorlogo.com/logos/sanity.svg"
+        "logo": "/assets/images/tech/sanity.svg"
       },
       {
         "name": "TypeScript",
         "category": "Language",
         "description": "Type Safety",
-        "logo": "https://cdn.worldvectorlogo.com/logos/typescript.svg"
+        "logo": "/assets/images/tech/typescript.svg"
       },
       {
         "name": "Cloudflare",
         "category": "CDN",
         "description": "Edge Network",
-        "logo": "https://cdn.worldvectorlogo.com/logos/cloudflare.svg"
+        "logo": "/assets/images/tech/cloudflare.svg"
       },
       {
         "name": "Framer Motion",
         "category": "Animation",
         "description": "Motion Design",
-        "logo": "https://cdn.worldvectorlogo.com/logos/framer-motion.svg"
+        "logo": "/assets/images/tech/framer.svg"
       },
       {
         "name": "Algolia",
         "category": "Search",
         "description": "Site Search",
-        "logo": "https://cdn.worldvectorlogo.com/logos/algolia.svg"
+        "logo": "/assets/images/tech/algolia.svg"
       }
     ],
     "faq": [
@@ -2327,49 +2327,49 @@
         "name": "React Native",
         "category": "Framework",
         "description": "Cross-Platform",
-        "logo": "https://cdn.worldvectorlogo.com/logos/react-2.svg"
+        "logo": "/assets/images/tech/react.svg"
       },
       {
         "name": "Swift",
         "category": "Language",
         "description": "iOS Native",
-        "logo": "https://cdn.worldvectorlogo.com/logos/swift-15.svg"
+        "logo": "/assets/images/tech/swift.svg"
       },
       {
         "name": "Kotlin",
         "category": "Language",
         "description": "Android Native",
-        "logo": "https://cdn.worldvectorlogo.com/logos/kotlin-2.svg"
+        "logo": "/assets/images/tech/kotlin.svg"
       },
       {
         "name": "Expo",
         "category": "Platform",
         "description": "React Native Tools",
-        "logo": "https://cdn.worldvectorlogo.com/logos/expo-1.svg"
+        "logo": "/assets/images/tech/expo.svg"
       },
       {
         "name": "Firebase",
         "category": "Backend",
         "description": "Mobile Backend",
-        "logo": "https://cdn.worldvectorlogo.com/logos/firebase-1.svg"
+        "logo": "/assets/images/tech/firebase.svg"
       },
       {
         "name": "RevenueCat",
         "category": "Payments",
         "description": "In-App Purchases",
-        "logo": "https://cdn.simpleicons.org/revenuecat/F25A5A"
+        "logo": "/assets/images/tech/revenuecat.svg"
       },
       {
         "name": "OneSignal",
         "category": "Push",
         "description": "Notifications",
-        "logo": "https://cdn.simpleicons.org/onesignal/E54B4D"
+        "logo": "/assets/images/tech/onesignal.svg"
       },
       {
         "name": "Sentry",
         "category": "Monitoring",
         "description": "Crash Reporting",
-        "logo": "https://cdn.worldvectorlogo.com/logos/sentry-3.svg"
+        "logo": "/assets/images/tech/sentry.svg"
       }
     ],
     "faq": [
@@ -2623,49 +2623,49 @@
         "name": "Ahrefs",
         "category": "SEO Tool",
         "description": "Backlink Analysis",
-        "logo": "https://cdn.simpleicons.org/ahrefs/FF6600"
+        "logo": "/assets/images/tech/ahrefs.svg"
       },
       {
         "name": "Semrush",
         "category": "SEO Tool",
         "description": "Keyword Research",
-        "logo": "https://cdn.worldvectorlogo.com/logos/semrush.svg"
+        "logo": "/assets/images/tech/semrush.svg"
       },
       {
         "name": "Screaming Frog",
         "category": "Crawler",
         "description": "Technical Audit",
-        "logo": "https://cdn.simpleicons.org/screamingfrog/9DCA31"
+        "logo": "/assets/images/tech/screamingfrog.png"
       },
       {
         "name": "Google Search Console",
         "category": "Analytics",
         "description": "Search Data",
-        "logo": "https://cdn.worldvectorlogo.com/logos/google-search-console.svg"
+        "logo": "/assets/images/tech/googlesearchconsole.svg"
       },
       {
         "name": "Schema.org",
         "category": "Structured Data",
         "description": "Markup Standard",
-        "logo": "https://schema.org/docs/favicon.ico"
+        "logo": "/assets/images/tech/schemadotorg.png"
       },
       {
         "name": "PageSpeed Insights",
         "category": "Performance",
         "description": "Core Web Vitals",
-        "logo": "https://cdn.worldvectorlogo.com/logos/google-lighthouse.svg"
+        "logo": "/assets/images/tech/lighthouse.svg"
       },
       {
         "name": "Clearscope",
         "category": "Content",
         "description": "Content Optimization",
-        "logo": "https://cdn.simpleicons.org/c/5046E5"
+        "logo": "/assets/images/tech/clearscope.png"
       },
       {
         "name": "Surfer SEO",
         "category": "Content",
         "description": "On-Page SEO",
-        "logo": "https://cdn.simpleicons.org/surfshark/178BF1"
+        "logo": "/assets/images/tech/surfer.svg"
       }
     ],
     "faq": [
@@ -2849,49 +2849,49 @@
         "name": "OpenAI",
         "category": "LLM",
         "description": "Speech & reasoning",
-        "logo": "https://cdn.worldvectorlogo.com/logos/openai-2.svg"
+        "logo": "/assets/images/tech/openai.svg"
       },
       {
         "name": "Twilio",
         "category": "Voice",
         "description": "Telephony & SMS",
-        "logo": "https://cdn.worldvectorlogo.com/logos/twilio-2.svg"
+        "logo": "/assets/images/tech/twilio.svg"
       },
       {
         "name": "Anthropic",
         "category": "LLM",
         "description": "Claude, Safety",
-        "logo": "https://cdn.simpleicons.org/anthropic/191919"
+        "logo": "/assets/images/tech/anthropic.svg"
       },
       {
         "name": "Python",
         "category": "Language",
         "description": "Agent backend",
-        "logo": "https://cdn.worldvectorlogo.com/logos/python-5.svg"
+        "logo": "/assets/images/tech/python.svg"
       },
       {
         "name": "FastAPI",
         "category": "Framework",
         "description": "Realtime APIs",
-        "logo": "https://cdn.worldvectorlogo.com/logos/fastapi-1.svg"
+        "logo": "/assets/images/tech/fastapi.svg"
       },
       {
         "name": "Redis",
         "category": "Cache",
         "description": "Call state",
-        "logo": "https://cdn.worldvectorlogo.com/logos/redis.svg"
+        "logo": "/assets/images/tech/redis.svg"
       },
       {
         "name": "PostgreSQL",
         "category": "Database",
         "description": "Transcripts & bookings",
-        "logo": "https://cdn.worldvectorlogo.com/logos/postgresql.svg"
+        "logo": "/assets/images/tech/postgresql.svg"
       },
       {
         "name": "AWS",
         "category": "Cloud",
         "description": "Infrastructure",
-        "logo": "https://cdn.worldvectorlogo.com/logos/aws-2.svg"
+        "logo": "/assets/images/tech/amazonaws.svg"
       }
     ],
     "faq": [
@@ -3052,49 +3052,49 @@
         "name": "React",
         "category": "Frontend",
         "description": "Component registry",
-        "logo": "https://cdn.worldvectorlogo.com/logos/react-2.svg"
+        "logo": "/assets/images/tech/react.svg"
       },
       {
         "name": "TypeScript",
         "category": "Language",
         "description": "Prop schemas",
-        "logo": "https://cdn.worldvectorlogo.com/logos/typescript.svg"
+        "logo": "/assets/images/tech/typescript.svg"
       },
       {
         "name": "Next.js",
         "category": "Framework",
         "description": "Streaming UI",
-        "logo": "https://cdn.worldvectorlogo.com/logos/next-js.svg"
+        "logo": "/assets/images/tech/nextdotjs.svg"
       },
       {
         "name": "OpenAI",
         "category": "LLM",
         "description": "Structured outputs",
-        "logo": "https://cdn.worldvectorlogo.com/logos/openai-2.svg"
+        "logo": "/assets/images/tech/openai.svg"
       },
       {
         "name": "Anthropic",
         "category": "LLM",
         "description": "Tool use",
-        "logo": "https://cdn.simpleicons.org/anthropic/191919"
+        "logo": "/assets/images/tech/anthropic.svg"
       },
       {
         "name": "Tailwind",
         "category": "Styling",
         "description": "Design tokens",
-        "logo": "https://cdn.worldvectorlogo.com/logos/tailwindcss.svg"
+        "logo": "/assets/images/tech/tailwindcss.svg"
       },
       {
         "name": "Framer Motion",
         "category": "Animation",
         "description": "Transitions",
-        "logo": "https://cdn.worldvectorlogo.com/logos/framer-motion.svg"
+        "logo": "/assets/images/tech/framer.svg"
       },
       {
         "name": "Vercel",
         "category": "Platform",
         "description": "Edge streaming",
-        "logo": "https://cdn.worldvectorlogo.com/logos/vercel.svg"
+        "logo": "/assets/images/tech/vercel.svg"
       }
     ],
     "faq": [
@@ -3244,49 +3244,49 @@
         "name": "OpenAI",
         "category": "LLM",
         "description": "Reasoning & tool use",
-        "logo": "https://cdn.worldvectorlogo.com/logos/openai-2.svg"
+        "logo": "/assets/images/tech/openai.svg"
       },
       {
         "name": "Anthropic",
         "category": "LLM",
         "description": "Claude, Safety",
-        "logo": "https://cdn.simpleicons.org/anthropic/191919"
+        "logo": "/assets/images/tech/anthropic.svg"
       },
       {
         "name": "LangChain",
         "category": "Framework",
         "description": "Agent orchestration",
-        "logo": "https://cdn.worldvectorlogo.com/logos/langchain-1.svg"
+        "logo": "/assets/images/tech/langchain.svg"
       },
       {
         "name": "Pinecone",
         "category": "Vector DB",
         "description": "Grounding data",
-        "logo": "https://cdn.simpleicons.org/pinecone/000000"
+        "logo": "/assets/images/tech/pinecone.svg"
       },
       {
         "name": "Python",
         "category": "Language",
         "description": "Agent backend",
-        "logo": "https://cdn.worldvectorlogo.com/logos/python-5.svg"
+        "logo": "/assets/images/tech/python.svg"
       },
       {
         "name": "FastAPI",
         "category": "Framework",
         "description": "Tool APIs",
-        "logo": "https://cdn.worldvectorlogo.com/logos/fastapi-1.svg"
+        "logo": "/assets/images/tech/fastapi.svg"
       },
       {
         "name": "PostgreSQL",
         "category": "Database",
         "description": "State & audit log",
-        "logo": "https://cdn.worldvectorlogo.com/logos/postgresql.svg"
+        "logo": "/assets/images/tech/postgresql.svg"
       },
       {
         "name": "Docker",
         "category": "DevOps",
         "description": "Deployment",
-        "logo": "https://cdn.worldvectorlogo.com/logos/docker-4.svg"
+        "logo": "/assets/images/tech/docker.svg"
       }
     ],
     "faq": [

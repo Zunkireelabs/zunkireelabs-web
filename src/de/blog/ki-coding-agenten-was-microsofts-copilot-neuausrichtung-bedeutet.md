@@ -13,6 +13,7 @@ readTime: 7
 related:
   - /de/blog/warum-ki-agenten-eine-eigene-infrastruktur-bekommen/
   - /de/blog/gemini-4-argon-so-lesen-sie-die-ankuendigung-eines-frontier-modells/
+  - /de/blog/ki-coding-agenten-2026-wie-entwickler-heute-wirklich-arbeiten/
 ---
 
 <div class="container-custom py-12 md:py-20">

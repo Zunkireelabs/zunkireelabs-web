@@ -14,6 +14,7 @@ readTime: 8
 related:
   - /de/blog/gemini-4-argon-so-lesen-sie-die-ankuendigung-eines-frontier-modells/
   - /de/blog/warum-ki-agenten-eine-eigene-infrastruktur-bekommen/
+  - /de/blog/superintelligenz-sicherheitsdebatte-wer-fordert-was/
 ---
 
 <div class="container-custom py-12 md:py-20">
