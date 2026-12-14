@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-hidden="true">
+  <ellipse cx="110" cy="110" rx="46" ry="15" fill="#FFFFFF" stroke="#C7D5DA" stroke-width="1.5"/>
+  <path d="M64 110 v70 a46 15 0 0 0 92 0 v-70" fill="#FFFFFF" stroke="#C7D5DA" stroke-width="1.5"/>
+  <ellipse cx="110" cy="145" rx="46" ry="15" fill="none" stroke="#C7D5DA" stroke-width="1.2"/>
+  <ellipse cx="260" cy="90" rx="40" ry="13" fill="#FFFFFF" stroke="#C7D5DA" stroke-width="1.5"/>
+  <path d="M220 90 v58 a40 13 0 0 0 80 0 v-58" fill="#FFFFFF" stroke="#C7D5DA" stroke-width="1.5"/>
+  <ellipse cx="260" cy="121" rx="40" ry="13" fill="none" stroke="#C7D5DA" stroke-width="1.2"/>
+  <path d="M156 112 C190 112 190 100 220 100" stroke="#76B900" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="4 6"/>
+  <path d="M156 150 C190 150 190 130 220 130" stroke="#76B900" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="4 6"/>
+  <path d="M300 118 C340 118 340 200 380 200" stroke="#76B900" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="4 6"/>
+  <rect x="380" y="150" width="200" height="130" rx="12" fill="#FFFFFF" stroke="#C7D5DA" stroke-width="1.5"/>
+  <text x="398" y="176" font-size="10" fill="#72929D" font-family="ui-monospace,Menlo,monospace" letter-spacing="1.2">WAREHOUSE</text>
+  <rect x="398" y="196" width="24" height="60" rx="3" fill="#76B900" opacity="0.5"/>
+  <rect x="432" y="212" width="24" height="44" rx="3" fill="#C7D5DA"/>
+  <rect x="466" y="184" width="24" height="72" rx="3" fill="#76B900" opacity="0.75"/>
+  <rect x="500" y="228" width="24" height="28" rx="3" fill="#C7D5DA"/>
+  <rect x="534" y="200" width="24" height="56" rx="3" fill="#76B900" opacity="0.3"/>
+  <path d="M398 262 H558" stroke="#C7D5DA" stroke-width="1.2"/>
+</svg>

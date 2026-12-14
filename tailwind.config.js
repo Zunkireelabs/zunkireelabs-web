@@ -3,7 +3,7 @@ import typography from '@tailwindcss/typography';
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
-    "./src/**/*.{html,njk,md,js}",
+    "./src/**/*.{html,njk,md,js,json}",
   ],
   theme: {
     extend: {
@@ -22,6 +22,22 @@ export default {
           800: '#38464e',
           900: '#1b3139', // Main navy
           950: '#141f24',
+        },
+        // V2 brand accent — MASTER_DESIGN_SPEC.md §4: `#76B900` replaces 'zunkiree' as the
+        // system's single persuasion accent for Homepage V2 / service-pillar pages.
+        'brand': {
+          DEFAULT: '#76b900',
+          50:  '#f4fae0',
+          100: '#e5f3bf',
+          200: '#cde885',
+          300: '#aed949',
+          400: '#8fca1f',
+          500: '#76b900', // Primary — CTAs, active states, links, focus rings
+          600: '#76b900',
+          700: '#5a9100', // Hover/pressed
+          800: '#4a7700',
+          900: '#3d6600', // Darkened text-on-light use (e.g. small accent copy on a light card)
+          950: '#264000',
         },
         // Brand Sage — P2 · Stone palette
         'zunkiree': {

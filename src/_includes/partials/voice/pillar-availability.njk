@@ -1,0 +1,34 @@
+{% from "partials/voice/macros.njk" import head, stat, features %}
+{# 10-cell grids reproduce the old page's free/busy vs engine comparison: 0 free, 1 busy, 2 wrongly offered, 3 correctly offered. #}
+{% set naive = [1,0,0,1,0,0,2,0,0,0] %}
+{% set engine = [1,0,0,1,0,0,1,3,0,0] %}
+<section class="border-t border-navy-100 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24" aria-labelledby="pillar-availability-heading">
+  <div class="mx-auto max-w-6xl">
+    {{ head("pillar-availability-heading", "Why it works", "Availability a plain calendar cannot represent.", "Most booking automation assumes free and busy time. Real constraints rarely look like that: two practitioners sharing one treatment room, a twenty-minute turnaround, a double appointment that needs a senior clinician, a weekend slot that needs a deposit first. A tool that only sees free/busy will cheerfully offer a slot that cannot be honoured.", false) }}
+
+    <div class="grid gap-5 lg:grid-cols-[2fr_1fr]" data-reveal>
+      <div class="rounded-md border border-sky-100/60 bg-gradient-to-br from-sky-100/70 via-sky-50/30 to-white/40 p-5 sm:p-7 lg:min-h-[26rem]">
+        <div class="grid gap-4 sm:grid-cols-2" aria-hidden="true">
+          <div class="rounded-md border border-navy-100 bg-white p-5">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-warm-500">Free / busy only</p>
+            <div class="mt-4 grid grid-cols-2 gap-1.5">{% for c in naive %}<i class="block h-7 rounded {% if c == 1 %}bg-navy-100{% elif c == 2 %}bg-amber-300{% else %}border border-navy-100 bg-white{% endif %}"></i>{% endfor %}</div>
+            <p class="mt-4 flex items-center gap-2 text-[12.5px] text-red-600"><i class="h-1.5 w-1.5 shrink-0 rounded-full bg-red-400"></i>Offers 10:30 although Room 2 is taken</p>
+          </div>
+          <div class="rounded-md border border-brand-600/30 bg-white p-5">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-brand-700">Resolved by the engine</p>
+            <div class="mt-4 grid grid-cols-2 gap-1.5">{% for c in engine %}<i class="block h-7 rounded {% if c == 1 %}bg-navy-100{% elif c == 3 %}bg-brand-600{% else %}border border-navy-100 bg-white{% endif %}"></i>{% endfor %}</div>
+            <p class="mt-4 flex items-center gap-2 text-[12.5px] text-brand-700"><i class="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600"></i>Offers the first slot that is truly bookable</p>
+          </div>
+        </div>
+        <p class="mt-6 max-w-2xl text-[14.5px] leading-relaxed text-warm-500">We run booking agents on <a href="/resources/zenly-case-study/" class="font-medium text-brand-700 underline underline-offset-2">Zennly</a>, our own scheduling engine, built for this multi-provider, multi-resource case with automatic conflict resolution. The voice agent is the phone front end; Zennly is the part that knows what is genuinely bookable.</p>
+      </div>
+      {{ stat("Our scheduling engine", "Zennly", "", "If your existing calendar already expresses your rules, we will say so and connect straight to it. Zennly sits between the two only where your rules are more complex than the calendar can hold.") }}
+    </div>
+
+    {{ features([
+      ["gear", "Shared rooms and people", "Two practitioners, one treatment room, resolved before a slot is offered."],
+      ["clock", "Buffers and turnaround", "A twenty-minute clean between slots is a rule, not a hope."],
+      ["lock", "Deposits and senior cover", "A double appointment needs the right clinician; a weekend slot needs a deposit first."]
+    ]) }}
+  </div>
+</section>

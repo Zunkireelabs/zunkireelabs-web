@@ -43,6 +43,11 @@ export default function (eleventyConfig) {
       server: {
         middlewareMode: true,
         host: '0.0.0.0',
+        // Vite watches the whole project root and full-reloads the page on any change.
+        // Scratch/tool folders (HyperFrames renders, previews, caches) must not trigger it.
+        watch: {
+          ignored: ['**/temp/**', '**/.hallmark/**', '**/.hyperframes/**', '**/renders/**', '**/dist/**', '**/.claude/**', '**/.github/**']
+        },
         fs: {
           allow: [process.cwd()],
           strict: false
