@@ -1,0 +1,45 @@
+{% from "partials/voice/macros.njk" import head, stat, features %}
+{% set tabs = [
+  { pill: "Booking", title: "Take a booking end to end", text: "The agent establishes what is needed and for whom, checks live availability against staff, room and equipment constraints, offers slots that actually exist, writes the appointment to your system, and confirms by SMS or email.", caller: "I'd like a check-up for Tuesday morning.", agent: "I can offer 10:30 with Anna, or 11:30 with Dev.", chips: ["Live availability check", "Service and duration matching", "Writes to your system of record", "SMS/email confirmation"] },
+  { pill: "Reschedule", title: "Reschedules, cancellations and waitlists", text: "The traffic that fills most reception phones. The agent identifies the caller, moves or cancels the appointment, releases the slot, and offers it to anyone on the waitlist, so a cancellation becomes a refill rather than a gap.", caller: "I need to move my Wednesday appointment.", agent: "Thursday at 11:00 is free. I have released your old slot.", chips: ["Caller identification", "Slot release and refill", "Waitlist offers", "Cancellation policy enforcement"] },
+  { pill: "Reminders", title: "Outbound reminders that reduce no-shows", text: "Reminder calls placed as real conversations rather than recordings, so the caller can confirm, move or cancel during the call. A no-show costs the whole slot; a reschedule costs nothing.", caller: "(Outbound) Hi, this is Northside Clinic about tomorrow.", agent: "Shall I keep 10:30, or move it? I can do Thursday.", chips: ["Two-way rescheduling", "Confirmation capture", "Escalation on no answer", "Opt-out handling"] },
+  { pill: "Availability", title: "Multi-provider, multi-resource booking", text: "Clinics with several practitioners and shared rooms, workshops with limited bays, studios where the kit matters as much as the person. Zennly resolves the conflicts the agent would otherwise have to guess at.", caller: "I need a double appointment on Thursday.", agent: "A double needs the senior clinician and Room 2 together. They are free from 12:00.", chips: ["Multi-provider matching", "Shared resource conflicts", "Buffer and turnaround time", "Automatic conflict resolution"] },
+  { pill: "After hours", title: "Out-of-hours and overflow cover", text: "Cover evenings, weekends and holidays without a rota, and absorb the overflow when every line is busy. Urgent calls route to the on-call person; everything else is booked or queued with a transcript waiting in the morning.", caller: "(Sunday, 9:04pm) Is anyone there?", agent: "The office is closed, but I can book you in right now.", chips: ["24/7 coverage", "Overflow from busy lines", "On-call escalation rules", "Morning transcripts and summaries"] },
+  { pill: "Enquiries", title: "Questions before the booking", text: "Opening hours, parking, what a treatment involves, whether you take a particular insurer or payment method, answered from your own documents so the caller gets to the booking instead of ringing off to check.", caller: "Are you open on Saturday, and what does a cleaning cost?", agent: "We are open until 1pm on Saturday. A cleaning is on our price list; shall I book one?", chips: ["Grounded in your documents", "Pricing and policy answers", "Directions and hours", "Handoff when unsure"] }
+] %}
+<section class="border-t border-navy-100 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24" aria-labelledby="pillar-actions-heading">
+  <div class="mx-auto max-w-6xl">
+    {{ head("pillar-actions-heading", "A phone agent that finishes the job", "Everything that fills a reception phone.", "<strong class='font-medium text-warm-900'>A booking voice agent picks up an inbound call,</strong> works out what the caller wants from natural speech, checks live availability against the real constraints, offers slots that genuinely exist, writes the appointment into your system and confirms it in writing. It then handles the reschedules, cancellations and reminders that fill the rest of the phone.", true) }}
+
+    <div class="grid gap-5 lg:grid-cols-[2fr_1fr]" data-reveal x-data="{ tab: 0 }">
+      <div class="rounded-md border border-sky-100/60 bg-gradient-to-br from-sky-100/70 via-sky-50/30 to-white/40 p-7 sm:p-9 lg:min-h-[30rem]">
+        <div class="mb-7 flex flex-wrap gap-1 rounded-2xl border border-sky-100/60 bg-white/50 p-1 sm:inline-flex" role="tablist" aria-label="What the agent handles">
+          {% for t in tabs %}
+          <button type="button" role="tab" @click="tab = {{ loop.index0 }}" :aria-selected="tab === {{ loop.index0 }}" :class="tab === {{ loop.index0 }} ? 'bg-white text-warm-900 shadow-sm' : 'text-warm-500 hover:text-warm-700'" class="rounded-full px-4 py-2 font-mono text-[11px] uppercase tracking-wider transition-colors">{{ t.pill }}</button>
+          {% endfor %}
+        </div>
+        <div class="grid">
+          {% for t in tabs %}
+          <div class="col-start-1 row-start-1" {% if not loop.first %}x-cloak {% endif %}x-show="tab === {{ loop.index0 }}" x-transition.opacity.duration.200ms role="tabpanel">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-brand-700">0{{ loop.index }} &middot; {{ t.pill }}</span>
+            <h3 class="mt-2 text-warm-900 text-[22px] font-medium leading-[1.3] tracking-tight">{{ t.title }}</h3>
+            <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-warm-500">{{ t.text }}</p>
+            <div class="mt-6 space-y-2 text-[13.5px]">
+              <p class="w-fit max-w-[92%] rounded-2xl rounded-bl-sm border border-navy-100 bg-white px-4 py-2.5 text-warm-700">&ldquo;{{ t.caller }}&rdquo;</p>
+              <p class="ml-auto w-fit max-w-[92%] rounded-2xl rounded-br-sm bg-brand-600/10 px-4 py-2.5 text-warm-900">&ldquo;{{ t.agent }}&rdquo;</p>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-2">{% for c in t.chips %}<span class="rounded-full border border-navy-100 bg-white/70 px-3 py-1 text-[12.5px] text-warm-700">{{ c }}</span>{% endfor %}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {{ stat("One phone line", "6", " jobs", "Bookings, moves, reminders, complex availability, after-hours cover and enquiries all run on the same number. Bookings are only the start.") }}
+    </div>
+
+    {{ features([
+      ["phone", "Answers every call", "On the first ring, at any hour, without a menu or hold music."],
+      ["calendar", "Moves and refills", "Reschedules and cancellations release the slot and offer it on."],
+      ["clock", "Reminds in a conversation", "A reminder call the caller can answer, so they move the slot instead of missing it."]
+    ]) }}
+  </div>
+</section>
