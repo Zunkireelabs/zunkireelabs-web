@@ -83,3 +83,7 @@ Weegt u opties af, bekijk dan onze checklist voor het [kiezen van een AI-ontwikk
 - The Apache Software Foundation, [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 
 </div>
+<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
+  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/blog/ai-over-business-data-what-the-spider-2-benchmark-shows/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">benchmarkposities</a></li>
+  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/blog/ai-coding-agents-2026-how-developers-actually-work-now/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">agent-workflows</a></li>
+</ul><!-- SEOAI:INTERNALLINKS:END -->

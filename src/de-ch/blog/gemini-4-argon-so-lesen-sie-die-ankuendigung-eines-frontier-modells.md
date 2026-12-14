@@ -13,6 +13,7 @@ readTime: 7
 related:
   - /de-ch/blog/ki-coding-agenten-was-microsofts-copilot-neuausrichtung-bedeutet/
   - /de-ch/blog/was-ist-superintelligenz-und-warum-heisst-sie-so/
+  - /de-ch/blog/gaas-fuer-marketingagenturen-was-sich-durch-agentic-services-aendert/
 ---
 
 <div class="container-custom py-12 md:py-20">

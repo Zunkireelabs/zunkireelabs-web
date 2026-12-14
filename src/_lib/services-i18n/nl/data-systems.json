@@ -216,49 +216,49 @@
       "name": "Snowflake",
       "category": "Warehouse",
       "description": "Cloud-DWH",
-      "logo": "https://cdn.worldvectorlogo.com/logos/snowflake.svg"
+      "logo": "/assets/images/tech/snowflake.svg"
     },
     {
       "name": "dbt",
       "category": "Transformatie",
       "description": "Datamodellering",
-      "logo": "https://cdn.worldvectorlogo.com/logos/dbt.svg"
+      "logo": "/assets/images/tech/dbt.svg"
     },
     {
       "name": "Airflow",
       "category": "Orkestratie",
       "description": "Workflow-DAG's",
-      "logo": "https://cdn.worldvectorlogo.com/logos/apache-airflow.svg"
+      "logo": "/assets/images/tech/apacheairflow.svg"
     },
     {
       "name": "Fivetran",
       "category": "Inname",
       "description": "ELT-pijplijnen",
-      "logo": "https://cdn.simpleicons.org/fivetran/0073FF"
+      "logo": "/assets/images/tech/fivetran.png"
     },
     {
       "name": "Pinecone",
       "category": "Vector-DB",
       "description": "Embeddings",
-      "logo": "https://cdn.simpleicons.org/pinecone/000000"
+      "logo": "/assets/images/tech/pinecone.svg"
     },
     {
       "name": "Spark",
       "category": "Verwerking",
       "description": "Big data",
-      "logo": "https://cdn.worldvectorlogo.com/logos/apache-spark-5.svg"
+      "logo": "/assets/images/tech/apachespark.svg"
     },
     {
       "name": "Kafka",
       "category": "Streaming",
       "description": "Event streams",
-      "logo": "https://cdn.worldvectorlogo.com/logos/kafka.svg"
+      "logo": "/assets/images/tech/apachekafka.svg"
     },
     {
       "name": "Databricks",
       "category": "Platform",
       "description": "Lakehouse",
-      "logo": "https://cdn.worldvectorlogo.com/logos/databricks.svg"
+      "logo": "/assets/images/tech/databricks.svg"
     }
   ],
   "faq": [

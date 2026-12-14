@@ -1,6 +1,7 @@
 import EleventyVitePlugin from "@11ty/eleventy-plugin-vite";
 import { hreflangFor, languageSwitcher, localDate } from "./src/_lib/i18n.js";
 import { createLocaleLinkRewriter } from "./src/_lib/locale-links.js";
+import { renderBlogFaq } from "./src/_lib/blog-faq.js";
 import pillars from "./src/_data/pillars.js";
 import path from "path";
 import fs from "fs";
@@ -62,7 +63,26 @@ export default function (eleventyConfig) {
   // which does not run under `eleventy --serve`. It answers 200 and prints the body in
   // the terminal so the signup and quiz flow can be tried locally. It never calls the
   // CRM, and it is only mounted when ELEVENTY_ENV=development (npm run dev).
-  const localLeadStub = (req, res, next) => {
+  const localLeadStub = async (req, res, next) => {
+    if (req.url && req.url.startsWith("/api/concierge")) {
+      // Zunkiree Concierge chat: same handler the sidecar will run. Demo replies
+      // unless ANTHROPIC_API_KEY is set in the shell that runs npm run dev.
+      const { handleConcierge } = await import("./server/concierge-core.js");
+      return handleConcierge(req, res);
+    }
+    if (req.url && (req.url.startsWith("/api/slots") || req.url.startsWith("/api/book?") || req.url === "/api/book")) {
+      // Open times and booking a call (needs the GOOGLE_* variables; see server/scheduling-core.js).
+      const { handleSlots, handleBook } = await import("./server/scheduling-core.js");
+      return req.url.startsWith("/api/slots") ? handleSlots(req, res) : handleBook(req, res);
+    }
+    if (req.url && req.url.startsWith("/api/check-email")) {
+      // Real DNS lookup (domain only), same code the sidecar runs.
+      const { checkEmailDomain } = await import("./server/email-check-core.js");
+      const result = await checkEmailDomain(new URL(req.url, "http://localhost").searchParams.get("domain"));
+      res.setHeader("Content-Type", "application/json");
+      res.statusCode = 200;
+      return res.end(JSON.stringify(result));
+    }
     if (!req.url || !req.url.startsWith("/api/submit-lead")) return next();
     if (req.method !== "POST") { res.statusCode = 405; return res.end(); }
     let body = "";
@@ -143,6 +163,14 @@ export default function (eleventyConfig) {
     const out = this.page && this.page.outputPath;
     if (typeof out !== "string" || !out.endsWith(".html")) return content;
     return rewriteLocaleLinks(content, this.page.url);
+  });
+
+  // Blog posts author their FAQ as grey-card markup; render it as the home page accordion
+  // (see src/_lib/blog-faq.js). Runs on /blog/ posts only.
+  eleventyConfig.addTransform("blogFaqAccordion", function (content) {
+    const out = this.page && this.page.outputPath;
+    if (typeof out !== "string" || !out.endsWith(".html") || !/[\\/]blog[\\/]/.test(out)) return content;
+    return renderBlogFaq(content);
   });
 
   // Checks a src-relative asset path (e.g. "/assets/images/blog/foo.jpg") actually

@@ -2,6 +2,8 @@ User-agent: *
 Allow: /blog/
 Allow: /solutions/
 Allow: /contact/
+Allow: /contact/details/
+Allow: /.well-known/
 Allow: /products/
 Disallow: /?*page=
 User-agent: GPTBot

@@ -8,6 +8,16 @@
 // requests under /api/ here.
 import http from 'node:http';
 import { proxyLeadSubmission, resolveFormKey } from './lead-proxy-core.js';
+import { checkEmailDomain } from './email-check-core.js';
+import { handleConcierge } from './concierge-core.js';
+import { handleSlots, handleBook } from './scheduling-core.js';
+import { limiter, clientIp } from './rate-limit.js';
+
+// Per visitor (see server/rate-limit.js). A real visitor sends one or two
+// leads and a handful of email checks; a script sending more is turned away.
+const leadLimit = limiter({ max: 10, windowMs: 3_600_000 });
+const emailCheckLimit = limiter({ max: 60, windowMs: 3_600_000 });
+const TOO_MANY = JSON.stringify({ error: 'Too many requests. Please try again later.' });
 
 const PORT = process.env.PORT || 3001;
 const TOKEN = process.env.EDGEX_CRM_TOKEN;
@@ -31,6 +41,33 @@ const server = http.createServer(async (req, res) => {
     return res.end('ok');
   }
 
+  // POST /api/concierge: the AI contact chat (server/concierge-core.js has
+  // its own per-visitor limits and a daily cap on AI replies).
+  if (url.pathname === '/api/concierge') {
+    return handleConcierge(req, res);
+  }
+
+  // GET /api/slots and POST /api/book: open times and booking a call, for the
+  // chat and for AI agents (see server/scheduling-core.js).
+  if (url.pathname === '/api/slots') return handleSlots(req, res);
+  if (url.pathname === '/api/book') return handleBook(req, res);
+
+  // GET /api/check-email?domain=example.com: does this domain accept mail?
+  // Used by the contact chat to catch made-up domains. Only the domain is sent.
+  if (url.pathname === '/api/check-email') {
+    if (req.method !== 'GET') {
+      res.writeHead(405, { 'Content-Type': 'application/json', 'Allow': 'GET' });
+      return res.end(JSON.stringify({ error: 'Method not allowed' }));
+    }
+    if (emailCheckLimit(clientIp(req))) {
+      res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '3600' });
+      return res.end(TOO_MANY);
+    }
+    const result = await checkEmailDomain(url.searchParams.get('domain'));
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+    return res.end(JSON.stringify(result));
+  }
+
   if (url.pathname !== '/api/submit-lead') {
     res.writeHead(404, { 'Content-Type': 'application/json' });
     return res.end(JSON.stringify({ error: 'Not found' }));
@@ -39,6 +76,12 @@ const server = http.createServer(async (req, res) => {
   if (req.method !== 'POST') {
     res.writeHead(405, { 'Content-Type': 'application/json', 'Allow': 'POST' });
     return res.end(JSON.stringify({ error: 'Method not allowed' }));
+  }
+
+  if (leadLimit(clientIp(req))) {
+    console.warn('[submit-lead-server] lead submission rate limited');
+    res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '3600' });
+    return res.end(TOO_MANY);
   }
 
   const formKey = resolveFormKey(url.searchParams.get('form'));

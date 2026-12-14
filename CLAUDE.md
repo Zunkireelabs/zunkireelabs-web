@@ -229,8 +229,8 @@ zunkiree-labs/
 
 | Where | Design | How |
 |---|---|---|
-| Blog posts, every resource page (including the resources index), glossary terms | **Grey card** | One bordered box, "Frequently asked questions" heading, then question and answer pairs |
-| Home, about, contact, pricing, products, GaaS, locations, comparisons, solutions | **Accordion** (click to open) | The page's existing `faqs` front matter or `<details>` pattern |
+| Every resource page (including the resources index), glossary terms | **Grey card** | One bordered box, "Frequently asked questions" heading, then question and answer pairs |
+| Home, about, contact, pricing, products, GaaS, locations, comparisons, solutions, **blog posts** | **Accordion** (click to open) | The page's existing `faqs` front matter or `<details>` pattern. Blog posts still author the grey-card markup below; `src/_lib/blog-faq.js` (build transform `blogFaqAccordion`) renders it as the home page accordion, so never hand-write accordion markup in a post. |
 
 Grey card markup. Copy it exactly. The two forms render identically; the blog's text styling comes from `blog-post.njk`, so resource and glossary pages carry it explicitly.
 

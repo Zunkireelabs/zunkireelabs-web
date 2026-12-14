@@ -216,49 +216,49 @@
       "name": "OpenAI",
       "category": "LLM",
       "description": "GPT-4, Embeddings",
-      "logo": "https://cdn.worldvectorlogo.com/logos/openai-2.svg"
+      "logo": "/assets/images/tech/openai.svg"
     },
     {
       "name": "Anthropic",
       "category": "LLM",
       "description": "Claude, Safety",
-      "logo": "https://cdn.simpleicons.org/anthropic/191919"
+      "logo": "/assets/images/tech/anthropic.svg"
     },
     {
       "name": "LangChain",
       "category": "Framework",
       "description": "RAG-pipelines",
-      "logo": "https://cdn.worldvectorlogo.com/logos/langchain-1.svg"
+      "logo": "/assets/images/tech/langchain.svg"
     },
     {
       "name": "Pinecone",
       "category": "Vectordatabase",
       "description": "Opslag van embeddings",
-      "logo": "https://cdn.simpleicons.org/pinecone/000000"
+      "logo": "/assets/images/tech/pinecone.svg"
     },
     {
       "name": "Python",
       "category": "Taal",
       "description": "ML & backend",
-      "logo": "https://cdn.worldvectorlogo.com/logos/python-5.svg"
+      "logo": "/assets/images/tech/python.svg"
     },
     {
       "name": "FastAPI",
       "category": "Framework",
       "description": "API-ontwikkeling",
-      "logo": "https://cdn.worldvectorlogo.com/logos/fastapi-1.svg"
+      "logo": "/assets/images/tech/fastapi.svg"
     },
     {
       "name": "AWS",
       "category": "Cloud",
       "description": "Infrastructuur",
-      "logo": "https://cdn.worldvectorlogo.com/logos/aws-2.svg"
+      "logo": "/assets/images/tech/amazonaws.svg"
     },
     {
       "name": "PostgreSQL",
       "category": "Database",
       "description": "Gegevensopslag",
-      "logo": "https://cdn.worldvectorlogo.com/logos/postgresql.svg"
+      "logo": "/assets/images/tech/postgresql.svg"
     }
   ],
   "faq": [

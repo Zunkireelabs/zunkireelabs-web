@@ -13,6 +13,8 @@ readTime: 7
 related:
   - /de/blog/ki-coding-agenten-was-microsofts-copilot-neuausrichtung-bedeutet/
   - /de/blog/warum-ki-agenten-eine-eigene-infrastruktur-bekommen/
+  - /de/blog/enterprise-ki-anthropic-openai-google-wer-fuehrt-und-warum-die-zahlen-abweichen/
+  - /de/blog/ki-agenten-wettlauf-openai-dots-und-claude-sonnet-5-5/
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -79,8 +81,3 @@ Die meisten Entwickler nutzen inzwischen KI-Werkzeuge, viele mehrere, und Agente
 - Wikipedia, [OpenAI Codex (AI agent)](https://en.wikipedia.org/wiki/OpenAI_Codex_(AI_agent)), abgerufen im Oktober 2026
 
 </div>
-<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
-  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/de/blog/enterprise-ki-anthropic-openai-google-wer-fuehrt-und-warum-die-zahlen-abweichen/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">OpenAI</a></li>
-  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/blog/ai-agent-race-openai-dots-and-claude-sonnet-5-5/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">KI-Agenten</a></li>
-  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/blog/vercel-agent-desktop-computer-use-for-ai-agents-explained/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">Hintergrund-Agenten</a></li>
-</ul><!-- SEOAI:INTERNALLINKS:END -->

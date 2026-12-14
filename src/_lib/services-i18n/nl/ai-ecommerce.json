@@ -211,49 +211,49 @@
       "name": "OpenAI",
       "category": "LLM",
       "description": "GPT-4 Turbo",
-      "logo": "https://cdn.worldvectorlogo.com/logos/openai-2.svg"
+      "logo": "/assets/images/tech/openai.svg"
     },
     {
       "name": "LangChain",
       "category": "Framework",
       "description": "Agentframework",
-      "logo": "https://cdn.worldvectorlogo.com/logos/langchain-1.svg"
+      "logo": "/assets/images/tech/langchain.svg"
     },
     {
       "name": "Shopify",
       "category": "Platform",
       "description": "Ecommerce-API",
-      "logo": "https://cdn.worldvectorlogo.com/logos/shopify.svg"
+      "logo": "/assets/images/tech/shopify.svg"
     },
     {
       "name": "WooCommerce",
       "category": "Platform",
       "description": "WordPress-ecommerce",
-      "logo": "https://cdn.worldvectorlogo.com/logos/woocommerce.svg"
+      "logo": "/assets/images/tech/woocommerce.svg"
     },
     {
       "name": "eSewa",
       "category": "Betalingen",
       "description": "Betalingen in Nepal",
-      "logo": "/assets/images/esewa-logo.svg"
+      "logo": "/assets/images/tech/esewa.png"
     },
     {
       "name": "Khalti",
       "category": "Betalingen",
       "description": "Betalingen in Nepal",
-      "logo": "/assets/images/khalti-logo.svg"
+      "logo": "/assets/images/tech/khalti.png"
     },
     {
       "name": "FastAPI",
       "category": "Framework",
       "description": "API-ontwikkeling",
-      "logo": "https://cdn.worldvectorlogo.com/logos/fastapi-1.svg"
+      "logo": "/assets/images/tech/fastapi.svg"
     },
     {
       "name": "PostgreSQL",
       "category": "Database",
       "description": "Gegevensopslag",
-      "logo": "https://cdn.worldvectorlogo.com/logos/postgresql.svg"
+      "logo": "/assets/images/tech/postgresql.svg"
     }
   ],
   "faq": [

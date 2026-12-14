@@ -218,49 +218,49 @@
       "name": "OpenAI",
       "category": "LLM",
       "description": "GPT-4 Turbo",
-      "logo": "https://cdn.worldvectorlogo.com/logos/openai-2.svg"
+      "logo": "/assets/images/tech/openai.svg"
     },
     {
       "name": "Intercom",
       "category": "Platform",
       "description": "Klantcommunicatie",
-      "logo": "https://cdn.worldvectorlogo.com/logos/intercom-1.svg"
+      "logo": "/assets/images/tech/intercom.svg"
     },
     {
       "name": "Zendesk",
       "category": "Platform",
       "description": "Helpdesk",
-      "logo": "https://cdn.worldvectorlogo.com/logos/zendesk-1.svg"
+      "logo": "/assets/images/tech/zendesk.svg"
     },
     {
       "name": "Twilio",
       "category": "Spraak",
       "description": "Spraak & sms",
-      "logo": "https://cdn.worldvectorlogo.com/logos/twilio-2.svg"
+      "logo": "/assets/images/tech/twilio.svg"
     },
     {
       "name": "Segment",
       "category": "Data",
       "description": "Klantgegevens",
-      "logo": "https://cdn.worldvectorlogo.com/logos/segment-1.svg"
+      "logo": "/assets/images/tech/segment.svg"
     },
     {
       "name": "Python",
       "category": "Taal",
       "description": "Backendlogica",
-      "logo": "https://cdn.worldvectorlogo.com/logos/python-5.svg"
+      "logo": "/assets/images/tech/python.svg"
     },
     {
       "name": "Redis",
       "category": "Cache",
       "description": "Sessiestatus",
-      "logo": "https://cdn.worldvectorlogo.com/logos/redis.svg"
+      "logo": "/assets/images/tech/redis.svg"
     },
     {
       "name": "AWS",
       "category": "Cloud",
       "description": "Infrastructuur",
-      "logo": "https://cdn.worldvectorlogo.com/logos/aws-2.svg"
+      "logo": "/assets/images/tech/amazonaws.svg"
     }
   ],
   "faq": [

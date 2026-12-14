@@ -74,3 +74,24 @@ See also: [Natural Language Processing Fundamentals](/resources/natural-language
 <ul><li><a href="https://www.deeplearningbook.org/contents/intro.html" rel="noopener">Goodfellow, Bengio and Courville, Deep Learning, chapter 1 (Introduction)</a></li><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al., Attention Is All You Need</a> (arXiv, 2017)</li></ul>
 
 </div>
+<!-- SEOAI:EXPANDEDCONTENT:START -->
+
+## Main deep learning architectures and what each is used for
+
+Not every neural network is built the same way. The page describes networks as layers of simple units that turn raw input, such as the pixels of an image or the tokens of a sentence, into progressively more complex patterns. Different architectures arrange those layers differently so they suit different kinds of data. Image tasks, audio tasks and text tasks each tend to favour a different design.
+
+This matters because the choice of architecture follows the data. Deep learning is strongest on unstructured data such as images, audio and text, so the first question to ask is what kind of input you have and what you want the network to produce.
+
+## What deep learning needs: data, computing power and time
+
+The key takeaways on this page state that deep learning usually needs large amounts of data and computing power. That follows from how a network learns. It repeats the cycle of forward pass, loss, backpropagation and gradient descent over many examples and many passes, until performance on unseen data stops improving.
+
+Each pass adjusts the weights a little, so a network with many layers and many weights needs plenty of examples to adjust them well. Cost and data hunger are two of the main drawbacks listed above, and they are worth estimating before a project starts rather than after.
+
+## When a simpler method is the better choice
+
+Deep learning's main advantage is that it learns useful features from raw data instead of people designing them by hand. That advantage matters most when the features are hard to describe, as with images, audio and text. When you do not have large amounts of data or computing power, or when the task does not call for learning features from raw input, the drawbacks listed on this page can outweigh the benefit.
+
+The third drawback is difficulty explaining individual answers. If you need to understand why a model gave a particular result, a simpler method may be the more practical choice. A sensible approach is to weigh the cost, the data you have and the need for explanation against what deep learning would add, and choose the simplest method that meets the need.
+
+<!-- SEOAI:EXPANDEDCONTENT:END -->
