@@ -1,10 +1,10 @@
 ---
 title: "What Is a GaaS Company? How to Spot a Real Agentic as a Service Provider"
-seoTitle: "What Is a GaaS Company? How to Spot a Real Provider"
+seoTitle: "What Is a GaaS Company? Identifying Real Providers" # SEOAI:TITLE
 seoDescription: "A GaaS company builds and runs AI agents as a managed service, priced per outcome. What that means, how it differs from SaaS and how to vet a provider."
 shortLabel: "What Is a GaaS Company"
 translationKey: "what-is-a-gaas-company-how-to-spot-a-real-agentic-as-a-service-provider"
-description: "A GaaS company builds and runs autonomous AI agents as a managed service. What that means, how it differs from a SaaS vendor and what to check before you buy."
+description: "A GaaS company builds and operates autonomous AI agents as a managed service. Learn how it differs from SaaS and what to check before choosing a provider." # SEOAI:METADESCRIPTION
 date: 2026-11-05
 lastUpdated: 2026-11-05
 authorId: zunkiree-team

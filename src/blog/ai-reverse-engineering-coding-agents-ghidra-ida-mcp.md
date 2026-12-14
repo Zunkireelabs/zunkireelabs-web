@@ -119,3 +119,8 @@ If you want agents that work inside clear limits, see our whitepaper on [AI agen
 - [Model Context Protocol](https://modelcontextprotocol.io/)
 
 </div>
+
+<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
+  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/aeo-for-clinics-real-estate-and-schools-what-to-publish-so-ai-names-you/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">AI agents</a></li>
+</ul><!-- SEOAI:INTERNALLINKS:END -->
+

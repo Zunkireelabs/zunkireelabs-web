@@ -1,8 +1,8 @@
 ---
-title: "Top 50 IT & Software Companies in Nepal (2026 List)" # SEOAI:TITLE
+title: "Top 50 Technology Companies in Nepal 2026: Full List" # SEOAI:TITLE
 seoTitle: "Top 50 IT Companies in Nepal (2026): Full List"
 seoDescription: "The top 50 IT, software and AI companies in Nepal for 2026, grouped by category, with how each was chosen. Plus salaries, jobs and outsourcing answers."
-description: "The top IT, software and AI companies in Nepal for 2026: 50 firms grouped by category, how each was chosen, plus answers on salaries, jobs and outsourcing."
+description: "Nepal's top 50 technology companies 2026: AI innovations, software firms and startups organized by category with salary, job and outsourcing information." # SEOAI:METADESCRIPTION
 date: 2026-03-30
 lastUpdated: "2026-10-13"
 authorId: sadin-shrestha
