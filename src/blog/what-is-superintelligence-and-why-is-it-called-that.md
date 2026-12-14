@@ -23,6 +23,7 @@ related:
   - /blog/trump-super-intelligence-force-what-the-executive-order-says/
   - /blog/gemini-4-argon-how-to-read-a-frontier-model-release/
   - /blog/ai-agents-are-getting-their-own-infrastructure/
+  - /blog/finding-local-ai-service-experts-your-guide-to-expert-help/
 ---
 
 <div class="container-custom py-12 md:py-20">

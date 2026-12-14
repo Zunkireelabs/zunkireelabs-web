@@ -204,49 +204,49 @@
       "name": "React Native",
       "category": "Framework",
       "description": "Cross-platform",
-      "logo": "https://cdn.worldvectorlogo.com/logos/react-2.svg"
+      "logo": "/assets/images/tech/react.svg"
     },
     {
       "name": "Swift",
       "category": "Taal",
       "description": "Native iOS",
-      "logo": "https://cdn.worldvectorlogo.com/logos/swift-15.svg"
+      "logo": "/assets/images/tech/swift.svg"
     },
     {
       "name": "Kotlin",
       "category": "Taal",
       "description": "Native Android",
-      "logo": "https://cdn.worldvectorlogo.com/logos/kotlin-2.svg"
+      "logo": "/assets/images/tech/kotlin.svg"
     },
     {
       "name": "Expo",
       "category": "Platform",
       "description": "Tools voor React Native",
-      "logo": "https://cdn.worldvectorlogo.com/logos/expo-1.svg"
+      "logo": "/assets/images/tech/expo.svg"
     },
     {
       "name": "Firebase",
       "category": "Backend",
       "description": "Mobiele backend",
-      "logo": "https://cdn.worldvectorlogo.com/logos/firebase-1.svg"
+      "logo": "/assets/images/tech/firebase.svg"
     },
     {
       "name": "RevenueCat",
       "category": "Betalingen",
       "description": "In-app-aankopen",
-      "logo": "https://cdn.simpleicons.org/revenuecat/F25A5A"
+      "logo": "/assets/images/tech/revenuecat.svg"
     },
     {
       "name": "OneSignal",
       "category": "Push",
       "description": "Meldingen",
-      "logo": "https://cdn.simpleicons.org/onesignal/E54B4D"
+      "logo": "/assets/images/tech/onesignal.svg"
     },
     {
       "name": "Sentry",
       "category": "Monitoring",
       "description": "Crashrapportage",
-      "logo": "https://cdn.worldvectorlogo.com/logos/sentry-3.svg"
+      "logo": "/assets/images/tech/sentry.svg"
     }
   ],
   "faq": [

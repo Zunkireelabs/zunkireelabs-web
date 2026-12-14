@@ -79,3 +79,10 @@ Mehr Kontext finden Sie in unserem Überblick zu [KI-Trends und Prognosen für 2
 - VentureBeat, Carl Franzen, [Anthropic launches Claude Sonnet 5.5 with 30% cost reduction per task](https://venturebeat.com/technology/anthropic-launches-claude-sonnet-5-5-with-30-cost-reduction-per-task-due-to-faster-speeds-and-fewer-tool-calls), 28. September 2026
 
 </div>
+<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
+  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/blog/mcp-specification-security-what-changed/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">MCP Security 2026: neue Spec</a></li>
+  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/blog/gemini-4-argon-how-to-read-a-frontier-model-release/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">Gemini 4 Argon: unbewiesene Behauptungen</a></li>
+  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/de/blog/enterprise-ki-anthropic-openai-google-wer-fuehrt-und-warum-die-zahlen-abweichen/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">Anthropic, OpenAI, Google im Unternehmen</a></li>
+  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/blog/vercel-agent-desktop-computer-use-for-ai-agents-explained/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">Agent-Desktop: KI-Agenten bedienen Anwendungen</a></li>
+  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/blog/ai-coding-agents-2026-how-developers-actually-work-now/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">AI Coding Agents 2026 im Einsatz</a></li>
+</ul><!-- SEOAI:INTERNALLINKS:END -->

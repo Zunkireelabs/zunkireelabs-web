@@ -1,0 +1,386 @@
+{# Chat-style contact flow (email → name → phone → country → connect → message → opt-in). Zunkiree Labs speaks on the left, the visitor on the right. Used by /contact/ and /contact/details/. Posts to /api/submit-lead?form=contact (same payload as before). #}
+        <div class="relative flex h-[480px] flex-col font-sans sm:h-[431px]"
+            x-data="{
+              countryCodes: {{ countryCodes | dump }},
+              phoneCode: '+977',
+              phoneCountryName: 'Nepal',
+              phoneFlag: '🇳🇵',
+              codeOpen: false,
+              codeSearch: '',
+              msgs: [],
+              step: 0,
+              steps: ['email', 'name', 'phone', 'country', 'connect', 'message', 'optin', 'recap', 'retry'],
+              editing: false,
+              connectOptions: [
+                { t: 'Talk to AI Expert', d: 'A short call with one of our AI specialists.', i: 'AI', c: '#76B900' },
+                { t: 'Book a Demo', d: 'See the platform live on your use case.', i: '▶', c: '#4F7BE8' },
+                { t: 'Partnership', d: 'Resell, integrate or build together.', i: '★', c: '#F59E0B' },
+                { t: 'General Inquiry', d: 'Anything else, we\'ll point you in the right direction.', i: '?', c: '#6B7280' }
+              ],
+              typing: false,
+              status: null,
+              suggest: null,
+              usedOpeners: [],
+              shake: false,
+              pendingEmail: '',
+              input: '',
+              hint: '',
+              website: '',
+              submitting: false,
+              submitted: false,
+              a: { email: '', name: '', phone: '', country: '', connect: '', message: '', optIn: false },
+              free: ['gmail', 'yahoo', 'outlook', 'hotmail', 'icloud', 'proton', 'protonmail', 'live', 'aol', 'me', 'msn'],
+              key() { return this.steps[this.step]; },
+              first() { return this.a.name.trim().split(/\s+/)[0] || 'there'; },
+              lastName() { return this.a.name.trim().split(/\s+/).slice(1).join(' '); },
+              initial() { return ((this.a.name || this.a.email || this.input || '?').trim()[0] || '?').toUpperCase(); },
+              validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); },
+              company() { const d = (this.a.email.split('@')[1] || '').split('.')[0]; return (!d || this.free.includes(d.toLowerCase())) ? '' : d.charAt(0).toUpperCase() + d.slice(1); },
+              greeting() { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; },
+              buzz() {
+                this.shake = false; this.$nextTick(() => { this.shake = true; setTimeout(() => { this.shake = false; }, 520); });
+                try { if (navigator.vibrate) navigator.vibrate([40, 30, 40]); } catch (e) {}
+              },
+              any(list) {
+                /* never open two replies with the same word in one conversation (Thanks, Perfect, Got it...) */
+                const word = (t) => t.split(/[\s,.!?:;]+/)[0].toLowerCase();
+                const fresh = list.filter((t) => !this.usedOpeners.includes(word(t)));
+                const pool = fresh.length ? fresh : list;
+                const text = pool[Math.floor(Math.random() * pool.length)];
+                this.usedOpeners.push(word(text));
+                return text;
+              },
+              question() {
+                const k = this.key(); const n = this.first(); const c = this.company();
+                if (k === 'email') return this.greeting() + '! I\'m the Zunkiree Labs team. What\'s the best email to reach you on?';
+                if (k === 'name') return c ? this.any([
+                  'Thanks! ' + c + ', nice. 🙌 And what\'s your name?',
+                  'Got it. Great to have someone from ' + c + ' here! What should I call you?',
+                  'Perfect, I see you\'re with ' + c + '. Who am I talking to?',
+                  'Awesome, ' + c + '! What\'s your name?',
+                  'Excellent. ' + c + ' is a great place to be. What\'s your name?'
+                ]) : this.any([
+                  'Thanks, got it! 😊 And what\'s your name?',
+                  'Perfect. What should I call you?',
+                  'Great. Who am I chatting with?',
+                  'Brilliant! What\'s your name?',
+                  'Alright. What name should I put down?'
+                ]);
+                if (k === 'phone') return this.any([
+                  'Nice to meet you, ' + n + '! What\'s the best number to reach you on?',
+                  'Hi ' + n + '! Which phone number works best for you?',
+                  'Lovely name, ' + n + '. What number can we reach you on?',
+                  'Wonderful, ' + n + '. Which number should we call or text?',
+                  'Pleasure, ' + n + '! What phone number is best?'
+                ]);
+                if (k === 'country') return this.any([
+                  'Noted! Which country are you in? It helps us pick a good time to reply. (optional)',
+                  'Thanks. Where in the world are you? That helps us time our reply. (optional)',
+                  'Saved. Which country are you based in? (optional)',
+                  'Cool! And which country are you in? (optional)',
+                  'Right. Where are you based? It helps us time our reply. (optional)'
+                ]);
+                if (k === 'connect') return this.any([
+                  'How would you like to connect with us, ' + n + '?',
+                  'Okay ' + n + ', what would be most helpful for you?',
+                  'So, ' + n + ', how can we best connect with you?',
+                  'Alright, ' + n + '. How would you like to hear from us?',
+                  'Sweet. What would you like to do next, ' + n + '?'
+                ]);
+                if (k === 'message') {
+                  const m = { 'Talk to AI Expert': ['I\'ll line you up with one of our AI experts.', 'An AI expert it is. 🤖', 'Good call, our AI experts will love this.'], 'Book a Demo': ['A demo it is. 🎯', 'We\'ll set up a demo for you.', 'Sounds good, we\'ll show you around.'], 'Partnership': ['Wonderful, we love partnerships. 🤝', 'Partnerships are our favourite.', 'Great, let\'s talk partnership.'], 'General Inquiry': ['Happy to help.', 'Of course, ask away.', 'Sure thing, we\'re listening.'] }[this.a.connect] || ['Happy to help.'];
+                  return this.any(m) + ' Anything you\'d like us to know before we reach out? (optional)';
+                }
+                if (k === 'optin') return this.any([
+                  'Last one: would you like occasional product updates from Zunkiree Labs?',
+                  'Almost done! Want to hear about new things we launch now and then?',
+                  'One more thing: shall we keep you posted with the odd update?',
+                  'Finally, would you like to hear from us about new releases?'
+                ]);
+                if (k === 'recap') return this.any([
+                  'Here\'s everything I have, ' + n + '. Does it all look right?',
+                  'Before I send this off, ' + n + ', take a quick look. Is it all correct?',
+                  'Nearly there. Please check these details, ' + n + '.'
+                ]);
+                return 'Something went wrong sending that. Want to try again?';
+              },
+              emailIssue(v) {
+                if (/\s/.test(v)) return { msg: this.any(['Whoa, spaces in an email? Not on my watch. Try again without them.', 'Oops, there\'s a sneaky space in there. Squash it and try again.', 'Spaces? In an email? Bold move. Remove them and go again.']) };
+                if (!v.includes('@')) return { msg: this.any(['Oops! That\'s missing an @. Even the internet needs a little @ to find you.', 'Hmm, no @ in sight. Emails aren\'t that shy!', 'Plot twist: that\'s not an email. It\'s missing its @.']) };
+                if (v.split('@').length > 2) return { msg: this.any(['Two @ signs? One is plenty, trust me.', 'Easy there, one @ is enough.']) };
+                const [local, domain] = v.split('@');
+                if (!local) return { msg: this.any(['Oops, there\'s nothing before the @. Who are you, a ghost?', 'Nothing before the @? Even ghosts have names.']) };
+                if (!domain || !domain.includes('.')) return { msg: this.any(['Oops, that looks unfinished. Where\'s the .com (or .org, or .anything)?', 'Almost! The ending is missing, like .com. Don\'t leave me hanging.', 'That domain stopped halfway. Give it a proper ending like .com.']) };
+                if (/^\.|\.$|\.\./.test(domain) || /^\.|\.$|\.\./.test(local) || !/^[^@\s]+$/.test(local) || !/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(domain)) return { msg: this.any(['Hmm, that doesn\'t look like any email I\'ve ever met. Mind trying again?', 'Oops, something\'s off with that one. Check the spelling and try again.']) };
+                const fixes = { 'gmial.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.co': 'gmail.com', 'gmai.com': 'gmail.com', 'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'yahoo.con': 'yahoo.com', 'hotmial.com': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'outlok.com': 'outlook.com', 'outlook.con': 'outlook.com', 'iclould.com': 'icloud.com', 'icloud.con': 'icloud.com' };
+                let d = domain.toLowerCase();
+                const tld = d.replace(/\.(con|cmo|vom|ocm|coom)$/, '.com');
+                let fix = fixes[tld] || fixes[d] || (tld !== d ? tld : '');
+                if (fix) return { msg: this.any(['Oops, typo alert! Did you mean ' + local + '@' + fix + '?', 'Ooh, so close! Did you mean ' + local + '@' + fix + '?']), suggest: local + '@' + fix };
+                return null;
+              },
+              errorText() { return { email: 'That doesn\'t look like an email. Mind checking it?', name: 'I need a name to address you by', phone: 'That number looks a bit short. Could you check it?' }[this.key()]; },
+              scroll() { const go = () => { const t = this.$refs.thread; if (t) t.scrollTop = t.scrollHeight; }; this.$nextTick(go); requestAnimationFrame(go); setTimeout(go, 120); },
+              say(text, cb) {
+                this.typing = true; this.scroll();
+                const wait = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : (this.status ? 1100 : 600);
+                setTimeout(() => { this.typing = false; this.status = null; this.msgs.push({ from: 'z', text }); this.scroll(); this.focusInput(); if (cb) cb(); }, wait);
+              },
+              you(text) { this.msgs.push({ from: 'u', text }); this.scroll(); },
+              ask() { this.say(this.question()); },
+              focusInput() { this.$nextTick(() => { const i = this.$refs.field; if (i && i.offsetParent) i.focus({ preventScroll: true }); }); },
+              restart() {
+                this.msgs = []; this.usedOpeners = []; this.step = 0; this.input = ''; this.hint = ''; this.typing = false; this.submitted = false; this.submitting = false;
+                this.a = { email: '', name: '', phone: '', country: '', connect: '', message: '', optIn: false };
+                this.ask();
+              },
+              init() {
+                /* keep the newest message and its buttons in view whenever the thread grows or the composer hides */
+                const t = this.$refs.thread;
+                const stick = () => { t.scrollTop = t.scrollHeight; };
+                new MutationObserver(stick).observe(t, { childList: true, subtree: true, attributes: true });
+                if (window.ResizeObserver) new ResizeObserver(stick).observe(t);
+                /* ?email=... (agents, shared links) is treated as the first answer and jumps to the name question */
+                try {
+                  const q = (new URLSearchParams(location.search).get('email') || '').trim();
+                  if (q && this.validEmail(q)) { this.a.email = q; this.msgs.push({ from: 'u', text: q }); this.step = 1; }
+                } catch (e) {}
+                this.ask();
+              },
+              chips() {
+                if (this.typing || this.submitted || this.submitting) return [];
+                const k = this.key();
+                if (k === 'country' || k === 'message') return ['Skip'];
+                if (k === 'recap') return ['Send it', 'Start over'];
+                if (k === 'optin') return ['Yes, keep me posted', 'No thanks'];
+                if (k === 'retry') return ['Try again'];
+                if (k === 'email' && this.suggest) return ['Yes, use ' + this.suggest, 'No, it\'s correct'];
+                return [];
+              },
+              showInput() { return !this.typing && !this.submitted && !this.submitting && !this.suggest && ['email', 'name', 'phone', 'country', 'message'].includes(this.key()); },
+              inputType() { const k = this.key(); return k === 'email' ? 'email' : k === 'phone' ? 'tel' : 'text'; },
+              placeholder() { return { email: 'you@company.com', name: 'Your name', phone: '98XXXXXXXX', country: 'Country', message: 'Type a message…' }[this.key()] || ''; },
+              think(k) {
+                const c = this.company();
+                const t = {
+                  email: ['🔎', c ? 'Checking ' + c + '…' : 'Checking your email…'],
+                  name: ['✍️', 'Writing back to ' + this.first() + '…'],
+                  phone: ['📞', 'Saving your number…'],
+                  country: ['🌍', 'Noting where you are…'],
+                  connect: ['💭', 'Thinking about the best way to help…'],
+                  message: ['📝', 'Reading your note…']
+                }[k];
+                this.status = t ? { icon: t[0], text: t[1], bar: false } : null;
+              },
+              recapRows() {
+                const a = this.a; const none = 'Skipped';
+                return [
+                  { k: 'email', l: 'Email', v: a.email },
+                  { k: 'name', l: 'Name', v: a.name },
+                  { k: 'phone', l: 'Phone', v: a.phone ? this.phoneCode + ' ' + a.phone : '' },
+                  { k: 'country', l: 'Country', v: a.country || none },
+                  { k: 'connect', l: 'Topic', v: a.connect },
+                  { k: 'message', l: 'Note', v: a.message || none },
+                  { k: 'optin', l: 'Updates', v: a.optIn ? 'Yes, keep me posted' : 'No thanks' }
+                ];
+              },
+              edit(k) {
+                if (this.typing || this.submitting) return;
+                this.editing = true; this.hint = ''; this.suggest = null;
+                this.step = this.steps.indexOf(k);
+                this.input = ({ email: this.a.email, name: this.a.name, phone: this.a.phone, country: this.a.country, message: this.a.message })[k] || '';
+                this.say(this.any(['Sure thing. What should I change it to?', 'No problem, go ahead and update it.', 'Of course. What\'s the new one?']));
+              },
+              advance() {
+                if (this.editing) { this.editing = false; this.step = this.steps.indexOf('recap'); this.hint = ''; this.status = null; this.ask(); return; }
+                const k = this.key(); this.step++; this.hint = ''; this.think(k); this.ask(); },
+              async domainExists(domain) {
+                if (this.free.includes(domain.split('.')[0].toLowerCase()) && /^(gmail|yahoo|outlook|hotmail|icloud|proton|protonmail|live|aol|me|msn)\.[a-z.]+$/i.test(domain)) return true;
+                try {
+                  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 3500);
+                  const res = await fetch('/api/check-email?domain=' + encodeURIComponent(domain), { signal: ctl.signal });
+                  clearTimeout(t);
+                  if (!res.ok) return true;
+                  return (await res.json()).valid !== false;
+                } catch (e) { return true; }
+              },
+              async send() {
+                if (this.typing || !this.showInput()) return;
+                const k = this.key(); const v = this.input.trim();
+                if (!v) { if (k === 'country' || k === 'message') return; this.buzz(); this.hint = this.errorText(); return; }
+                if (k === 'email') {
+                  const issue = this.emailIssue(v);
+                  if (issue || !this.validEmail(v)) {
+                    this.you(v);
+                    if (issue && issue.suggest) { this.pendingEmail = v; this.suggest = issue.suggest; }
+                    this.buzz();
+                    this.say(issue ? issue.msg : 'Hmm, that doesn\'t look like any email I\'ve ever met. Mind trying again?');
+                    return;
+                  }
+                  /* the spelling is fine: make sure the domain can really receive mail (our own server does the DNS lookup) */
+                  this.typing = true; this.scroll();
+                  const domain = v.split('@')[1];
+                  const ok = await this.domainExists(domain);
+                  this.typing = false;
+                  if (!ok) {
+                    this.you(v);
+                    this.buzz();
+                    this.say(this.any(['Oops! I searched everywhere and ' + domain + ' doesn\'t exist. Nice try though.', 'Ha, ' + domain + ' isn\'t a real place on the internet. Try a real one?', 'Plot twist: ' + domain + ' doesn\'t exist. Want to try again?']));
+                    return;
+                  }
+                }
+                if (k === 'phone' && v.replace(/\D/g, '').length < 6) {
+                  this.you(this.phoneCode + ' ' + v); this.buzz();
+                  this.say(this.any(['Oops, that number is too short to be real. One more try?', 'That\'s not enough digits to reach anyone. Count again!', 'Hmm, is that a phone number or a lucky guess? Try again.']));
+                  return;
+                }
+                this.a[k] = v;
+                this.you(k === 'phone' ? this.phoneCode + ' ' + v : v);
+                this.input = '';
+                this.advance();
+              },
+              pick(v) {
+                if (this.typing) return;
+                const k = this.key();
+                this.you(v);
+                if (k === 'retry' || (k === 'recap' && v === 'Send it')) { this.submit(); return; }
+                if (k === 'recap') { this.restart(); return; }
+                if (k === 'email' && this.suggest) {
+                  this.a.email = v.startsWith('Yes') ? this.suggest : this.pendingEmail;
+                  this.suggest = null; this.input = '';
+                  this.advance(); return;
+                }
+                if (v !== 'Skip') { if (k === 'optin') this.a.optIn = v.startsWith('Yes'); else this.a[k] = v; }
+                else if (this.editing) this.a[k] = '';
+                this.advance();
+              },
+              async submit() {
+                if (this.website) { this.submitted = true; return; }
+                this.submitting = true; this.typing = true; this.status = { icon: '📨', text: 'Sending your details to the team…', bar: true }; this.scroll();
+                const hold = new Promise(r => setTimeout(r, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1400));
+                try {
+                  const [res] = await Promise.all([fetch('/api/submit-lead?form=contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      first_name: this.first() === 'there' ? '' : this.first(),
+                      last_name: this.lastName() || '-',
+                      email: this.a.email.trim(),
+                      phone: this.a.phone.trim() ? (this.phoneCode + ' ' + this.a.phone.trim()) : null,
+                      country: this.a.country.trim() || null,
+                      how_would_you_like_to_connect_with_us: this.a.connect,
+                      what_can_we_help_you_with: this.a.message.trim() || null,
+                      opt_in_for_marketing_communication: this.a.optIn
+                    })
+                  }), hold]);
+                  if (!res.ok) throw new Error('Submit failed: ' + res.status);
+                  this.submitting = false; this.typing = false; this.status = null;
+                  this.submitted = true;
+                  this.msgs.push({ from: 'z', text: this.any(['All set, ' + this.first() + '! 🎉 A real person from Zunkiree Labs will email ' + this.a.email + ' within one business day.', 'Done, ' + this.first() + '! ✅ Thanks for reaching out. Someone from our team will write to ' + this.a.email + ' within one business day.', 'That\'s everything, ' + this.first() + '. 🙌 We\'ve passed it to the team and will email ' + this.a.email + ' within one business day.']) });
+                  this.scroll();
+                } catch (err) {
+                  console.error('[contact form] submit error', err);
+                  this.submitting = false; this.typing = false; this.status = null;
+                  this.step = this.steps.indexOf('retry');
+                  this.ask();
+                }
+              }
+            }"
+          >
+            <style>@keyframes zl-shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-9px)}30%{transform:translateX(8px)}45%{transform:translateX(-7px)}60%{transform:translateX(5px)}75%{transform:translateX(-3px)}90%{transform:translateX(2px)}}.zl-shake{animation:zl-shake .5s cubic-bezier(.36,.07,.19,.97)}@media(prefers-reduced-motion:reduce){.zl-shake{animation:none}}@keyframes zl-slide{0%{margin-left:-34%}100%{margin-left:100%}}@media(prefers-reduced-motion:reduce){[style*="zl-slide"]{animation:none!important;margin-left:0}}</style>
+            {# Header #}
+            <div class="flex items-center gap-3 border-b border-[#F1F2F4] px-4 py-3">
+              <img src="/assets/images/favicon.png" alt="" width="36" height="36" class="h-9 w-9 flex-none rounded-md object-cover">
+              <div class="min-w-0 flex-1">
+                <p class="text-[14px] font-semibold leading-tight text-[#111827]">Zunkiree Labs</p>
+                <p class="flex items-center gap-1.5 text-[12px] leading-tight text-[#6B7280]"><span class="h-1.5 w-1.5 rounded-full bg-[#76B900]"></span>Online · replies within a business day</p>
+              </div>
+              <button type="button" x-show="step > 0 && !submitted" x-cloak @click="restart()" class="flex-none text-[12px] font-medium text-[#5a9100] underline underline-offset-2">Start over</button>
+            </div>
+
+            {# Thread #}
+            <div x-ref="thread" role="log" aria-live="polite" aria-label="Conversation with Zunkiree Labs" class="flex-1 space-y-3 overflow-y-auto px-4 py-4" data-lenis-prevent>
+              <template x-for="(m, i) in msgs" :key="i">
+                <div class="flex items-end gap-2" :class="m.from === 'u' ? 'flex-row-reverse' : ''">
+                  <template x-if="m.from === 'z'"><img src="/assets/images/favicon.png" alt="" width="28" height="28" class="h-7 w-7 flex-none rounded-md object-cover"></template>
+                  <template x-if="m.from === 'u'"><span class="flex h-7 w-7 flex-none items-center justify-center rounded-md bg-[#111827] text-[12px] font-semibold text-white" x-text="initial()"></span></template>
+                  <p class="max-w-[78%] break-words rounded-xl px-3.5 py-2 text-[14px] leading-snug" :class="[m.from === 'u' ? 'rounded-br-[2px] bg-[#76B900] text-white' : 'rounded-bl-[2px] bg-[#F3F4F6] text-[#111827]']" x-text="m.text"></p>
+                </div>
+              </template>
+              <div x-show="typing" x-cloak class="flex items-end gap-2">
+                <img src="/assets/images/favicon.png" alt="" width="28" height="28" class="h-7 w-7 flex-none rounded-md object-cover">
+                <span class="rounded-xl rounded-bl-[2px] bg-[#F3F4F6] px-3.5 py-2.5 text-[14px] leading-snug text-[#111827]" role="status">
+                  <span x-show="!status" class="inline-flex items-center gap-1 py-0.5"><span class="sr-only">Zunkiree Labs is typing</span><i class="h-1.5 w-1.5 animate-bounce rounded-full bg-[#9CA3AF]" style="animation-delay:0ms"></i><i class="h-1.5 w-1.5 animate-bounce rounded-full bg-[#9CA3AF]" style="animation-delay:150ms"></i><i class="h-1.5 w-1.5 animate-bounce rounded-full bg-[#9CA3AF]" style="animation-delay:300ms"></i></span>
+                  <span x-show="status" x-cloak class="block"><span class="mr-1.5" aria-hidden="true" x-text="status && status.icon"></span><span class="text-[#4B5563]" x-text="status && status.text"></span>
+                    <span x-show="status && status.bar" class="mt-2 block h-[3px] w-40 overflow-hidden rounded-full bg-[#E5E7EB]" aria-hidden="true"><span class="block h-full w-1/3 rounded-full bg-[#76B900]" style="animation:zl-slide 1.2s ease-in-out infinite"></span></span>
+                  </span>
+                </span>
+              </div>
+              {# "How would you like to connect" option cards #}
+              <div x-show="key() === 'connect' && !typing && !submitted && !submitting" x-cloak class="grid grid-cols-2 gap-2 pl-9">
+                <template x-for="(o, i) in connectOptions" :key="o.t">
+                  <button type="button" @click="pick(o.t)" class="group rounded-[11px] border border-[#E5E7EB] bg-white p-2.5 text-left transition-colors hover:border-[#76B900] hover:bg-[#F4F9E9] hover:shadow-[0_0_0_3px_rgba(118,185,0,0.15)] focus-visible:border-[#76B900] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900]/40">
+                    <span class="flex items-center gap-2 text-[13px] font-semibold text-[#111827]">
+                      <span class="flex h-[18px] w-[18px] flex-none items-center justify-center rounded-[5px] text-[10px] text-white" :style="'background:' + o.c" aria-hidden="true" x-text="o.i"></span>
+                      <span x-text="o.t"></span>
+                      <span class="ml-auto text-[11px] font-normal text-[#C4C8CE]" aria-hidden="true" x-text="i + 1"></span>
+                    </span>
+                    <span class="mt-1.5 block text-[11.5px] leading-snug text-[#6B7280]" x-text="o.d"></span>
+                  </button>
+                </template>
+              </div>
+              {# Recap card before sending #}
+              <div x-show="key() === 'recap' && !typing && !submitted && !submitting" x-cloak class="ml-9 overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
+                <template x-for="r in recapRows()" :key="r.k">
+                  <div class="flex items-center gap-3 border-b border-[#F3F4F6] px-3 py-1.5 text-[12.5px] last:border-b-0">
+                    <span class="w-[62px] flex-none text-[#6B7280]" x-text="r.l"></span>
+                    <span class="min-w-0 flex-1 truncate font-medium text-[#111827]" :class="[r.v === 'Skipped' ? '!font-normal text-[#9CA3AF]' : '']" x-text="r.v"></span>
+                    <button type="button" @click="edit(r.k)" class="flex-none text-[11.5px] font-medium text-[#5a9100] underline underline-offset-2" :aria-label="'Edit ' + r.l">Edit</button>
+                  </div>
+                </template>
+              </div>
+              <div x-show="chips().length" x-cloak class="flex flex-wrap gap-2 pl-9">
+                <template x-for="c in chips()" :key="c">
+                  <button type="button" @click="pick(c)" class="rounded-lg border px-3.5 py-1.5 text-[13px] transition-colors hover:border-[#76B900] hover:bg-[#F0F5E8]" :class="c === 'Skip' ? 'border-dashed border-[#D1D5DB] text-[#6B7280]' : 'border-[#D1D5DB] text-[#111827]'" x-text="c"></button>
+                </template>
+              </div>
+            </div>
+
+            {# Honeypot: hidden from people, bots fill it #}
+            <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+              <label for="website">Leave this empty</label>
+              <input type="text" id="website" name="website" x-model="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            {# Composer #}
+            <form x-show="showInput()" x-cloak @submit.prevent="send()" novalidate :class="shake ? 'zl-shake' : ''" class="border-t border-[#F1F2F4] px-3 pb-3 pt-2">
+              <p x-show="hint" x-cloak class="mb-1.5 px-2 text-[12px] font-medium text-red-600" x-text="hint" role="alert"></p>
+              <div class="flex items-center gap-2">
+                <div x-show="key() === 'phone'" x-cloak class="relative" @click.outside="codeOpen = false">
+                  <button type="button" @click="codeOpen = !codeOpen" aria-label="Country code"
+                    class="flex h-10 flex-shrink-0 items-center gap-1 rounded-[10px] border border-transparent bg-[#F3F6F9] px-3 text-[13px] text-[#111827] outline-none transition-colors focus:border-[#76B900] focus:bg-white">
+                    <span x-text="phoneFlag"></span><span x-text="phoneCode"></span>
+                    <svg class="h-3 w-3 text-navy-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 15l6-6 6 6"></path></svg>
+                  </button>
+                  <div x-show="codeOpen" x-cloak x-transition class="absolute bottom-full left-0 z-20 mb-2 w-72 overflow-hidden rounded-md border border-navy-100 bg-white shadow-lg">
+                    <div class="border-b border-navy-100 p-2">
+                      <input type="text" x-model="codeSearch" placeholder="Search country…" aria-label="Search country" class="w-full rounded border border-navy-100/60 px-2 py-1.5 text-[13px] outline-none focus:border-[#76B900]">
+                    </div>
+                    <div class="country-scroll max-h-48 overflow-y-auto overscroll-contain py-1" data-lenis-prevent>
+                      <template x-for="c in countryCodes.filter(c => c.name.toLowerCase().includes(codeSearch.toLowerCase()) || c.code.includes(codeSearch))" :key="c.name">
+                        <button type="button" @click="phoneCode = c.code; phoneCountryName = c.name; phoneFlag = c.flag; codeOpen = false; codeSearch = ''; focusInput()"
+                          class="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-[#111827] transition-colors hover:bg-navy-50" :class="c.name === phoneCountryName ? 'bg-[#F0F5E8] font-medium' : ''">
+                          <span x-text="c.flag"></span><span x-text="c.name + ' (' + c.code + ')'"></span>
+                        </button>
+                      </template>
+                    </div>
+                  </div>
+                </div>
+                <input x-ref="field" x-model="input" :type="inputType()" :placeholder="placeholder()" :aria-label="placeholder()" :autocomplete="key() === 'email' ? 'email' : key() === 'name' ? 'name' : key() === 'phone' ? 'tel-national' : key() === 'country' ? 'country-name' : 'off'" :inputmode="key() === 'email' ? 'email' : key() === 'phone' ? 'tel' : 'text'" @input="hint = ''" id="contact_email" name="contact_input"
+                  class="h-10 min-w-0 flex-1 rounded-[10px] border border-transparent bg-[#F3F6F9] px-4 text-[14px] text-[#111827] outline-none transition-colors placeholder:text-[#9CA3AF] focus:border-[#76B900] focus:bg-white focus:ring-2 focus:ring-[#76B900]/25">
+                <button type="submit" aria-label="Send" class="flex h-10 w-10 flex-none items-center justify-center rounded-lg bg-[#76B900] text-white transition-colors hover:bg-[#5a9100]">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </form>
+        </div>

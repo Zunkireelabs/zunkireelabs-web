@@ -1,0 +1,121 @@
+openapi: 3.1.0
+info:
+  title: Zunkiree Labs contact API
+  version: 1.0.0
+  description: |
+    Submit a contact inquiry to Zunkiree Labs. The same endpoint backs the
+    contact chat at https://zunkireelabs.com/contact/ and the form at
+    https://zunkireelabs.com/contact/details/. A team member reviews every
+    inquiry and replies by email, usually within one business day.
+    If you are an automated agent, say so at the start of `what_can_we_help_you_with`
+    and submit only on behalf of a person who asked you to get in touch.
+
+    To book a 30-minute call at a set time, list open times with GET /api/slots
+    and book one with POST /api/book. The person is sent a calendar
+    invite with the meeting link. Book only for a person who asked you to, with
+    their real name and email, and confirm the time with them first. If
+    booking is unavailable (503), send an inquiry instead.
+    Send an inquiry or book a call, not both, for the same request.
+servers:
+  - url: https://zunkireelabs.com
+paths:
+  /api/slots:
+    get:
+      operationId: listOpenCallTimes
+      summary: Open start times for a 30-minute call over the next 30 days (Sunday to Friday, 10:00 to 17:00 Nepal time)
+      responses:
+        "200":
+          description: Open times, in UTC
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  duration_minutes: { type: integer, example: 30 }
+                  timezone: { type: string, example: UTC }
+                  slots: { type: array, items: { type: string, format: date-time }, example: ["2026-12-15T08:45:00Z"] }
+                  book_url: { type: string, format: uri }
+        "429": { description: Too many lookups from this address; retry later }
+        "503": { description: "Booking unavailable; use book_url instead" }
+  /api/book:
+    post:
+      operationId: bookCall
+      summary: Book a 30-minute call at one of the open times
+      description: |
+        `start` must be one of the times from GET /api/slots, sent unchanged.
+        One booking per email per day; 3 booking attempts per hour per address.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, start]
+              properties:
+                name: { type: string, maxLength: 80, description: "The person's full name" }
+                email: { type: string, format: email }
+                start: { type: string, format: date-time, description: A start time from /api/slots }
+                timezone: { type: string, description: "The person's IANA time zone, e.g. Asia/Kathmandu (default UTC)" }
+            example:
+              name: Sam Rivera
+              email: sam@example.com
+              start: "2026-12-15T08:45:00Z"
+              timezone: Asia/Kathmandu
+      responses:
+        "200":
+          description: Booked. The invite and meeting link are emailed.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  start: { type: string, format: date-time }
+                  end: { type: string, format: date-time }
+                  duration_minutes: { type: integer }
+                  cancel_url: { type: [string, "null"], format: uri }
+                  reschedule_url: { type: [string, "null"], format: uri }
+        "400": { description: Missing or invalid name, email or start }
+        "409": { description: "That time is no longer open; pick another (response may include fresh slots)" }
+        "429": { description: Too many attempts, or this email already booked today }
+        "503": { description: "Booking unavailable; use book_url instead" }
+  /api/submit-lead:
+    post:
+      operationId: submitContactInquiry
+      summary: Submit a contact inquiry
+      parameters:
+        - name: form
+          in: query
+          required: false
+          schema: { type: string, enum: [contact], default: contact }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [first_name, last_name, email, how_would_you_like_to_connect_with_us]
+              properties:
+                first_name: { type: string }
+                last_name: { type: string }
+                email: { type: string, format: email }
+                phone: { type: [string, "null"], description: "Country code then number, e.g. '+977 98XXXXXXXX'" }
+                city: { type: [string, "null"] }
+                country: { type: [string, "null"] }
+                how_would_you_like_to_connect_with_us:
+                  type: string
+                  enum: [Talk to AI Expert, Book a Demo, Partnership, General Inquiry]
+                what_can_we_help_you_with: { type: [string, "null"] }
+                opt_in_for_marketing_communication: { type: boolean, default: false }
+            example:
+              first_name: Sam
+              last_name: Rivera
+              email: sam@example.com
+              how_would_you_like_to_connect_with_us: General Inquiry
+              what_can_we_help_you_with: "[Sent by an AI agent for Sam Rivera] Interested in an AI support assistant."
+              opt_in_for_marketing_communication: false
+      responses:
+        "200": { description: Inquiry accepted }
+        "500": { description: Server is missing its CRM credentials }
+        "429": { description: Too many submissions from this address (limit 10 per hour); retry later }
+        "502": { description: CRM unreachable, retry later }

@@ -1,0 +1,70 @@
+---
+layout: base.njk
+title: "Contact Details | Zunkiree Labs"
+description: "Tell Zunkiree Labs about your project. a short step-by-step form: name, contact details, then what you need help with."
+permalink: /contact/details/
+hideChrome: true
+bodyClass: "v2-inter"
+noindex: true
+excludeFromSitemap: true
+---
+
+{# /contact/details/?email=you@example.com — same wizard as /contact/, opens at the name step. Kept for agents and shared links. #}
+
+{% include "partials/navbar-v2.njk" %}
+
+<script>
+  document.documentElement.classList.add('js-reveal-hidden');
+</script>
+<style>
+  .js-reveal-hidden [data-reveal]:not(.revealed),
+  .js-reveal-hidden [data-reveal-stagger]:not(.revealed) > * {
+    opacity: 0;
+  }
+  /* Country-code dropdown list already scrolls (max-h-64 overflow-y-auto) —
+     macOS/most browsers just hide the scrollbar until actively scrolling,
+     so it read as cut-off/broken. Force it visible as a thin track instead. */
+  .country-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #d1d5db transparent;
+  }
+  .country-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+  .country-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .country-scroll::-webkit-scrollbar-thumb {
+    background-color: #d1d5db;
+    border-radius: 9999px;
+  }
+</style>
+
+
+<div class="flex min-h-[100svh] flex-col">
+<div class="max-h-32 flex-1" aria-hidden="true"></div>
+<section class="relative flex flex-col items-center justify-center px-4 pb-6 pt-20 sm:px-6 lg:px-8" aria-labelledby="hero-heading">
+  <div class="relative z-10 mx-auto flex max-w-[56rem] flex-col items-center text-center" data-reveal-stagger>
+    <span class="mb-5 inline-flex items-center rounded-full border border-navy-100/60 bg-white px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-navy-500 shadow-subtle">Contact</span>
+    <h1 id="hero-heading" class="text-center text-balance text-[34px] font-medium leading-[1.15] tracking-tight text-[#111827] sm:text-[42px] sm:leading-[1.1] lg:text-[48px]">Hi, welcome to Zunkiree Labs</h1>
+    <p class="mt-3 max-w-[560px] px-4 text-center text-balance text-[18px] font-medium leading-relaxed text-[#6B7280] sm:text-[20px]">Let's get to know each other. It only takes a minute.</p>
+  </div>
+</section>
+
+<section class="px-4 pb-10 sm:px-6 lg:px-8" aria-labelledby="contact-form-heading">
+  <div class="mx-auto max-w-[1100px]">
+    <h2 id="contact-form-heading" class="sr-only">Contact form</h2>
+    <div class="relative isolate mx-auto max-w-[640px]">
+    <div class="pointer-events-none absolute -inset-x-8 -inset-y-5 -z-10 rounded-[32px] bg-[radial-gradient(120%_90%_at_50%_0%,#E9F5CF,#F6F9F2_60%,rgba(255,255,255,0))]" aria-hidden="true"></div>
+    <div class="overflow-hidden rounded-[18px] border border-white/90 bg-white/65 shadow-[0_20px_50px_-30px_rgba(90,145,0,0.5),inset_0_0_0_1px_rgba(118,185,0,0.12)] backdrop-blur-xl" data-reveal>
+      <div>
+{% include "partials/contact-wizard.njk" %}
+      </div>
+    </div>
+    </div>
+    {% include "partials/contact-panel.njk" %}
+  </div>
+</section>
+</div>
+
+{% include "partials/footer-v2.njk" %}
