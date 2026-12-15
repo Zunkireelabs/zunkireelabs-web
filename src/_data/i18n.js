@@ -183,7 +183,7 @@ export default {
     nMobile: 'Mobile navigation',
     nCloseMenu: 'Close menu',
     nMenuSuffix: ' menu',
-    fTagline: 'The AI infrastructure company.',
+    fTagline: 'AI Development Company',
     fIndustries: 'Industries',
     fEducation: 'Education',
     fAgencies: 'Agencies',

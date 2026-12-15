@@ -87,3 +87,6 @@ A large Swedish randomized trial reports that AI-supported mammography reading c
 - Lang et al., MASAI interval-cancer results, The Lancet, 2026, [doi:10.1016/S0140-6736(25)02464-X](https://doi.org/10.1016/S0140-6736(25)02464-X) (figures as summarized by the Lund University and Textbook of Digital Health pages above)
 
 </div>
+<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
+  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/agentic-ai-vs-generative-ai-vs-ai-agents-what-is-the-difference/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">AI system</a></li>
+</ul><!-- SEOAI:INTERNALLINKS:END -->

@@ -1,0 +1,90 @@
+{# Voice agent vs IVR vs answering service: three-card row in the Stripe "feature cards" format, then the full 7-row table kept for comparison queries. #}
+{% set rows = [
+  ["Caller experience", "Navigates a menu", "Speaks to a person", "Speaks naturally"],
+  ["Completes the booking", "Rarely: routes or takes a message", "Sometimes: often a message", "Yes, written to your system"],
+  ["Knows real availability", "No", "Only if given access", "Yes, from the scheduling engine"],
+  ["Out of hours", "Message only", "Costs more overnight", "Same as any other hour"],
+  ["Twenty calls at once", "Yes", "No", "Yes"],
+  ["Judgement on an odd case", "None", "Good", "Escalates to a person"],
+  ["Best when", "You only need routing", "Calls are few, complex, high value", "Calls are many, repetitive, bookable"]
+] %}
+<section class="border-t border-navy-100 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24" aria-labelledby="pillar-compare-heading">
+  <div class="mx-auto max-w-6xl">
+    <div class="max-w-3xl" data-reveal>
+      <span class="mb-4 inline-flex font-mono text-[11px] uppercase tracking-wider text-brand-700">Alternatives</span>
+      <h2 id="pillar-compare-heading" class="text-balance text-warm-900 text-[28px] sm:text-[32px] font-medium leading-[1.2] tracking-tight">Voice agent, IVR, or answering service? <span>All three answer the phone. They differ in what happens next, and a voice agent is not always the right one.</span></h2>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-3" data-reveal-stagger>
+      {# IVR #}
+      <div class="flex flex-col overflow-hidden rounded-md border border-navy-100 bg-white">
+        <div class="flex h-48 items-center justify-center border-b border-navy-100 bg-gradient-to-br from-sky-100/70 via-sky-50/40 to-white/60 p-5" aria-hidden="true">
+          <div class="w-full max-w-[13rem] space-y-1.5 rounded-md border border-navy-100 bg-white p-3 text-[12px] text-warm-700 shadow-sm">
+            <p class="font-mono text-[9px] uppercase tracking-wider text-warm-400">Press a key</p>
+            <p class="flex gap-2 rounded bg-navy-50 px-2 py-1.5"><span class="font-mono text-warm-400">1</span>Sales</p>
+            <p class="flex gap-2 rounded bg-navy-50 px-2 py-1.5"><span class="font-mono text-warm-400">2</span>Support</p>
+            <p class="flex gap-2 rounded bg-navy-50 px-2 py-1.5"><span class="font-mono text-warm-400">3</span>Opening hours</p>
+          </div>
+        </div>
+        <div class="flex flex-1 flex-col p-5">
+          <h3 class="text-warm-900 text-[15px] font-medium">IVR menu</h3>
+          <p class="mt-1.5 text-[13.5px] leading-relaxed text-warm-500">A menu that routes calls. It rarely completes the booking and does not know real availability.</p>
+          <p class="mt-auto pt-4 font-mono text-[10px] uppercase tracking-wider text-brand-700">Best when you only need routing</p>
+        </div>
+      </div>
+      {# Answering service #}
+      <div class="flex flex-col overflow-hidden rounded-md border border-navy-100 bg-white">
+        <div class="flex h-48 items-center justify-center border-b border-navy-100 bg-gradient-to-br from-sky-100/70 via-sky-50/40 to-white/60 p-5" aria-hidden="true">
+          <div class="w-full max-w-[13rem] rounded-md border border-navy-100 bg-white p-3 text-[12px] text-warm-700 shadow-sm">
+            <p class="font-mono text-[9px] uppercase tracking-wider text-warm-400">Message taken</p>
+            <p class="mt-2 leading-snug">Caller wants a check-up. Please call back.</p>
+            <p class="mt-3 inline-block rounded-full bg-amber-100 px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-amber-800">Booking: not made</p>
+          </div>
+        </div>
+        <div class="flex flex-1 flex-col p-5">
+          <h3 class="text-warm-900 text-[15px] font-medium">Answering service</h3>
+          <p class="mt-1.5 text-[13.5px] leading-relaxed text-warm-500">A person who takes the call. Good judgement, but often a message rather than a booking, and it costs more overnight.</p>
+          <p class="mt-auto pt-4 font-mono text-[10px] uppercase tracking-wider text-brand-700">Best when calls are few, complex, high value</p>
+        </div>
+      </div>
+      {# Voice agent #}
+      <div class="flex flex-col overflow-hidden rounded-md border border-brand-600/40 bg-white">
+        <div class="flex h-48 items-center justify-center border-b border-brand-600/20 bg-gradient-to-br from-sky-100/70 via-sky-50/40 to-white/60 p-5" aria-hidden="true">
+          <div class="w-full max-w-[13rem] space-y-2 text-[12px]">
+            <div class="flex h-9 items-center justify-center rounded bg-brand-600 font-mono text-[10px] uppercase tracking-wider text-white shadow-sm">Tue 10:30 booked</div>
+            <div class="rounded-md border border-navy-100 bg-white p-2.5 text-warm-700 shadow-sm"><span class="font-mono text-[9px] uppercase tracking-wider text-warm-400">SMS sent</span><p class="mt-1 leading-snug">Your appointment is confirmed.</p></div>
+          </div>
+        </div>
+        <div class="flex flex-1 flex-col p-5">
+          <span class="mb-2 inline-block w-fit rounded-full bg-brand-600/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-brand-700">What we build</span>
+          <h3 class="text-warm-900 text-[15px] font-medium">Voice agent</h3>
+          <p class="mt-1.5 text-[13.5px] leading-relaxed text-warm-500">Answers, books and follows up. Writes the booking to your system from real availability, at any hour, and escalates the odd case to a person.</p>
+          <p class="mt-auto pt-4 font-mono text-[10px] uppercase tracking-wider text-brand-700">Best when calls are many, repetitive, bookable</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 overflow-x-auto rounded-md border border-navy-100" data-reveal>
+      <table class="w-full min-w-[40rem] border-collapse text-left text-[14px]">
+        <caption class="sr-only">Voice agent compared with an IVR menu and an answering service</caption>
+        <thead><tr class="border-b border-navy-100 bg-navy-50">
+          <th scope="col" class="px-4 py-3 font-mono text-[10px] font-normal uppercase tracking-wider text-warm-500"></th>
+          <th scope="col" class="px-4 py-3 text-[14px] font-medium text-warm-900">IVR menu</th>
+          <th scope="col" class="px-4 py-3 text-[14px] font-medium text-warm-900">Answering service</th>
+          <th scope="col" class="bg-brand-600/10 px-4 py-3 text-[14px] font-medium text-brand-900">Voice agent</th>
+        </tr></thead>
+        <tbody>
+          {% for r in rows %}
+          <tr class="border-b border-navy-100 last:border-b-0">
+            <th scope="row" class="px-4 py-3 font-mono text-[10px] font-normal uppercase tracking-wider text-warm-500">{{ r[0] }}</th>
+            <td class="px-4 py-3 text-warm-700">{{ r[1] }}</td>
+            <td class="px-4 py-3 text-warm-700">{{ r[2] }}</td>
+            <td class="bg-brand-600/10 px-4 py-3 font-medium text-warm-900">{{ r[3] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-8 max-w-3xl text-[14.5px] leading-relaxed text-warm-500" data-reveal>If your phone rings a handful of times a day with complex, high-value enquiries, a good receptionist beats any agent and we will tell you so. The case for a voice agent is volume and repetition.</p>
+  </div>
+</section>

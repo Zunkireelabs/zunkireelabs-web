@@ -2,36 +2,43 @@
    and /blog/insights/ (src/blog/insights.njk). Moved verbatim out of index.njk —
    markup unchanged. Reads `posts` and `pagination` from the including page. #}
     {% if posts.length > 0 %}
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {# Two-row sliding carousel (2026-12-09). Posts fill two rows and slide
+       sideways on their own, one column at a time; hover, focus, drag, a
+       hidden tab or reduced motion pause it. Every post stays in the HTML
+       and the pagination below is untouched. Without JavaScript the viewport
+       is a plain scroll-snap row. #}
+    <div class="blog-slider" data-blog-slider role="region" aria-roledescription="carousel" aria-label="Blog posts">
+    <div class="blog-viewport" data-blog-viewport>
+    <div class="blog-track" data-blog-track>
       {% for post in posts %}
-      <a href="{{ post.url }}"{% if post.data.pillar %} data-pillar="{{ post.data.pillar }}"{% endif %} class="group block bg-white rounded-lg overflow-hidden border border-gray-200 hover:shadow-lg transition-shadow">
+      <a href="{{ post.url }}"{% if post.data.pillar %} data-pillar="{{ post.data.pillar }}"{% endif %} class="blog-card group block bg-white rounded-lg overflow-hidden border border-gray-200 hover:shadow-lg transition-shadow" data-blog-card>
         {# Featured Image #}
         {% if post.data.featuredImage %}
-        <div class="relative aspect-[4/5] overflow-hidden bg-gray-100">
+        <div class="relative aspect-[16/11] overflow-hidden bg-gray-100">
           <img
             src="{{ post.data.featuredImage }}"
             alt="{{ post.data.title }}"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             loading="lazy"
           />
-          <div class="absolute inset-0 bg-black/10 flex items-center justify-center p-6">
-            <h2 class="text-white text-2xl md:text-3xl font-medium text-center leading-tight drop-shadow-md line-clamp-3">
+          <div class="absolute inset-0 bg-black/10 flex items-center justify-center p-5">
+            <h2 class="text-white text-lg md:text-xl font-medium text-center leading-snug drop-shadow-md line-clamp-3">
               {{ post.data.title }}
             </h2>
           </div>
         </div>
         {% else %}
-        <div class="relative aspect-[4/5] bg-gradient-to-br from-zunkiree-500 to-zunkiree-700 flex items-center justify-center p-6">
-          <h2 class="text-white text-2xl md:text-3xl font-medium text-center leading-tight drop-shadow-md line-clamp-3">
+        <div class="relative aspect-[16/11] bg-gradient-to-br from-zunkiree-500 to-zunkiree-700 flex items-center justify-center p-5">
+          <h2 class="text-white text-lg md:text-xl font-medium text-center leading-snug drop-shadow-md line-clamp-3">
             {{ post.data.title }}
           </h2>
         </div>
         {% endif %}
 
         {# Content #}
-        <div class="p-6">
+        <div class="p-4">
           {# Category + Date #}
-          <div class="flex items-center gap-3 mb-3">
+          <div class="flex items-center gap-3 mb-2">
             {% if post.data.pillar %}
             <span class="text-xs font-medium text-zunkiree-600">{{ post.data.pillar | pillarLabel }}</span>
             <span class="text-gray-300">·</span>
@@ -52,7 +59,7 @@
           {% endif %}
 
           {# Read more #}
-          <div class="mt-4 flex items-center gap-2 text-sm font-medium text-zunkiree-600 group-hover:gap-3 transition-all">
+          <div class="mt-3 flex items-center gap-2 text-sm font-medium text-zunkiree-600 group-hover:gap-3 transition-all">
             Read article
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
@@ -62,6 +69,135 @@
       </a>
       {% endfor %}
     </div>
+    </div>
+    <div class="mt-6 flex items-center justify-center gap-4">
+      <button type="button" class="blog-arrow" data-blog-prev aria-label="Previous posts">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m15 6-6 6 6 6"/></svg>
+      </button>
+      <div class="flex items-center gap-1.5" data-blog-dots></div>
+      <button type="button" class="blog-arrow" data-blog-next aria-label="Next posts">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+    </div>
+    <style>
+      .blog-slider { --gap: 24px; --cols: 1; }
+      @media (min-width: 768px) { .blog-slider { --cols: 2; } }
+      @media (min-width: 1024px) { .blog-slider { --cols: 3; } }
+      .blog-viewport { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 8px 12px; margin: -4px -8px -12px; }
+      .blog-viewport::-webkit-scrollbar { display: none; }
+      .blog-track { display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); gap: var(--gap); }
+      .blog-card { scroll-snap-align: start; }
+      .blog-slider.is-js .blog-viewport { overflow: hidden; scroll-snap-type: none; touch-action: pan-y; cursor: grab; }
+      .blog-slider.is-js .blog-viewport.is-drag { cursor: grabbing; }
+      .blog-slider.is-js .blog-track { transition: transform .6s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+      .blog-slider.is-js .blog-track.no-anim { transition: none; }
+      .blog-dot { height: 6px; width: 6px; border-radius: 9999px; background: #d1d5db; transition: width .3s, background-color .3s; }
+      .blog-dot.is-on { width: 20px; background: #76B900; }
+      .blog-arrow { display: none; height: 36px; width: 36px; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid #e5e7eb; background: #fff; color: #374151; transition: border-color .2s, color .2s, opacity .2s; }
+      .blog-arrow:hover:not(:disabled) { border-color: #76B900; color: #5a8029; }
+      .blog-arrow:disabled { opacity: .35; }
+      .blog-arrow:focus-visible, .blog-dot:focus-visible { outline: 2px solid #76B900; outline-offset: 2px; }
+      .blog-slider.is-js .blog-arrow { display: inline-flex; }
+      @media (prefers-reduced-motion: reduce) { .blog-slider.is-js .blog-track { transition: none; } }
+    </style>
+    <script>
+      (() => {
+        const root = document.querySelector('[data-blog-slider]');
+        if (!root) return;
+        const view = root.querySelector('[data-blog-viewport]');
+        const track = root.querySelector('[data-blog-track]');
+        const cards = [...root.querySelectorAll('[data-blog-card]')];
+        const dotsHost = root.querySelector('[data-blog-dots]');
+        const prevBtn = root.querySelector('[data-blog-prev]');
+        const nextBtn = root.querySelector('[data-blog-next]');
+        const DELAY = 1500;   // ms between automatic slides
+        const GAP = 24;
+        const cols = Math.ceil(cards.length / 2);
+        let pos = 0, dragX = 0, startX = 0, lastX = 0, lastT = 0, vel = 0, dragging = false, moved = false;
+        let timer = 0, hover = false, focused = false, visible = false;
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        root.classList.add('is-js');
+        const colW = () => cards[0].offsetWidth + GAP;
+        const perView = () => Math.max(1, Math.round((view.clientWidth + GAP) / colW()));
+        const maxPos = () => Math.max(0, cols - perView());
+
+        let dots = [];
+        const buildDots = () => {
+          dotsHost.textContent = '';
+          dots = Array.from({ length: maxPos() + 1 }, (_, i) => {
+            const b = document.createElement('button');
+            b.type = 'button'; b.className = 'blog-dot';
+            b.setAttribute('aria-label', 'Show posts from column ' + (i + 1));
+            b.addEventListener('click', () => go(i));
+            dotsHost.appendChild(b); return b;
+          });
+        };
+        const place = (animate = true) => {
+          track.classList.toggle('no-anim', !animate);
+          track.style.transform = `translateX(${-pos * colW() + dragX}px)`;
+        };
+        const render = () => {
+          pos = Math.min(pos, maxPos());
+          dots.forEach((d, i) => d.classList.toggle('is-on', i === pos));
+          prevBtn.disabled = pos === 0;
+          nextBtn.disabled = pos >= maxPos();
+          place();
+        };
+        const stop = () => { clearTimeout(timer); timer = 0; };
+        function restart() {
+          stop();
+          if (reduce || hover || focused || dragging || !visible || document.hidden || maxPos() === 0) return;
+          timer = setTimeout(() => { pos = pos >= maxPos() ? 0 : pos + 1; dragX = 0; render(); restart(); }, DELAY);
+        }
+        function go(i) { pos = Math.max(0, Math.min(maxPos(), i)); dragX = 0; render(); restart(); }
+
+        prevBtn.addEventListener('click', () => go(pos - 1));
+        nextBtn.addEventListener('click', () => go(pos + 1));
+        root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; stop(); } });
+        root.addEventListener('pointerleave', () => { hover = false; restart(); });
+        root.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { focused = true; stop(); } });
+        root.addEventListener('focusout', () => { focused = false; restart(); });
+        document.addEventListener('visibilitychange', restart);
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(([en]) => { visible = en.isIntersecting; restart(); }, { threshold: 0.3 }).observe(root);
+        } else { visible = true; }
+
+        view.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          dragging = true; stop(); moved = false; startX = lastX = e.clientX; lastT = e.timeStamp; vel = 0; dragX = 0;
+        });
+        view.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          let d = e.clientX - startX;
+          if ((pos === 0 && d > 0) || (pos >= maxPos() && d < 0)) d *= 0.35;
+          dragX = d;
+          const dt = e.timeStamp - lastT;
+          if (dt > 0) vel = (e.clientX - lastX) / dt;
+          lastX = e.clientX; lastT = e.timeStamp;
+          if (Math.abs(dragX) > 6) { moved = true; view.classList.add('is-drag'); view.setPointerCapture(e.pointerId); }
+          place(false);
+        });
+        const end = () => {
+          if (!dragging) return;
+          dragging = false; view.classList.remove('is-drag');
+          const d = dragX, w = colW(); dragX = 0;
+          const fwd = d < -w / 3 || vel < -0.5, back = d > w / 3 || vel > 0.5;
+          if (fwd && !back) go(pos + 1); else if (back && !fwd) go(pos - 1); else { render(); restart(); }
+          setTimeout(() => { moved = false; }, 0);
+        };
+        view.addEventListener('pointerup', end);
+        view.addEventListener('pointercancel', end);
+        // A drag must not open the post under the pointer.
+        view.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+        view.addEventListener('dragstart', (e) => e.preventDefault());
+
+        let t = 0;
+        addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { buildDots(); render(); place(false); restart(); }, 100); });
+        buildDots(); render(); place(false);
+      })();
+    </script>
 
     {% if pagination.pages.length > 1 and not hidePagination %}
     {# Pagination — reuses this page's own real link/button/icon classes #}

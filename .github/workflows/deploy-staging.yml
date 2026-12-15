@@ -43,6 +43,13 @@ jobs:
             # compose for the `api` sidecar's EDGEX_CRM_TOKEN substitution
             # (docker-compose.dev.yml). See server/submit-lead-server.js.
             echo "EDGEX_CRM_TOKEN=${{ secrets.EDGEX_CRM_TOKEN }}" > .env
+            # Contact chat (server/concierge-core.js); empty = demo mode.
+            echo "ANTHROPIC_API_KEY=${{ secrets.ANTHROPIC_API_KEY }}" >> .env
+            echo "CONCIERGE_SECRET=${{ secrets.CONCIERGE_SECRET }}" >> .env
+            echo "GOOGLE_CLIENT_ID=${{ secrets.GOOGLE_CLIENT_ID }}" >> .env
+            echo "GOOGLE_CLIENT_SECRET=${{ secrets.GOOGLE_CLIENT_SECRET }}" >> .env
+            echo "GOOGLE_REFRESH_TOKEN=${{ secrets.GOOGLE_REFRESH_TOKEN }}" >> .env
+            echo "GOOGLE_CALENDAR_ID=${{ secrets.GOOGLE_CALENDAR_ID }}" >> .env
             # Full down/up so the container re-attaches to the external `hosting`
             # network and Traefik re-registers the router. A bare `up -d --build`
             # on an existing container can leave a stale network attachment,

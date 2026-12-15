@@ -1,0 +1,36 @@
+{% from "partials/voice/macros.njk" import head, stat, features %}
+<section class="border-t border-navy-100 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24" aria-labelledby="pillar-outcomes-heading">
+  <div class="mx-auto max-w-6xl">
+    {{ head("pillar-outcomes-heading", "The difference", "The same call, two outcomes.", "Sunday, 9:04pm. Same caller, same business. The booking exists only because something answered and could see what was genuinely free. The loss without it is invisible: a missed call leaves no trace in any report.", false) }}
+
+    <div class="grid gap-5 lg:grid-cols-[2fr_1fr]" data-reveal>
+      <div class="rounded-md border border-sky-100/60 bg-gradient-to-br from-sky-100/70 via-sky-50/30 to-white/40 p-5 sm:p-7 lg:min-h-[30rem]">
+        <div class="grid gap-4 md:grid-cols-2">
+          <div class="rounded-md border border-navy-100 bg-white p-5 sm:p-6">
+            <div class="mb-4 flex items-center justify-between"><span class="font-mono text-[11px] uppercase tracking-wider text-warm-500">Today</span><span class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-red-500"><i class="h-1.5 w-1.5 rounded-full bg-red-400"></i>Lost</span></div>
+            <ol class="text-[14.5px] leading-snug text-warm-500">
+              {% for s in ["Caller rings. Four rings, then voicemail.", "They do not leave a message. Most people don't.", "They ring the next business on the list.", "Monday morning: nothing to follow up, because nothing was recorded."] %}
+              <li class="grid grid-cols-[2rem_1fr] gap-2 border-t border-navy-100 py-3"><span class="font-mono text-[12px] text-warm-400">0{{ loop.index }}</span><span>{{ s }}</span></li>
+              {% endfor %}
+            </ol>
+          </div>
+          <div class="rounded-md border border-brand-600/30 bg-white p-5 sm:p-6">
+            <div class="mb-4 flex items-center justify-between"><span class="font-mono text-[11px] uppercase tracking-wider text-brand-700">With a booking agent</span><span class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-brand-700"><i class="h-1.5 w-1.5 rounded-full bg-brand-600"></i>Booked</span></div>
+            <ol class="text-[14.5px] leading-snug text-warm-700">
+              {% for s in ["Answered on the first ring. The agent identifies itself.", "The caller describes what they need, in their own words.", "Live availability checked against staff, room and buffer rules.", "Tuesday 10:30 booked, written to your system, SMS confirmation sent.", "Monday morning: the appointment is simply on the calendar."] %}
+              <li class="grid grid-cols-[2rem_1fr] gap-2 border-t border-navy-100 py-3"><span class="font-mono text-[12px] text-brand-700">0{{ loop.index }}</span><span>{{ s }}</span></li>
+              {% endfor %}
+            </ol>
+          </div>
+        </div>
+      </div>
+      {{ stat("Same call, same 9pm", "9:01", "", "With an agent the enquiry is on the calendar a minute after the call ends. Without one, nothing was recorded, which is why the loss rarely shows up as a problem worth fixing.") }}
+    </div>
+
+    {{ features([
+      ["phone", "Nothing goes to voicemail", "The 9pm enquiry is answered, not left in a box nobody returns."],
+      ["calendar", "A booking, not a message", "The appointment is written to the system you already run."],
+      ["shield", "The loss stops being invisible", "Every call leaves a transcript and an outcome you can see."]
+    ]) }}
+  </div>
+</section>

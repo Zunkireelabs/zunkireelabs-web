@@ -1,0 +1,421 @@
+{# Live demo: section + its scripts. Light blue-tint theme to match the other pillar sections; the phone stays dark like a real handset. #}
+<style>
+  @keyframes wv { 0%,100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+  .wv-bar { transform-origin: center; animation: wv 1.1s ease-in-out infinite; }
+  .wv-still .wv-bar { animation: none; transform: scaleY(.25); }
+  @keyframes assemble { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .assemble { animation: assemble .4s ease-out both; }
+  .va-busy { background-image: repeating-linear-gradient(135deg, rgba(100,116,139,.22) 0 5px, transparent 5px 10px); }
+  @keyframes ringpulse { 0% { box-shadow: 0 0 0 0 rgba(118,185,0,.45); } 100% { box-shadow: 0 0 0 18px rgba(118,185,0,0); } }
+  .ringpulse { animation: ringpulse 1.8s ease-out infinite; }
+  @keyframes holdp { 0%,100% { background-color: rgba(245,158,11,.10); } 50% { background-color: rgba(245,158,11,.28); } }
+  .cell-hold { animation: holdp 1.1s ease-in-out infinite; border-color: #f59e0b; }
+  .cell-busy { background-image: repeating-linear-gradient(135deg, rgba(100,116,139,.14) 0 6px, transparent 6px 12px); }
+  @media (prefers-reduced-motion: reduce) { .wv-bar, .ringpulse, .cell-hold { animation: none !important; } }
+</style>
+{# ============ LIVE DEMO: the stage (light blue-tint theme; phone stays dark like a real handset) ============ #}
+<section id="live-demo" class="scroll-mt-16 relative overflow-hidden border-t border-navy-100 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24" aria-labelledby="va-demo-heading" x-data="voiceDemo()" x-init="init()">
+  <style>
+    @keyframes va-tapring { 0% { box-shadow: 0 0 0 0 rgba(155,214,0,.55); } 100% { box-shadow: 0 0 0 16px rgba(155,214,0,0); } }
+    .va-tap-ring { animation: va-tapring 1.6s ease-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .va-tap-ring { animation: none; } }
+    @keyframes va-ring { 0% { transform: translate(-50%,-50%) scale(.55); opacity: .55; } 100% { transform: translate(-50%,-50%) scale(1.35); opacity: 0; } }
+    .va-ring { position: absolute; left: 50%; top: 50%; border-radius: 9999px; border: 1px solid rgba(118,185,0,.4); pointer-events: none; animation: va-ring 4.2s ease-out infinite; }
+    .va-live .va-ring { animation-duration: 2.6s; }
+    @media (prefers-reduced-motion: reduce) { .va-ring { animation: none; opacity: .15; transform: translate(-50%,-50%); } }
+  </style>
+
+  <div class="relative mx-auto max-w-7xl">
+    <div class="mb-12 text-center" data-reveal>
+      <span class="mb-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-brand-700"><span class="h-px w-8 bg-brand-700"></span>Live demo<span class="h-px w-8 bg-brand-700"></span></span>
+      <h2 id="va-demo-heading" class="text-balance text-warm-900 text-[28px] sm:text-[32px] font-medium leading-[1.2] tracking-tight">Hear it. <span class="text-brand-700">Watch it work.</span></h2>
+      <p class="mx-auto mt-4 max-w-2xl text-balance text-[16px] leading-relaxed text-warm-700">The agent picks up the moment you reach this section and plays four real calls on its own. Scroll on and it stops. Pick any call below to replay it.</p>
+      <p x-show="auto && inView && !userDriven" style="display:none" class="mt-4 flex items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-wider text-brand-700"><i class="h-1.5 w-1.5 rounded-full bg-brand-600" :class="autoDone ? '' : 'animate-pulse'"></i><span x-text="autoDone ? 'All four calls played · pick one below to replay' : 'Playing automatically · scroll on and it stops'"></span></p>
+      <div class="mt-7 flex flex-col items-center gap-2.5">
+        <p class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-warm-500"><svg class="h-3.5 w-3.5 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Hear the call in<span class="text-warm-400">·</span><span lang="ne" class="text-[12px] normal-case tracking-normal">भाषा छान्नुहोस्</span></p>
+        <div class="inline-flex items-center gap-1.5 rounded-full border border-sky-100/60 bg-gradient-to-br from-sky-100/70 via-sky-50/30 to-white/40 p-1.5" role="group" aria-label="Call language">
+          <button type="button" @click="setLang('en')" :aria-pressed="lang === 'en'" class="rounded-full px-6 py-2.5 text-[14px] font-medium tracking-wide transition-colors" :class="lang === 'en' ? 'bg-brand-600 text-white shadow-sm' : 'text-warm-700 hover:bg-white/70 hover:text-warm-900'">English</button>
+          <button type="button" @click="hasNe && setLang('ne')" :disabled="!hasNe" :aria-pressed="lang === 'ne'" class="flex items-center gap-2 rounded-full px-6 py-2.5 text-[15px] font-medium transition-colors disabled:cursor-not-allowed disabled:text-warm-500" :class="lang === 'ne' ? 'bg-brand-600 text-white shadow-sm' : (hasNe ? 'text-warm-700 hover:bg-white/70 hover:text-warm-900' : 'text-warm-500')"><span lang="ne">नेपाली</span><span x-show="!hasNe" class="rounded-full bg-white px-2 py-0.5 font-mono text-[9px] font-normal uppercase tracking-wider text-warm-500">soon</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_22rem_minmax(0,1fr)] lg:gap-10" data-reveal :class="status === 'live' ? 'va-live' : ''">
+      {# ---------- LEFT: calendar ---------- #}
+      <div class="order-2 flex flex-col overflow-hidden rounded-lg border border-sky-100/60 bg-gradient-to-br from-sky-100/70 via-sky-50/30 to-white/40 lg:order-1 lg:h-[600px]">
+        <div class="flex items-center justify-between border-b border-sky-100 px-5 py-4">
+          <div><p class="text-[15px] font-medium text-warm-900"><span class="text-brand-700">&#10022;</span> Zennly calendar <span class="ml-1 inline-flex items-center gap-1 align-middle font-mono text-[10px] uppercase tracking-wider text-brand-700"><span class="h-1.5 w-1.5 rounded-full bg-brand-600"></span>Live</span></p><p class="mt-0.5 text-[12px] text-warm-500" x-text="sc.title"></p></div>
+          <span class="rounded-full border border-navy-100 bg-white px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-warm-900"><span x-text="bookings.length"></span> bookings</span>
+        </div>
+        <div class="min-h-0 flex-1 overflow-y-auto px-5 py-4">
+          <div class="grid gap-1.5" :style="'grid-template-columns: 3.2rem repeat(' + sc.cols.length + ', minmax(0,1fr))'">
+            <div></div>
+            <template x-for="c in sc.cols" :key="c"><div class="pb-0.5 text-center font-mono text-[10px] uppercase tracking-wider text-warm-500" x-text="c"></div></template>
+            <template x-for="(r, ri) in sc.rows" :key="r">
+              <div class="contents">
+                <div class="pr-1 pt-2 text-right font-mono text-[10px] text-warm-400" x-text="r"></div>
+                <template x-for="(c, ci) in sc.cols" :key="ci">
+                  <div class="flex h-9 items-center justify-center rounded-md border text-[10.5px] font-medium transition-colors duration-500 lg:h-11" :class="cellClassD(ci + '-' + ri)" x-text="cellLabel(ci + '-' + ri)"></div>
+                </template>
+              </div>
+            </template>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[9px] uppercase tracking-wider text-warm-500">
+            <span class="flex items-center gap-1.5"><i class="inline-block h-2.5 w-2.5 rounded border border-navy-200 bg-white"></i>Free</span>
+            <span class="flex items-center gap-1.5"><i class="va-busy inline-block h-2.5 w-2.5 rounded border border-navy-200 bg-navy-50"></i>Taken</span>
+            <span class="flex items-center gap-1.5"><i class="inline-block h-2.5 w-2.5 rounded border border-amber-500 bg-amber-100"></i>Offered</span>
+            <span class="flex items-center gap-1.5"><i class="inline-block h-2.5 w-2.5 rounded border border-brand-600 bg-brand-600"></i>Booked</span>
+          </div>
+        </div>
+        <div class="border-t border-sky-100 px-5 py-3">
+          <div x-show="sms" class="sms-in mb-2 flex items-start gap-2 rounded-md border border-navy-100 bg-white px-3.5 py-2.5 text-[12px] leading-snug text-warm-900" style="display:none"><span class="shrink-0 font-mono text-[10px] uppercase tracking-wider text-brand-700">SMS sent</span><span x-text="sms"></span></div>
+          <ul class="space-y-1.5">
+            <template x-for="(b, i) in bookings.slice(0, 2)" :key="b.n + b.t + i">
+              <li class="flex items-center justify-between rounded-md px-3 py-1.5 text-[13px]" :class="i === 0 && b.fresh ? 'bg-brand-600/10 ring-1 ring-brand-600/40' : 'border border-navy-100 bg-white/70'"><span class="font-medium text-warm-900" x-text="b.n"></span><span class="text-warm-500" x-text="b.t"></span><span class="rounded-full bg-brand-600/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-brand-700" x-text="b.s"></span></li>
+            </template>
+          </ul>
+        </div>
+      </div>
+
+      {# ---------- CENTRE: phone (stays dark, like a real handset) with sonar rings ---------- #}
+      <div class="relative order-1 lg:order-2">
+        <div class="pointer-events-none absolute inset-0 -z-0 hidden lg:block" aria-hidden="true"><span class="va-ring h-[300px] w-[300px]"></span><span class="va-ring h-[300px] w-[300px]" style="animation-delay:1.4s"></span><span class="va-ring h-[300px] w-[300px]" style="animation-delay:2.8s"></span></div>
+        <div class="relative z-10">
+          <div class="mx-auto w-full max-w-[22rem]">
+        <div class="relative rounded-[46px] bg-[#0b1115] p-3" style="box-shadow: 0 50px 80px -35px rgba(15,23,42,.6), inset 0 0 0 1.5px rgba(255,255,255,.08);">
+          <div class="relative flex h-[610px] flex-col overflow-hidden rounded-[36px]" style="background: linear-gradient(180deg,#17262d 0%, #0d1519 70%);">
+            <button type="button" x-show="soundBlocked && inView" style="display:none" @click="userMuted = false; soundBlocked = false; sound = true" class="va-tap absolute inset-x-5 top-[44%] z-30 flex flex-col items-center gap-2.5 rounded-3xl border border-[#9bd600]/50 bg-[#0b1115]/90 px-5 py-5 text-center shadow-2xl backdrop-blur" aria-label="Tap to hear the agent">
+              <span class="va-tap-ring flex h-14 w-14 items-center justify-center rounded-full bg-[#76B900] text-white"><svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/></svg></span>
+              <span class="text-[17px] font-medium text-white">Tap to hear the agent</span>
+              <span class="text-[12.5px] leading-snug text-white/60">Your browser needs one tap before it allows sound. The call keeps playing either way.</span>
+            </button>
+            <div class="pointer-events-none absolute inset-0" aria-hidden="true" style="background: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(118,185,0,.22) 0%, transparent 70%);"></div>
+            <div class="absolute left-1/2 top-2.5 h-6 w-24 -translate-x-1/2 rounded-full bg-black" aria-hidden="true"></div>
+            <div class="relative flex items-center justify-between px-7 pt-3.5 font-mono text-[11px] text-white/60"><span>9:04</span><span>5G</span></div>
+            <div class="relative mt-8 flex flex-col items-center text-center">
+              <span class="relative flex h-24 w-24 items-center justify-center rounded-full bg-[#76B900]/15 text-[34px] font-semibold text-[#9bd600] ring-1 ring-[#76B900]/40" :class="speaker === 'agent' ? 'ringpulse' : ''">N</span>
+              <p class="mt-4 text-[20px] font-medium text-white">Northside Clinic</p>
+              <p class="mt-0.5 font-mono text-[12px] tracking-wider text-white/50" x-text="status === 'ready' ? 'Ready to call' : (status === 'done' ? 'Call ended · ' + clock : 'Connected · ' + clock)"></p>
+            </div>
+            <div class="relative mt-6 flex h-16 items-center justify-center gap-[3px] px-6" :class="speaker ? '' : 'wv-still'" aria-hidden="true">
+              {% for h in [10,18,30,16,38,24,48,28,56,34,22,46,30,60,36,24,50,28,40,20,34,16,26,12] %}<span class="wv-bar w-[3px] rounded-full" :class="speaker === 'caller' ? 'bg-white/80' : 'bg-[#9bd600]'" style="height: {{ h }}px; animation-delay: {{ loop.index0 * 0.06 }}s; animation-duration: {{ 0.7 + (loop.index0 % 5) * 0.12 }}s"></span>{% endfor %}
+            </div>
+            <p class="relative mt-1 text-center font-mono text-[10px] uppercase tracking-wider text-white/40" x-text="speaker === 'agent' ? 'Agent speaking' : (speaker === 'caller' ? 'Caller speaking' : (status === 'live' ? 'Listening' : ' '))"></p>
+            {# live captions #}
+            <div class="relative mt-3 flex-1 space-y-2 overflow-hidden px-5" aria-live="polite" x-ref="tr">
+              <template x-for="(l, i) in lines.slice(-2)" :key="lines.length - 2 + i + l.text">
+                <div class="assemble flex" :class="l.who === 'agent' ? 'justify-end' : 'justify-start'">
+                  <p class="max-w-[88%] rounded-2xl px-3.5 py-2 text-[13px] leading-snug" :class="l.who === 'agent' ? 'rounded-br-sm bg-[#76B900]/25 text-white' : 'rounded-bl-sm bg-white/12 text-white/90'" ><span x-text="l.text"></span><template x-if="l.gloss"><span class="mt-1 block text-[11px] leading-snug opacity-60" x-text="l.gloss"></span></template></p>
+                </div>
+              </template>
+              <p x-show="lines.length === 0" class="pt-6 text-center text-[13px] text-white/40">Press the green button to start the call.</p>
+            </div>
+            {# controls #}
+            <div class="relative flex items-center justify-center gap-5 pb-6 pt-3">
+              <button type="button" @click="toggleSound()" class="flex h-12 w-12 items-center justify-center rounded-full border transition-colors" :class="sound ? 'border-[#9bd600] bg-[#76B900]/25 text-[#9bd600]' : 'border-white/20 bg-white/5 text-white/70 hover:bg-white/10'" :aria-pressed="sound" aria-label="Toggle voices">
+                <svg x-show="sound" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/></svg>
+                <svg x-show="!sound" style="display:none" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/></svg>
+              </button>
+              <button type="button" @click="userDriven = true; play()" class="flex h-16 w-16 items-center justify-center rounded-full bg-[#76B900] text-white transition-colors hover:bg-[#5a9100]" :class="status === 'ready' ? 'ringpulse' : ''" aria-label="Play call">
+                <svg x-show="status !== 'live'" class="h-7 w-7" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.3 2.8A1 1 0 004.8 3.7v12.6a1 1 0 001.5.9l10.4-6.3a1 1 0 000-1.8L6.3 2.8z"/></svg>
+                <svg x-show="status === 'live'" style="display:none" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v6h6M20 20v-6h-6M20 10a8 8 0 00-14.5-3M4 14a8 8 0 0014.5 3"/></svg>
+              </button>
+              <button type="button" @click="userDriven = true; stop()" class="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/70 transition-colors hover:bg-red-500/20 hover:text-red-300" aria-label="End call"><svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="2"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <p class="mt-3 text-center font-mono text-[10px] uppercase tracking-wider" :class="soundBlocked ? 'text-amber-700' : 'text-warm-500'" x-text="soundBlocked ? 'Your browser blocked autoplay sound. Click anywhere to hear the call.' : (sound && clipMode ? 'Voices on. AI voices, recorded for this demo. Simulated example.' : sound ? ('Voices on' + (voiceInfo.agent ? ' · Agent: ' + voiceInfo.agent + ' · Caller: ' + voiceInfo.caller : '') + '. Built-in browser speech.') : (inView ? 'Sound is off. Tap the speaker to hear the call.' : 'Sound starts when you reach this section.'))"></p>
+      </div>
+        </div>
+      </div>
+
+      {# ---------- RIGHT: steps + log ---------- #}
+      <div class="order-3 flex flex-col gap-4 lg:h-[600px]">
+        <div class="rounded-lg border border-sky-100/60 bg-gradient-to-br from-sky-100/70 via-sky-50/30 to-white/40 p-5">
+          <p class="mb-3 font-mono text-[10px] uppercase tracking-wider text-warm-500">What the agent is doing</p>
+          <ol class="space-y-1">
+            <template x-for="(p, i) in phases" :key="p">
+              <li class="flex items-center gap-3 rounded-md px-3 py-2 transition-colors duration-300" :class="phase === i ? 'bg-brand-600/10' : ''">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-[10px] transition-colors duration-300" :class="phase > i ? 'border-brand-600 bg-brand-600 text-white' : (phase === i ? 'border-brand-600 bg-white text-brand-700' : 'border-navy-200 bg-white text-warm-400')"><svg x-show="phase > i" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span x-show="phase <= i" x-text="i + 1"></span></span>
+                <span class="text-[14px] transition-colors duration-300" :class="phase === i ? 'font-medium text-warm-900' : (phase > i ? 'text-warm-700' : 'text-warm-400')" x-text="p"></span>
+              </li>
+            </template>
+          </ol>
+        </div>
+        <div class="flex min-h-[230px] flex-1 flex-col overflow-hidden rounded-lg border border-navy-100 bg-white">
+          <div class="flex shrink-0 items-center justify-between border-b border-navy-100 px-5 py-3"><span class="font-mono text-[10px] uppercase tracking-wider text-warm-500">Under the hood &middot; agent log</span><span class="flex gap-1.5" aria-hidden="true"><i class="h-2 w-2 rounded-full bg-navy-200"></i><i class="h-2 w-2 rounded-full bg-navy-200"></i><i class="h-2 w-2 rounded-full bg-navy-200"></i></span></div>
+          <div class="min-h-0 flex-1 space-y-1.5 overflow-y-auto px-5 py-4 font-mono text-[12px] leading-relaxed" x-ref="lg">
+            <p x-show="logs.length === 0" class="text-warm-400">Waiting for a call...</p>
+            <template x-for="(e, i) in logs" :key="i">
+              <p class="assemble"><span class="mr-2 inline-block w-14 text-[10px] uppercase tracking-wider" :class="e.k === 'tool' ? 'text-brand-700' : (e.k === 'ok' ? 'text-emerald-600' : 'text-sky-600')" x-text="e.k"></span><span class="text-warm-700" x-text="e.t"></span></p>
+            </template>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {# ---------- scenario dock ---------- #}
+    <div class="mt-12 flex flex-col items-center gap-3" data-reveal>
+      <p class="font-mono text-[10px] uppercase tracking-wider text-warm-500">Choose a call</p>
+      <div class="flex max-w-full flex-wrap items-center justify-center gap-2 rounded-2xl border border-sky-100/60 bg-gradient-to-br from-sky-100/70 via-sky-50/30 to-white/40 p-2" role="tablist" aria-label="Choose a call scenario">
+        <template x-for="s in scenarios" :key="s.id">
+          <button type="button" role="tab" :aria-selected="active === s.id" @click="userDriven = true; select(s.id); play()" class="relative overflow-hidden rounded-full px-4 py-2 font-mono text-[11px] uppercase tracking-wider transition-colors" :class="active === s.id ? 'bg-white text-warm-900 shadow-sm' : 'text-warm-500 hover:bg-white/60 hover:text-warm-700'"><span x-text="s.label"></span><template x-if="active === s.id && status === 'live'"><span class="absolute bottom-0 left-0 h-[2px] w-full bg-brand-600"></span></template></button>
+        </template>
+      </div>
+      <p class="max-w-xl text-center font-mono text-[10px] uppercase tracking-wider text-warm-500">Simulated example for illustration. Names, times, wording and log lines are not a recording of a real call.</p>
+    </div>
+  </div>
+</section>
+
+
+<script>window.VOICE_CLIPS = {{ (voiceClips or {}) | dump | safe }};</script>
+{% raw %}
+<script>
+window.voiceDemo = function () {
+  var L = function (k, t) { return { k: k, t: t }; };
+  var SC = {
+    booking: {
+      label: 'Take a booking', title: 'Tuesday · Anna and Dev',
+      cols: ['Anna', 'Dev'], rows: ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30'],
+      cells: { '0-0': 'busy', '0-2': 'busy', '1-1': 'busy', '1-4': 'busy' },
+      bookings: [{ n: 'R. Thapa', t: 'Mon 15:00', s: 'Confirmed' }],
+      steps: [
+        { who: 'agent', ph: 0, text: 'Good evening, Northside Clinic. How can I help?', log: [L('call', 'inbound call answered on first ring')] },
+        { who: 'caller', ph: 1, text: "Hi, I'd like a check-up for Tuesday morning.", log: [L('hear', '"check-up for Tuesday morning"'), L('intent', 'book_appointment  service=check-up  day=Tue AM')] },
+        { who: 'agent', ph: 2, text: 'One moment while I check what is genuinely free.', act: { hold: ['0-3', '1-5'] }, log: [L('tool', 'check_availability(service="check-up", day="Tue", part="AM")'), L('ok', '2 bookable slots: 10:30 Anna, 11:30 Dev')] },
+        { who: 'agent', ph: 2, text: 'I can offer 10:30 with Anna, or 11:30 with Dev. Which suits you?' },
+        { who: 'caller', ph: 3, text: '10:30 with Anna, please.', log: [L('hear', '"10:30 with Anna"'), L('intent', 'confirm_slot  slot=Tue 10:30  provider=Anna')] },
+        { who: 'agent', ph: 4, text: "Done: Tuesday at 10:30 with Anna. I'm texting you a confirmation now.", act: { free: ['1-5'], book: ['0-3'], booking: { n: 'New caller', t: 'Tue 10:30', s: 'Booked' }, sms: 'Northside Clinic: Tue 10:30 with Anna is confirmed. Reply C to change it.' }, log: [L('tool', 'create_booking(slot="Tue 10:30", provider="Anna")'), L('ok', 'booking written, slot locked'), L('tool', 'sms.send(confirmation)')] }
+      ]
+    },
+    reschedule: {
+      label: 'Reschedule', title: 'Wednesday and Thursday',
+      cols: ['Wed', 'Thu'], rows: ['10:00', '11:00', '14:00', '15:00'],
+      cells: { '0-2': 'booked', '1-0': 'busy', '1-2': 'busy' },
+      bookings: [{ n: 'S. Rai', t: 'Wed 14:00', s: 'Confirmed' }],
+      steps: [
+        { who: 'agent', ph: 0, text: 'Northside Clinic, how can I help?', log: [L('call', 'inbound call answered')] },
+        { who: 'caller', ph: 1, text: 'I need to move my Wednesday 2pm appointment.', log: [L('hear', '"move my Wednesday 2pm appointment"'), L('intent', 'reschedule  matched booking Wed 14:00')] },
+        { who: 'agent', ph: 2, text: 'I can see it. Thursday at 11:00 is free. Would that work?', act: { hold: ['1-1'] }, log: [L('tool', 'find_alternatives(booking="Wed 14:00")'), L('ok', 'Thu 11:00 is free')] },
+        { who: 'caller', ph: 3, text: "Yes, that's fine.", log: [L('hear', '"yes"'), L('intent', 'confirm_move')] },
+        { who: 'agent', ph: 4, text: 'Moved to Thursday 11:00. Your old slot is released.', act: { book: ['1-1'], free: ['0-2'], booking: { n: 'S. Rai', t: 'Thu 11:00', s: 'Moved' }, sms: 'Your appointment is now Thu 11:00. Reply C to change it.' }, log: [L('tool', 'move_booking(to="Thu 11:00")'), L('ok', 'old slot released'), L('tool', 'sms.send(confirmation)')] },
+        { who: 'agent', ph: 4, text: 'Wednesday 14:00 has been offered to someone on the waitlist.', act: { hold: ['0-2'] }, log: [L('tool', 'waitlist.offer(slot="Wed 14:00")')] }
+      ]
+    },
+    afterhours: {
+      label: 'After hours', title: 'Sunday 21:04 · reception closed',
+      cols: ['Mon', 'Tue'], rows: ['09:00', '10:00', '11:00', '14:00'],
+      cells: { '0-0': 'busy', '0-1': 'busy', '1-3': 'busy' },
+      bookings: [{ n: 'L. Karki', t: 'Mon 10:00', s: 'Confirmed' }],
+      steps: [
+        { who: 'agent', ph: 0, text: 'Thanks for calling Northside Clinic. The office is closed, but I can book you in.', log: [L('call', 'after-hours call, no voicemail')] },
+        { who: 'caller', ph: 1, text: 'A cleaning, early in the week if possible.', log: [L('hear', '"a cleaning, early in the week"'), L('intent', 'book_appointment  service=cleaning  window=Mon-Tue AM')] },
+        { who: 'agent', ph: 2, text: 'Monday 11:00 or Tuesday 09:00 are both free. Which would you like?', act: { hold: ['0-2', '1-0'] }, log: [L('tool', 'check_availability(service="cleaning", days=["Mon","Tue"])'), L('ok', '2 slots: Mon 11:00, Tue 09:00')] },
+        { who: 'caller', ph: 3, text: 'Tuesday at nine.', log: [L('hear', '"Tuesday at nine"'), L('intent', 'confirm_slot  Tue 09:00')] },
+        { who: 'agent', ph: 4, text: 'Booked for Tuesday 09:00. A confirmation text is on its way.', act: { free: ['0-2'], book: ['1-0'], booking: { n: 'New caller', t: 'Tue 09:00', s: 'Booked 21:06' }, sms: 'Northside Clinic: Tue 09:00 confirmed. See you then.' }, log: [L('tool', 'create_booking(slot="Tue 09:00")'), L('ok', 'written at 21:06'), L('tool', 'sms.send(confirmation)')] }
+      ]
+    },
+    complex: {
+      label: 'Complex availability', title: 'Double appointment: senior clinician + Room 2',
+      cols: ['Senior clinician', 'Room 2'], rows: ['10:00', '10:30', '11:00', '11:30', '12:00', '12:30'],
+      cells: { '0-0': 'busy', '0-2': 'busy', '1-1': 'busy', '1-3': 'busy' },
+      bookings: [{ n: 'A. Lama', t: 'Wed 11:00', s: 'Confirmed' }],
+      steps: [
+        { who: 'caller', ph: 1, text: 'I need a double appointment on Thursday.', log: [L('hear', '"a double appointment on Thursday"'), L('intent', 'book_appointment  type=double  day=Thu')] },
+        { who: 'agent', ph: 2, text: 'A double needs the senior clinician and Room 2 together for 60 minutes. Checking both.', log: [L('tool', 'check_availability(needs=["senior","room2"], minutes=60, day="Thu")'), L('ok', 'single free slots exist, but no 60-min overlap until 12:00')] },
+        { who: 'agent', ph: 2, text: 'They are only free together from 12:00. Shall I book 12:00 to 13:00?', act: { hold: ['0-4', '0-5', '1-4', '1-5'] } },
+        { who: 'caller', ph: 3, text: 'Yes, please.', log: [L('hear', '"yes"'), L('intent', 'confirm_slot  Thu 12:00-13:00')] },
+        { who: 'agent', ph: 4, text: 'Booked. Both are reserved and a confirmation is on its way.', act: { book: ['0-4', '0-5', '1-4', '1-5'], booking: { n: 'New caller', t: 'Thu 12:00', s: 'Double' }, sms: 'Northside Clinic: Thu 12:00 to 13:00 double appointment confirmed.' }, log: [L('tool', 'create_booking(resources=["senior","room2"], 12:00-13:00)'), L('ok', 'both resources locked together'), L('tool', 'sms.send(confirmation)')] }
+      ]
+    }
+  };
+  return {
+    clips: window.VOICE_CLIPS || { en: {}, ne: {} }, lang: 'en', clipMode: false, _a: null,
+    get hasNe() { return this.neIds().length > 0; },
+    get scenarios() { var self = this; return (this.lang === 'ne' ? this.neIds() : Object.keys(SC)).map(function (k) { return { id: k, label: SC[k].label }; }); },
+    neIds() { var self = this, ne = this.clips.ne || {}; return Object.keys(SC).filter(function (k) { return SC[k].steps.every(function (_, i) { return ne[k + '-' + i]; }); }); },
+    clipFor(id, i) { var c = (this.clips[this.lang] || {})[id + '-' + i]; return c ? { url: '/assets/audio/voice-demo/' + this.lang + '/' + id + '-' + i + '.mp3', c: c } : null; },
+    setLang(l) { if (this.lang === l) return; this.lang = l; this.userDriven = true; this.select(l === 'ne' ? this.neIds()[0] : 'booking'); this.play(); },
+    phases: ['Listen', 'Understand', 'Check availability', 'Book', 'Confirm'],
+    active: 'booking', lines: [], logs: [], cells: {}, bookings: [], sms: null, status: 'ready', phase: -1, speaker: null,
+    sound: false, soundBlocked: false, userMuted: false, primed: false, autoDone: false, voiceInfo: { agent: '', caller: '' }, _v: null, inView: false, auto: true, userDriven: false, started: false, token: 0, clock: '0:00', t0: 0, tick: null, timers: [],
+    get sc() { return SC[this.active]; },
+    init() {
+      this.select('booking');
+      var self = this;
+      if ('speechSynthesis' in window) { window.speechSynthesis.onvoiceschanged = function () { self._v = null; self.pickVoices(); }; window.speechSynthesis.getVoices(); }
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { self.enter(); } else { self.leave(); } });
+        }, { threshold: 0, rootMargin: '-35% 0px -35% 0px' });
+        io.observe(this.$el);
+      }
+      var prime = function () {
+        if (!self.primed && 'speechSynthesis' in window) {
+          try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; window.speechSynthesis.speak(u); self.primed = true; } catch (e) {}
+        }
+      };
+      var unlock = function () { prime(); if (self.inView && self.soundBlocked && !self.userMuted) { self.soundBlocked = false; self.sound = true; } };
+      ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, unlock, { passive: true }); });
+      document.addEventListener('visibilitychange', function () { if (document.hidden) { self.leave(); } });
+      window.addEventListener('pagehide', function () { self.leave(); });
+    },
+    enter() {
+      if (this.inView) return;
+      this.inView = true; this.userDriven = false; this.started = true; this.autoDone = false;
+      this.soundBlocked = false;
+      if (('speechSynthesis' in window || this.hasClips()) && !this.userMuted) { this.sound = true; if ('speechSynthesis' in window) this.pickVoices(); }
+      this.select('booking');
+      this.play();
+    },
+    leave() {
+      if (!this.inView) return;
+      this.inView = false;
+      this.halt();
+      this.sound = false; this.soundBlocked = false;
+      this.select('booking');
+    },
+    nextScenario() {
+      var self = this, tok = this.token;
+      var ids = this.scenarios.map(function (s) { return s.id; });
+      if (ids.indexOf(this.active) >= ids.length - 1) { this.autoDone = true; return; }
+      this.timers.push(setTimeout(function () {
+        if (tok !== self.token || !self.inView || self.userDriven) return;
+        var nxt = ids[ids.indexOf(self.active) + 1];
+        self.select(nxt); self.play();
+      }, 2600));
+    },
+    hasClips() { return !!(Object.keys(this.clips.en || {}).length || Object.keys(this.clips.ne || {}).length); },
+    toggleSound() {
+      this.sound = !this.sound; this.userMuted = !this.sound; this.soundBlocked = false;
+      if (!this.sound && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (!this.sound && this._a) { try { this._a.pause(); } catch (e) {} }
+      if (this.sound && 'speechSynthesis' in window) { window.speechSynthesis.getVoices(); this.pickVoices(); }
+    },
+    halt() {
+      this.token++;
+      this.timers.forEach(clearTimeout); this.timers = [];
+      if (this.tick) { clearInterval(this.tick); this.tick = null; }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (this._a) { try { this._a.onended = null; this._a.onerror = null; this._a.pause(); } catch (e) {} this._a = null; }
+      this.speaker = null;
+    },
+    select(id) {
+      this.halt(); this.active = id; var s = SC[id];
+      this.cells = Object.assign({}, s.cells); this.bookings = s.bookings.map(function (b) { return Object.assign({}, b); });
+      this.lines = []; this.logs = []; this.sms = null; this.status = 'ready'; this.phase = -1; this.clock = '0:00';
+    },
+    stop() { var id = this.active; this.select(id); },
+    play() {
+      var id = this.active; this.select(id); this.status = 'live'; this.started = true;
+      var self = this, tok = this.token; this.t0 = Date.now();
+      this.tick = setInterval(function () { var s = Math.floor((Date.now() - self.t0) / 1000); self.clock = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }, 500);
+      var steps = SC[id].steps;
+      var run = function (i) {
+        if (tok !== self.token) return;
+        if (i >= steps.length) { self.status = 'done'; self.speaker = null; if (self.tick) { clearInterval(self.tick); self.tick = null; } if (self.auto && self.inView && !self.userDriven) { self.nextScenario(); } return; }
+        var st = steps[i], cl = self.clipFor(id, i), txt = (self.lang === 'ne' && cl) ? cl.c.text : st.text;
+        self.apply(st, txt, (self.lang === 'ne' && cl) ? cl.c.gloss : '');
+        var advanced = false;
+        var next = function (gap) { if (advanced || tok !== self.token) return; advanced = true; self.speaker = null; self.timers.push(setTimeout(function () { run(i + 1); }, gap)); };
+        var fallback = Math.max(1500, txt.length * 70);
+        if (self.sound && cl) {
+          self.playClip(cl.url, function () { next(450); }, function () { if (self.lang === 'en' && 'speechSynthesis' in window) { self.clipMode = false; self.speak(st, function () { next(450); }); } else { next(300); } });
+          self.timers.push(setTimeout(function () { next(300); }, Math.round(cl.c.d * 1000) + 8000));
+        } else if (self.sound && 'speechSynthesis' in window && self.lang === 'en') {
+          self.clipMode = false;
+          self.speak(st, function () { next(450); });
+          self.timers.push(setTimeout(function () { next(300); }, fallback + 6000));
+        } else {
+          self.timers.push(setTimeout(function () { next(100); }, fallback));
+        }
+      };
+      this.timers.push(setTimeout(function () { run(0); }, 500));
+    },
+    playClip(url, done, failed) {
+      var self = this;
+      if (!this.inView) { done(); return; }
+      try {
+        var a = new Audio(url); a.preload = 'auto'; this._a = a;
+        var finished = false, end = function () { if (finished) return; finished = true; done(); };
+        a.onended = end;
+        a.onerror = function () { if (finished) return; finished = true; failed(); };
+        var pr = a.play();
+        if (pr && pr.then) { pr.then(function () { self.clipMode = true; }).catch(function (e) {
+          if (finished) return; finished = true;
+          if (e && e.name === 'NotAllowedError') { self.sound = false; self.soundBlocked = true; done(); } else { failed(); }
+        }); } else { this.clipMode = true; }
+      } catch (e) { failed(); }
+    },
+    pickVoices() {
+      if (this._v) return this._v;
+      if (!('speechSynthesis' in window)) return null;
+      var all = window.speechSynthesis.getVoices().filter(function (v) { return /^en/i.test(v.lang); });
+      if (!all.length) return null;
+      var nice = /natural|premium|enhanced|neural|online|siri/i;
+      var fem = /female|samantha|karen|serena|moira|tessa|victoria|allison|ava\b|susan|zira|aria|jenny|libby|sonia|natasha|google us english|google uk english female/i;
+      var mal = /\bmale\b|daniel|alex\b|fred\b|oliver|tom\b|david|mark\b|guy\b|ryan|james|thomas|george|aaron|rishi|google uk english male/i;
+      var score = function (v) { return (nice.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1); };
+      var byScore = function (a, b) { return score(b) - score(a); };
+      var agent = all.filter(function (v) { return fem.test(v.name) && !/\bmale\b/i.test(v.name.replace(/female/i, '')); }).sort(byScore)[0] || all[0];
+      var caller = all.filter(function (v) { return mal.test(v.name) && !/female/i.test(v.name) && v.name !== agent.name; }).sort(byScore)[0]
+        || all.filter(function (v) { return v.name !== agent.name && v.lang !== agent.lang; })[0]
+        || all.filter(function (v) { return v.name !== agent.name; })[0] || agent;
+      this._v = { agent: agent, caller: caller, same: caller.name === agent.name };
+      this.voiceInfo = { agent: agent.name.replace(/\(.*?\)|microsoft |google /ig, '').replace(/ - .*$/, '').trim(), caller: caller.name.replace(/\(.*?\)|microsoft |google /ig, '').replace(/ - .*$/, '').trim() };
+      return this._v;
+    },
+    speak(st, done) {
+      var self = this;
+      if (!this.inView) { done(); return; }
+      try {
+        var u = new SpeechSynthesisUtterance(st.text);
+        var v = this.pickVoices(), isAgent = st.who === 'agent';
+        if (v) { var voice = isAgent ? v.agent : v.caller; u.voice = voice; u.lang = voice.lang; }
+        var same = v && v.same;
+        u.rate = isAgent ? 1.03 : (same ? 0.9 : 0.94);
+        u.pitch = isAgent ? (same ? 1.35 : 1.1) : (same ? 0.55 : 0.85);
+        var started = false, finished = false;
+        var end = function () { if (finished) return; finished = true; done(); };
+        u.onstart = function () { started = true; };
+        u.onend = end; u.onerror = function (e) { if (e && (e.error === 'not-allowed' || e.error === 'interrupted' || e.error === 'canceled')) { if (e.error === 'not-allowed') { self.sound = false; self.soundBlocked = true; } } end(); };
+        window.speechSynthesis.speak(u);
+        setTimeout(function () {
+          if (!started && !finished && !window.speechSynthesis.speaking) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+            self.sound = false; self.soundBlocked = true; end();
+          }
+        }, 1000);
+      } catch (e) { done(); }
+    },
+    apply(s, text, gloss) {
+      var self = this, a = s.act || {};
+      this.speaker = s.who; this.phase = s.ph;
+      this.lines.push({ who: s.who, text: text || s.text, gloss: gloss || '' });
+      (s.log || []).forEach(function (e) { self.logs.push(e); });
+      (a.hold || []).forEach(function (k) { self.cells[k] = 'hold'; });
+      (a.free || []).forEach(function (k) { delete self.cells[k]; });
+      (a.book || []).forEach(function (k) { self.cells[k] = 'booked'; });
+      if (a.booking) { a.booking.fresh = true; this.bookings.unshift(a.booking); }
+      if (a.sms) { this.sms = a.sms; }
+      this.$nextTick(function () { var el = self.$refs.lg; if (el) el.scrollTop = el.scrollHeight; });
+    },
+    cellClassD(k) {
+      var s = this.cells[k];
+      if (s === 'busy') return 'va-busy border-navy-200 bg-navy-50 text-transparent';
+      if (s === 'hold') return 'cell-hold border-amber-500 text-amber-700';
+      if (s === 'booked') return 'border-[#76B900] bg-[#76B900] text-white';
+      return 'border-navy-200 bg-white text-transparent';
+    },
+    cellClass(k) {
+      var s = this.cells[k];
+      if (s === 'busy') return 'cell-busy border-navy-100 text-transparent';
+      if (s === 'hold') return 'cell-hold border-amber-400 text-amber-700';
+      if (s === 'booked') return 'border-[#76B900] bg-[#76B900] text-white';
+      return 'border-navy-100 bg-white text-transparent';
+    },
+    cellLabel(k) { var s = this.cells[k]; return s === 'hold' ? 'offered' : (s === 'booked' ? 'booked' : ' '); }
+  };
+};
+</script>
+{% endraw %}

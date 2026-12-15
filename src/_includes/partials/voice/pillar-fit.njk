@@ -1,0 +1,28 @@
+{# Where booking agents fit + what we need from you. #}
+<section class="border-t border-navy-100 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24" aria-labelledby="pillar-fit-heading">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-10 max-w-2xl" data-reveal>
+      <span class="mb-4 inline-flex font-mono text-[11px] uppercase tracking-wider text-brand-700">Where this fits</span>
+      <h2 id="pillar-fit-heading" class="text-balance text-warm-900 text-[28px] sm:text-[32px] font-medium leading-[1.2] tracking-tight">Where booking agents fit, and what we need to build one.</h2>
+    </div>
+    <div class="grid gap-5 lg:grid-cols-2" data-reveal>
+      <div class="rounded-md border border-sky-100/60 bg-gradient-to-br from-sky-100/70 via-sky-50/30 to-white/40 p-7 sm:p-9">
+        <p class="mb-5 font-mono text-[11px] uppercase tracking-wider text-brand-700">Where booking agents fit</p>
+        <ul class="space-y-3 text-[15.5px] text-warm-900">
+          {% for r in [["Clinics and dental practices", "shared rooms"], ["Salons and studios", "back-to-back"], ["Trades and home services", "on site"], ["Education and admissions", "seasonal spikes"], ["Workshops and service centres", "limited bays"], ["Lettings and viewings", "warm enquiries"]] %}
+          <li class="flex items-center justify-between {% if not loop.last %}border-b border-sky-100 pb-3{% endif %}">{{ r[0] }} <span class="font-mono text-[11px] uppercase tracking-wider text-warm-400">{{ r[1] }}</span></li>
+          {% endfor %}
+        </ul>
+        <p class="mt-5 text-[14px] leading-relaxed text-warm-500">See <a href="/resources/dental-ai-case-study/" class="text-brand-700 underline underline-offset-2">Dental AI</a> and <a href="/resources/khems-cleaning-case-study/" class="text-brand-700 underline underline-offset-2">Khems Cleaning</a> (70% increase in bookings after we rebuilt how enquiries were captured).</p>
+      </div>
+      <div class="rounded-md border border-sky-100/60 bg-gradient-to-br from-sky-100/70 via-sky-50/30 to-white/40 p-7 sm:p-9">
+        <p class="mb-5 font-mono text-[11px] uppercase tracking-wider text-brand-700">What we need from you</p>
+        <ol class="space-y-4">
+          {% for r in [["20 to 30 real call recordings.", "They show your vocabulary and what callers actually ask."], ["Your booking rules, written down.", "Durations, who does what, shared rooms, buffers, deposits."], ["API access to your booking system.", "If there is none, we say what the options cost in reliability."], ["A number and an escalation path.", "Who picks up when the agent hands over."], ["Your current numbers.", "Missed-call and no-show rates, so we can honestly say whether it worked."]] %}
+          <li class="flex gap-4"><span class="font-mono text-[12px] text-brand-700">0{{ loop.index }}</span><p class="text-[15px] leading-relaxed text-warm-700"><strong class="font-medium text-warm-900">{{ r[0] }}</strong> {{ r[1] }}</p></li>
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
