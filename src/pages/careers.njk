@@ -77,7 +77,6 @@ bodyClass: "v2-inter"
     {% set careerPerks = [
       { "title": "Cutting-edge technology", "description": "Work with the latest in AI, machine learning, and distributed systems, solving problems at the frontier of what's possible." },
       { "title": "Collaborative culture", "description": "Small teams, big impact. Everyone's voice matters and decisions are made together, with no bureaucracy." },
-      { "title": "Remote-first", "description": "Work from anywhere, on a distributed team that values outcomes over hours and flexible schedules that fit your life." },
       { "title": "Competitive compensation", "description": "Salary, equity, and benefits that reflect your value, because we invest in our people as our greatest asset." },
       { "title": "Growth and learning", "description": "Conference budgets, learning stipends, and mentorship, because we're committed to helping you grow your career." },
       { "title": "Health and wellness", "description": "Comprehensive health coverage, mental health support, and wellness programs, because your wellbeing comes first." }
@@ -251,9 +250,31 @@ bodyClass: "v2-inter"
     </div>
   </div>
 </section>
-<!-- SEOAI:INTERNALLINKS:START --><ul class="container-custom py-12 md:py-20 space-y-1 sm:space-y-3 px-4 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/de-ch/blog/satellitendaten-und-ki-so-erkennen-landwirte-ernterisiken-frueher/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">Ernterisiken früher erkennen</a></li>
-</ul><!-- SEOAI:INTERNALLINKS:END -->
+{# Related reading: same card as the home page's Related reading. Looked up by URL, because collections.blog has no de-ch posts. #}
+{% for rp in collections.all %}{% if rp.url == "/de-ch/blog/satellitendaten-und-ki-so-erkennen-landwirte-ernterisiken-frueher/" %}
+<section class="border-t border-navy-100 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24" aria-labelledby="related-reading-heading">
+  <div class="mx-auto max-w-5xl">
+    <div class="mb-10 md:mb-12" data-reveal>
+      <span class="mb-4 block font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF]">Keep reading</span>
+      <h2 id="related-reading-heading" class="text-[28px] font-light leading-[1.2] text-[#111827] sm:text-[30px] lg:text-[32px]">Related reading</h2>
+    </div>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-6 sm:gap-5" data-reveal>
+      <a href="{{ rp.url }}" hreflang="de-CH" lang="de-CH" class="group flex flex-col sm:col-span-3 min-h-[20rem] sm:min-h-[22rem]">
+        <div class="relative min-h-0 flex-1 overflow-hidden rounded-2xl bg-navy-100">
+          <img src="{{ rp.data.featuredImage }}" alt="" class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" />
+          <div class="absolute inset-0 flex items-center justify-center bg-black/10 p-6">
+            <span class="text-[18px] sm:text-[19px] text-center font-normal leading-[1.3] text-white drop-shadow-md">Ernterisiken früher erkennen</span>
+          </div>
+        </div>
+        <div class="shrink-0 pt-3">
+          <span class="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF]">{{ rp.data.date | date("%B %d, %Y") }}</span>
+          <h3 class="text-[18px] sm:text-[19px] line-clamp-2 min-h-[2.6em] font-normal leading-[1.3] text-[#111827] transition-colors group-hover:text-navy-600">{{ rp.data.title }}</h3>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+{% endif %}{% endfor %}
 
 
 
