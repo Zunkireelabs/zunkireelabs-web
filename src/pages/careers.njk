@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 title: "Careers at Zunkiree Labs | AI Jobs in Nepal"
-description: "Join the top AI company in Nepal. Open positions for AI engineers, software developers, and data scientists. Remote-friendly tech jobs in Kathmandu. Apply now."
+description: "Join the top AI company in Nepal. Open positions for AI engineers, software developers, and data scientists. Tech jobs in Kathmandu. Apply now."
 permalink: /careers/
 hideChrome: true
 bodyClass: "v2-inter"
@@ -107,10 +107,10 @@ bodyClass: "v2-inter"
     </div>
 
     {% set openRoles = [
-      { "title": "Senior Full-Stack Engineer", "location": "Remote", "department": "Engineering" },
-      { "title": "Machine Learning Engineer", "location": "Remote", "department": "Engineering" },
-      { "title": "Product Designer", "location": "Remote", "department": "Design" },
-      { "title": "DevOps Engineer", "location": "Remote", "department": "Engineering" }
+      { "title": "Senior Full-Stack Engineer", "department": "Engineering" },
+      { "title": "Machine Learning Engineer", "department": "Engineering" },
+      { "title": "Product Designer", "department": "Design" },
+      { "title": "DevOps Engineer", "department": "Engineering" }
     ] %}
 
     <div class="divide-y divide-navy-100 border-t border-b border-navy-100" data-reveal-stagger>
@@ -118,7 +118,7 @@ bodyClass: "v2-inter"
       <div class="flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h3 class="text-[#111827] text-[18px] font-medium leading-snug">{{ role.title }}</h3>
-          <p class="mt-1 text-[14px] text-[#6B7280]">{{ role.location }}, {{ role.department }}, full-time</p>
+          <p class="mt-1 text-[14px] text-[#6B7280]">{{ role.department }}, full-time</p>
         </div>
         <a
           href="/apply/?position={{ role.title | urlencode }}"
