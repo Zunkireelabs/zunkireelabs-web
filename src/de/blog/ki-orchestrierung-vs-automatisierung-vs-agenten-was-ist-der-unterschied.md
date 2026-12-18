@@ -92,3 +92,8 @@ Zunkiree Labs baut ein Beispiel für diese Ebene. Orca ist unsere Orchestrierung
 - W.Media, [Over 40 percent of Agentic AI projects could face the axe by end of 2027: Gartner](https://w.media/over-40-percent-of-agentic-ai-projects-could-face-the-axe-by-end-of-2027-gartner/), 27. Juni 2025 (berichtet über Gartners Pressemitteilung vom 25. Juni 2025, die nicht direkt abgerufen werden konnte)
 
 </div>
+<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
+  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/mcp-specification-security-what-changed/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">MCP</a></li>
+  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/ai-agent-race-openai-dots-and-claude-sonnet-5-5/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">Agenten</a></li>
+  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/de/blog/enterprise-ki-anthropic-openai-google-wer-fuehrt-und-warum-die-zahlen-abweichen/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">Anthropics Definitionen</a></li>
+</ul><!-- SEOAI:INTERNALLINKS:END -->
