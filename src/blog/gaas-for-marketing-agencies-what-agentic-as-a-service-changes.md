@@ -15,10 +15,7 @@ tags:
 readTime: 7
 featuredImage: "/assets/images/blog/gaas-for-marketing-agencies-what-agentic-as-a-service-changes.svg"
 ogType: article
-related:
-  - /blog/understanding-the-key-differences-between-gaas-and-saas/
-  - /blog/gemini-4-argon-how-to-read-a-frontier-model-release/
-  - /blog/google-ai-overviews-antitrust-ruling-what-it-means-for-ai-search-and-geo/
+related: ["/blog/understanding-the-key-differences-between-gaas-and-saas/", "/blog/gemini-4-argon-how-to-read-a-frontier-model-release/", "/blog/google-ai-overviews-antitrust-ruling-what-it-means-for-ai-search-and-geo/", "/blog/ai-for-agencies-operating-system-pipeline-proposals-delivery/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -77,4 +74,4 @@ GaaS is a delivery model, not a shortcut. For agencies it works best on repeatab
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a GaaS marketing agency?", "acceptedAnswer": {"@type": "Answer", "text": "The phrase can mean a marketing agency that uses Agentic as a Service to do repeatable work with AI agents, or an agency that sells such services. In both cases, agents complete defined tasks and people review the results."}}, {"@type": "Question", "name": "Is GaaS the same as marketing automation?", "acceptedAnswer": {"@type": "Answer", "text": "No. Marketing automation follows rules you set in advance. A GaaS agent is given a goal and plans the steps itself, so its output needs review."}}, {"@type": "Question", "name": "Which marketing tasks should not be automated with agents?", "acceptedAnswer": {"@type": "Answer", "text": "Brand strategy, positioning and client relationships. They depend on judgment and trust, which an agent should support, not replace."}}, {"@type": "Question", "name": "How is GaaS priced for agencies?", "acceptedAnswer": {"@type": "Answer", "text": "Usually per outcome delivered, such as a finished report, instead of per user seat. Check what counts as one outcome and what happens if it has to be redone."}}, {"@type": "Question", "name": "Do I still need a human in the loop?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Keep a human approval step before anything is sent to a client or published."}}]}</script>
 
 </div>
-<!-- SEOAI:INTERNALLINKS:START --><section class="not-prose border-t border-navy-100 bg-warm-off-white py-16 md:py-24"> <div class="mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8"> <h2 class="mb-8 text-[24px] font-semibold tracking-tight text-[#111827] md:text-[28px]">More from the blog</h2> <div class="grid grid-cols-1 gap-6 md:grid-cols-3"><a href="https://zunkireelabs.com/blog/ai-for-agencies-operating-system-pipeline-proposals-delivery/" class="group block overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-subtle transition-shadow duration-300 hover:shadow-card-hover"> <div class="aspect-[16/9] overflow-hidden"> <img src="https://zunkireelabs.com/assets/images/og-image.png" alt="AI for Agencies: An Operating System View From Pipeline to Utilization" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"> </div> <div class="p-6"> <h3 class="text-[16px] font-medium leading-snug text-[#111827] transition-colors group-hover:text-[#5a9100]">AI for Agencies: An Operating System View From Pipeline to Utilization</h3> </div> </a></div> </div> </section><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->

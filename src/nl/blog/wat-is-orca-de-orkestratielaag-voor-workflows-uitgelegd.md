@@ -10,10 +10,7 @@ translationKey: "what-is-orca-workflow-orchestration-layer-explained"
 category: "Inzichten"
 pillar: "ai-business"
 readTime: 6
-related:
-  - /nl/blog/waarom-ai-agents-hun-eigen-infrastructuur-krijgen/
-  - /nl/blog/van-dashboards-naar-beslissingen-de-toekomst-van-business-intelligence/
-  - /nl/blog/ai-coding-agents-2026-hoe-ontwikkelaars-nu-echt-werken/
+related: ["/nl/blog/waarom-ai-agents-hun-eigen-infrastructuur-krijgen/", "/nl/blog/van-dashboards-naar-beslissingen-de-toekomst-van-business-intelligence/", "/nl/blog/ai-coding-agents-2026-hoe-ontwikkelaars-nu-echt-werken/", "/blog/effective-saas-customer-success-strategies-for-global-growth/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -93,4 +90,4 @@ Orkestratie is de coördinatielaag tussen de tools die een bedrijf al gebruikt. 
 - Zunkiree Labs, [Zunkiree Search](/products/search/) en [AI CRM](/products/ai-crm/), productpagina's
 
 </div>
-<!-- SEOAI:INTERNALLINKS:START --><section class="not-prose border-t border-navy-100 bg-warm-off-white py-16 md:py-24"> <div class="mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8"> <h2 class="mb-8 text-[24px] font-semibold tracking-tight text-[#111827] md:text-[28px]">More from the blog</h2> <div class="grid grid-cols-1 gap-6 md:grid-cols-3"><a href="https://zunkireelabs.com/blog/effective-saas-customer-success-strategies-for-global-growth/" class="group block overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-subtle transition-shadow duration-300 hover:shadow-card-hover"> <div class="aspect-[16/9] overflow-hidden"> <img src="https://images.pexels.com/photos/7413996/pexels-photo-7413996.jpeg?auto=compress&amp;cs=tinysrgb&amp;h=650&amp;w=940" alt="Effective SaaS Customer Success Strategies for Global Growth" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"> </div> <div class="p-6"> <h3 class="text-[16px] font-medium leading-snug text-[#111827] transition-colors group-hover:text-[#5a9100]">Effective SaaS Customer Success Strategies for Global Growth</h3> </div> </a></div> </div> </section><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->

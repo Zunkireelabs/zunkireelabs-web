@@ -15,10 +15,7 @@ featuredImage: "/assets/images/blog/ai-native-software-and-coding-agents-what-mi
 featuredImageCredit: "Photo by Lukas Blazek on Pexels"
 ogType: article
 ogImageUrl: "https://images.pexels.com/photos/574071/pexels-photo-574071.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-related:
-  - /blog/ai-agents-are-getting-their-own-infrastructure/
-  - /blog/gemini-4-argon-how-to-read-a-frontier-model-release/
-  - /blog/how-to-choose-a-gaas-provider-key-considerations-for-your-business/
+related: ["/blog/ai-agents-are-getting-their-own-infrastructure/", "/blog/gemini-4-argon-how-to-read-a-frontier-model-release/", "/blog/how-to-choose-a-gaas-provider-key-considerations-for-your-business/", "/blog/ai-in-education-cloud-operations-and-construction-what-our-case-studies-show/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -90,4 +87,4 @@ If you want help deciding where AI fits in your own product or workflow, our gui
 - Ars Technica, [Google announces Gemini 4 Argon AI model, but you can't use it yet](https://arstechnica.com/google/2026/09/google-announces-gemini-4-argon-ai-model-but-you-cant-use-it-yet/), September 30, 2026
 
 </div>
-<!-- SEOAI:INTERNALLINKS:START --><section class="not-prose border-t border-navy-100 bg-warm-off-white py-16 md:py-24"> <div class="mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8"> <h2 class="mb-8 text-[24px] font-semibold tracking-tight text-[#111827] md:text-[28px]">More from the blog</h2> <div class="grid grid-cols-1 gap-6 md:grid-cols-3"><a href="https://zunkireelabs.com/blog/ai-in-education-cloud-operations-and-construction-what-our-case-studies-show/" class="group block overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-subtle transition-shadow duration-300 hover:shadow-card-hover"> <div class="aspect-[16/9] overflow-hidden"> <img src="https://zunkireelabs.com/assets/images/og-image.png" alt="AI in Education, Cloud Operations and Construction: What Our Case Studies Show" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"> </div> <div class="p-6"> <h3 class="text-[16px] font-medium leading-snug text-[#111827] transition-colors group-hover:text-[#5a9100]">AI in Education, Cloud Operations and Construction: What Our Case Studies Show</h3> </div> </a></div> </div> </section><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->

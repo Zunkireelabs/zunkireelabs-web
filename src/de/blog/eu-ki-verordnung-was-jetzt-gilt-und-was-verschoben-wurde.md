@@ -11,13 +11,7 @@ pillar: "ai-society"
 readTime: 7
 featuredImage: "/assets/images/blog/eu-ki-verordnung-was-jetzt-gilt-und-was-verschoben-wurde.svg"
 featuredImageAlt: "Abstrakter Farbverlauf als Hintergrund"
-related:
-  - /de/blog/ftc-untersucht-ki-labore-wegen-agenten-was-unternehmen-tun-sollten/
-  - /de/blog/was-ist-superintelligenz-und-warum-heisst-sie-so/
-  - /de/blog/ki-coding-agenten-2026-wie-entwickler-heute-wirklich-arbeiten/
-  - /de/blog/enterprise-ki-anthropic-openai-google-wer-fuehrt-und-warum-die-zahlen-abweichen/
-  - /de/blog/ki-events-und-launches-oktober-november-2026-was-man-im-blick-behalten-sollte/
-  - /de/blog/ki-im-alltag-was-die-nutzungsdaten-wirklich-zeigen/
+related: ["/de/blog/ftc-untersucht-ki-labore-wegen-agenten-was-unternehmen-tun-sollten/", "/de/blog/was-ist-superintelligenz-und-warum-heisst-sie-so/", "/de/blog/ki-coding-agenten-2026-wie-entwickler-heute-wirklich-arbeiten/", "/de/blog/enterprise-ki-anthropic-openai-google-wer-fuehrt-und-warum-die-zahlen-abweichen/", "/de/blog/ki-events-und-launches-oktober-november-2026-was-man-im-blick-behalten-sollte/", "/de/blog/ki-im-alltag-was-die-nutzungsdaten-wirklich-zeigen/", "/blog/essential-steps-for-successful-ai-implementation/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -99,4 +93,4 @@ Weiterführend zu Risiko und Governance: unsere Beiträge zur [FTC-Untersuchung 
 - Verordnung (EU) 2024/1689 (KI-Verordnung) und Digital-Omnibus zur KI, Amtsblatt der Europäischen Union, 24. Juli 2026 ([EUR-Lex, wie von Lewis Silkin verlinkt](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744))
 
 </div>
-<!-- SEOAI:INTERNALLINKS:START --><section class="not-prose border-t border-navy-100 bg-warm-off-white py-16 md:py-24"> <div class="mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8"> <h2 class="mb-8 text-[24px] font-semibold tracking-tight text-[#111827] md:text-[28px]">More from the blog</h2> <div class="grid grid-cols-1 gap-6 md:grid-cols-3"><a href="https://zunkireelabs.com/blog/essential-steps-for-successful-ai-implementation/" class="group block overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-subtle transition-shadow duration-300 hover:shadow-card-hover"> <div class="aspect-[16/9] overflow-hidden"> <img src="https://zunkireelabs.com/assets/images/blog/ai-implementation-steps.webp" alt="Essential Steps for Successful AI Implementation" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"> </div> <div class="p-6"> <h3 class="text-[16px] font-medium leading-snug text-[#111827] transition-colors group-hover:text-[#5a9100]">Essential Steps for Successful AI Implementation</h3> </div> </a></div> </div> </section><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->

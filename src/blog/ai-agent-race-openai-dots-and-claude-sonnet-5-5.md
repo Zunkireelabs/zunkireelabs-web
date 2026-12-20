@@ -14,10 +14,7 @@ tags:
 readTime: 7
 featuredImage: "/assets/images/blog/ai-agent-race-openai-dots-and-claude-sonnet-5-5.svg"
 ogType: article
-related:
-  - /blog/ai-agents-are-getting-their-own-infrastructure/
-  - /blog/ftc-probe-ai-labs-rogue-agents-what-businesses-should-do/
-  - /blog/data-engineering-in-australia-the-privacy-act-in-practice/
+related: ["/blog/ai-agents-are-getting-their-own-infrastructure/", "/blog/ftc-probe-ai-labs-rogue-agents-what-businesses-should-do/", "/blog/data-engineering-in-australia-the-privacy-act-in-practice/", "/blog/exploring-ai-services-for-healthcare-in-nepal/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -85,5 +82,5 @@ For more context, read our overview of [AI trends and predictions for 2026](/blo
 
 </div>
 
-<!-- SEOAI:INTERNALLINKS:START --><section class="not-prose border-t border-navy-100 bg-warm-off-white py-16 md:py-24"> <div class="mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8"> <h2 class="mb-8 text-[24px] font-semibold tracking-tight text-[#111827] md:text-[28px]">More from the blog</h2> <div class="grid grid-cols-1 gap-6 md:grid-cols-3"><a href="https://zunkireelabs.com/blog/exploring-ai-services-for-healthcare-in-nepal/" class="group block overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-subtle transition-shadow duration-300 hover:shadow-card-hover"> <div class="aspect-[16/9] overflow-hidden"> <img src="https://images.pexels.com/photos/12203715/pexels-photo-12203715.jpeg?auto=compress&amp;cs=tinysrgb&amp;h=650&amp;w=940" alt="Exploring AI Services for Healthcare in Nepal" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"> </div> <div class="p-6"> <h3 class="text-[16px] font-medium leading-snug text-[#111827] transition-colors group-hover:text-[#5a9100]">Exploring AI Services for Healthcare in Nepal</h3> </div> </a></div> </div> </section><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->
 

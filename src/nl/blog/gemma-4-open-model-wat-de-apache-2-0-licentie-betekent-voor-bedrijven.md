@@ -10,10 +10,7 @@ pillar: "ai-frontier"
 readTime: 8
 featuredImage: "/assets/images/blog/gemma-4-open-model-wat-de-apache-2-0-licentie-betekent-voor-bedrijven.svg"
 featuredImageAlt: "Abstracte kleurverloop als achtergrond"
-related:
-  - /nl/blog/gemini-4-argon-zo-leest-u-de-release-van-een-frontiermodel/
-  - /nl/blog/wat-is-superintelligentie-en-waarom-heet-het-zo/
-  - /nl/blog/waarom-ai-agents-hun-eigen-infrastructuur-krijgen/
+related: ["/nl/blog/gemini-4-argon-zo-leest-u-de-release-van-een-frontiermodel/", "/nl/blog/wat-is-superintelligentie-en-waarom-heet-het-zo/", "/nl/blog/waarom-ai-agents-hun-eigen-infrastructuur-krijgen/", "/blog/ai-over-business-data-what-the-spider-2-benchmark-shows/", "/blog/ai-coding-agents-2026-how-developers-actually-work-now/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -83,5 +80,4 @@ Weegt u opties af, bekijk dan onze checklist voor het [kiezen van een AI-ontwikk
 - The Apache Software Foundation, [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 
 </div>
-<!-- SEOAI:INTERNALLINKS:START --><section class="not-prose border-t border-navy-100 bg-warm-off-white py-16 md:py-24"> <div class="mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8"> <h2 class="mb-8 text-[24px] font-semibold tracking-tight text-[#111827] md:text-[28px]">More from the blog</h2> <div class="grid grid-cols-1 gap-6 md:grid-cols-3"><a href="https://zunkireelabs.com/blog/ai-over-business-data-what-the-spider-2-benchmark-shows/" class="group block overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-subtle transition-shadow duration-300 hover:shadow-card-hover"> <div class="aspect-[16/9] overflow-hidden"> <img src="https://zunkireelabs.com/assets/images/og-image.png" alt="AI Over Business Data: What the Spider 2.0 Benchmark Shows" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"> </div> <div class="p-6"> <h3 class="text-[16px] font-medium leading-snug text-[#111827] transition-colors group-hover:text-[#5a9100]">AI Over Business Data: What the Spider 2.0 Benchmark Shows</h3> </div> </a>
-<a href="https://zunkireelabs.com/blog/ai-coding-agents-2026-how-developers-actually-work-now/" class="group block overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-subtle transition-shadow duration-300 hover:shadow-card-hover"> <div class="aspect-[16/9] overflow-hidden"> <img src="https://zunkireelabs.com/assets/images/og-image.png" alt="AI Coding Agents in 2026: How Developers Actually Work Now" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"> </div> <div class="p-6"> <h3 class="text-[16px] font-medium leading-snug text-[#111827] transition-colors group-hover:text-[#5a9100]">AI Coding Agents in 2026: How Developers Actually Work Now</h3> </div> </a></div> </div> </section><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->

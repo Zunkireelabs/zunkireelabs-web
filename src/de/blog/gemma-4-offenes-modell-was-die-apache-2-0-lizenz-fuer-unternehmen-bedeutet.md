@@ -10,10 +10,7 @@ pillar: "ai-frontier"
 readTime: 8
 featuredImage: "/assets/images/blog/gemma-4-offenes-modell-was-die-apache-2-0-lizenz-fuer-unternehmen-bedeutet.svg"
 featuredImageAlt: "Abstrakter Farbverlauf als Hintergrund"
-related:
-  - /de/blog/gemini-4-argon-so-lesen-sie-die-ankuendigung-eines-frontier-modells/
-  - /de/blog/was-ist-superintelligenz-und-warum-heisst-sie-so/
-  - /de/blog/warum-ki-agenten-eine-eigene-infrastruktur-bekommen/
+related: ["/de/blog/gemini-4-argon-so-lesen-sie-die-ankuendigung-eines-frontier-modells/", "/de/blog/was-ist-superintelligenz-und-warum-heisst-sie-so/", "/de/blog/warum-ki-agenten-eine-eigene-infrastruktur-bekommen/", "/blog/understanding-the-key-differences-between-gaas-and-saas/", "/de/blog/enterprise-ki-anthropic-openai-google-wer-fuehrt-und-warum-die-zahlen-abweichen/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -83,5 +80,4 @@ Wenn Sie Optionen abwägen, finden Sie in unserer Checkliste zur [Auswahl eines 
 - The Apache Software Foundation, [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 
 </div>
-<!-- SEOAI:INTERNALLINKS:START --><section class="not-prose border-t border-navy-100 bg-warm-off-white py-16 md:py-24"> <div class="mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8"> <h2 class="mb-8 text-[24px] font-semibold tracking-tight text-[#111827] md:text-[28px]">More from the blog</h2> <div class="grid grid-cols-1 gap-6 md:grid-cols-3"><a href="https://zunkireelabs.com/blog/understanding-the-key-differences-between-gaas-and-saas/" class="group block overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-subtle transition-shadow duration-300 hover:shadow-card-hover"> <div class="aspect-[16/9] overflow-hidden"> <img src="https://zunkireelabs.com/assets/images/blog/agentic-commerce-hero.webp" alt="Understanding the Key Differences Between GaaS and SaaS" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"> </div> <div class="p-6"> <h3 class="text-[16px] font-medium leading-snug text-[#111827] transition-colors group-hover:text-[#5a9100]">Understanding the Key Differences Between GaaS and SaaS</h3> </div> </a>
-<a href="https://zunkireelabs.com/de/blog/enterprise-ki-anthropic-openai-google-wer-fuehrt-und-warum-die-zahlen-abweichen/" class="group block overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-subtle transition-shadow duration-300 hover:shadow-card-hover"> <div class="aspect-[16/9] overflow-hidden"> <img src="https://zunkireelabs.com/assets/images/og-image.png" alt="Anthropic, OpenAI, Google im Unternehmen: Wer vorne liegt" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"> </div> <div class="p-6"> <h3 class="text-[16px] font-medium leading-snug text-[#111827] transition-colors group-hover:text-[#5a9100]">Anthropic, OpenAI, Google im Unternehmen: Wer vorne liegt</h3> </div> </a></div> </div> </section><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->

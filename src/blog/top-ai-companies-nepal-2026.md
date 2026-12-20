@@ -11,9 +11,7 @@ tags:
   - AI Industry
 featuredImage: "/assets/images/blog/top-ai-companies-nepal-2026.svg"
 readTime: 6
-related:
-  - /blog/software-outsourcing-models-dedicated-team-vs-fixed-price-vs-white-label/
-  - /blog/what-is-machine-learning-how-it-works-and-where-its-used/
+related: ["/blog/software-outsourcing-models-dedicated-team-vs-fixed-price-vs-white-label/", "/blog/what-is-machine-learning-how-it-works-and-where-its-used/", "/nl/blog/wat-is-machine-learning-hoe-het-werkt-en-waar-het-wordt-gebruikt/"]
 ---
 
 **Short answer:** AI companies in Nepal fall into four kinds: builders of custom AI products and agents, machine learning and data-science service shops, resellers of ready-made chatbot platforms, and consultancies. They deliver different things, so find out which kind you are talking to before comparing prices.
@@ -170,4 +168,4 @@ Start by deciding which of the four kinds above you need, then test each shortli
 <!-- SEOAI:QACONTENT:START --><!-- SEOAI:QACONTENT:END -->
 
 See also: [Software Outsourcing Partner in Nepal](/solutions/software-outsourcing/).
-<!-- SEOAI:INTERNALLINKS:START --><section class="not-prose border-t border-navy-100 bg-warm-off-white py-16 md:py-24"> <div class="mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8"> <h2 class="mb-8 text-[24px] font-semibold tracking-tight text-[#111827] md:text-[28px]">More from the blog</h2> <div class="grid grid-cols-1 gap-6 md:grid-cols-3"><a href="https://zunkireelabs.com/nl/blog/wat-is-machine-learning-hoe-het-werkt-en-waar-het-wordt-gebruikt/" class="group block overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-subtle transition-shadow duration-300 hover:shadow-card-hover"> <div class="aspect-[16/9] overflow-hidden"> <img src="https://zunkireelabs.com/assets/images/og-image.png" alt="Wat is machine learning? Werking en toepassingen" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"> </div> <div class="p-6"> <h3 class="text-[16px] font-medium leading-snug text-[#111827] transition-colors group-hover:text-[#5a9100]">Wat is machine learning? Werking en toepassingen</h3> </div> </a></div> </div> </section><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->

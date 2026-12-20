@@ -6,8 +6,7 @@ date: "2026-08-31"
 featuredImage: "https://images.pexels.com/photos/36706459/pexels-photo-36706459.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
 featuredImageAlt: "A software developer working on code at a dual monitor setup in a modern office."
 featuredImageCredit: "Photo by Zayed Hossain on Pexels"
-related:
-  - /blog/future-trends-in-gaas-what-to-expect-in-the-coming-years/
+related: ["/blog/future-trends-in-gaas-what-to-expect-in-the-coming-years/", "/blog/ai-chatbot-vs-ai-agent-customer-support-automation-for-business/"]
 ---
 
 ## Introduction to AI in Nepal
@@ -43,4 +42,4 @@ As businesses in Nepal continue to expand their digital footprint in an increasi
       </div>
   </div>
 </section><!-- SEOAI:EXPANDEDCONTENT:END -->
-<!-- SEOAI:INTERNALLINKS:START --><section class="not-prose border-t border-navy-100 bg-warm-off-white py-16 md:py-24"> <div class="mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8"> <h2 class="mb-8 text-[24px] font-semibold tracking-tight text-[#111827] md:text-[28px]">More from the blog</h2> <div class="grid grid-cols-1 gap-6 md:grid-cols-3"><a href="https://zunkireelabs.com/blog/ai-chatbot-vs-ai-agent-customer-support-automation-for-business/" class="group block overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-subtle transition-shadow duration-300 hover:shadow-card-hover"> <div class="aspect-[16/9] overflow-hidden"> <img src="https://zunkireelabs.com/assets/images/og-image.png" alt="AI Chatbot vs AI Agent: Customer Support Automation for Your Business" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"> </div> <div class="p-6"> <h3 class="text-[16px] font-medium leading-snug text-[#111827] transition-colors group-hover:text-[#5a9100]">AI Chatbot vs AI Agent: Customer Support Automation for Your Business</h3> </div> </a></div> </div> </section><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->

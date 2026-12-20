@@ -15,10 +15,7 @@ tags:
 readTime: 7
 featuredImage: "/assets/images/blog/saas-to-gaas-how-to-move-from-seat-licences-to-outcome-pricing.svg"
 ogType: article
-related:
-  - /blog/understanding-the-key-differences-between-gaas-and-saas/
-  - /blog/understanding-the-saas-software-development-lifecycle-a-comprehensive-guide/
-  - /blog/gaas-scalability-options-unlocking-potential-for-your-business/
+related: ["/blog/understanding-the-key-differences-between-gaas-and-saas/", "/blog/understanding-the-saas-software-development-lifecycle-a-comprehensive-guide/", "/blog/gaas-scalability-options-unlocking-potential-for-your-business/", "/blog/ai-dental-assistant-patient-data-security-what-to-check-beyond-hipaa/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -83,4 +80,4 @@ SaaS to GaaS is best treated as a series of small, measured tests, not a migrati
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between SaaS and GaaS?", "acceptedAnswer": {"@type": "Answer", "text": "SaaS gives you software your team operates, usually priced per user. GaaS gives you AI agents that carry out tasks for you, usually priced per outcome delivered."}}, {"@type": "Question", "name": "How do I move from SaaS to GaaS?", "acceptedAnswer": {"@type": "Answer", "text": "Pick one repeatable workflow, record today's cost and error rate, run an agent alongside your current tool, compare results and scale only if the numbers hold up."}}, {"@type": "Question", "name": "Is GaaS cheaper than SaaS?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on volume and how much staff time the tool takes. Compare licence or outcome fees, operating time, rework and setup, not only the price list."}}, {"@type": "Question", "name": "Should I cancel my SaaS tools if I try GaaS?", "acceptedAnswer": {"@type": "Answer", "text": "Not at first. Run both in parallel on one workflow and cancel only after the results are clear."}}, {"@type": "Question", "name": "What should a GaaS contract define?", "acceptedAnswer": {"@type": "Answer", "text": "What counts as one outcome, what happens when a result must be redone, what data the agent can access and how you can export your data if you leave."}}]}</script>
 
 </div>
-<!-- SEOAI:INTERNALLINKS:START --><section class="not-prose border-t border-navy-100 bg-warm-off-white py-16 md:py-24"> <div class="mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8"> <h2 class="mb-8 text-[24px] font-semibold tracking-tight text-[#111827] md:text-[28px]">More from the blog</h2> <div class="grid grid-cols-1 gap-6 md:grid-cols-3"><a href="https://zunkireelabs.com/blog/ai-dental-assistant-patient-data-security-what-to-check-beyond-hipaa/" class="group block overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-subtle transition-shadow duration-300 hover:shadow-card-hover"> <div class="aspect-[16/9] overflow-hidden"> <img src="https://zunkireelabs.com/assets/images/og-image.png" alt="AI Dental Assistant and Patient Data Security: What to Check Beyond HIPAA" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"> </div> <div class="p-6"> <h3 class="text-[16px] font-medium leading-snug text-[#111827] transition-colors group-hover:text-[#5a9100]">AI Dental Assistant and Patient Data Security: What to Check Beyond HIPAA</h3> </div> </a></div> </div> </section><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->

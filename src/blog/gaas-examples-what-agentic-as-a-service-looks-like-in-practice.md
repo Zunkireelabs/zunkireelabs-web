@@ -17,10 +17,7 @@ tags:
   - Outcome Pricing
   - Workflow Automation
 readTime: 8
-related:
-  - /blog/what-is-a-gaas-company-how-to-spot-a-real-agentic-as-a-service-provider/
-  - /blog/saas-to-gaas-how-to-move-from-seat-licences-to-outcome-pricing/
-  - /blog/how-to-choose-a-gaas-provider-key-considerations-for-your-business/
+related: ["/blog/what-is-a-gaas-company-how-to-spot-a-real-agentic-as-a-service-provider/", "/blog/saas-to-gaas-how-to-move-from-seat-licences-to-outcome-pricing/", "/blog/how-to-choose-a-gaas-provider-key-considerations-for-your-business/", "/blog/exploring-technological-innovations-at-zunkiree-labs/"]
 ---
 
 <p>Agentic as a Service (GaaS) means a provider runs AI agents that complete a defined piece of work for you, and you pay for completed outcomes rather than software seats. In practice that looks like an agent working through a queue, a person approving the risky steps, and a measured result for each unit of work.</p>
@@ -88,4 +85,4 @@ related:
 ## Sources
 
 <ul><li><a href="https://www.anthropic.com/research/building-effective-agents" rel="noopener">Anthropic: Building effective agents</a></li><li><a href="https://www.uipath.com/robotic-process-automation" rel="noopener">UiPath: What is robotic process automation (RPA)?</a></li><li><a href="https://www.tungstenautomation.com/learn/blog/agentic-ai-vs-traditional-rpa-what-enterprises-need-to-know" rel="noopener">Tungsten Automation: Agentic AI vs Traditional RPA</a></li><li><a href="https://www.automationanywhere.com/company/blog/rpa-vs-agentic-ai" rel="noopener">Automation Anywhere: RPA vs agentic AI</a> (vendor article, cites Gartner)</li><li><a href="/resources/admizz-case-study/" rel="noopener">Zunkiree Labs: Admizz case study</a></li><li><a href="/resources/cms-group-case-study/" rel="noopener">Zunkiree Labs: CMS Group case study</a></li><li><a href="/agentic-as-a-service/" rel="noopener">Zunkiree Labs: Agentic as a Service</a></li></ul>
-<!-- SEOAI:INTERNALLINKS:START --><section class="not-prose border-t border-navy-100 bg-warm-off-white py-16 md:py-24"> <div class="mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8"> <h2 class="mb-8 text-[24px] font-semibold tracking-tight text-[#111827] md:text-[28px]">More from the blog</h2> <div class="grid grid-cols-1 gap-6 md:grid-cols-3"><a href="https://zunkireelabs.com/blog/exploring-technological-innovations-at-zunkiree-labs/" class="group block overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-subtle transition-shadow duration-300 hover:shadow-card-hover"> <div class="aspect-[16/9] overflow-hidden"> <img src="https://images.pexels.com/photos/23496664/pexels-photo-23496664.jpeg?auto=compress&amp;cs=tinysrgb&amp;h=650&amp;w=940" alt="Exploring Technological Innovations at Zunkiree Labs" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"> </div> <div class="p-6"> <h3 class="text-[16px] font-medium leading-snug text-[#111827] transition-colors group-hover:text-[#5a9100]">Exploring Technological Innovations at Zunkiree Labs</h3> </div> </a></div> </div> </section><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->

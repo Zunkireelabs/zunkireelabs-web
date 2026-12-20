@@ -14,14 +14,7 @@ tags:
 readTime: 8
 featuredImage: "/assets/images/blog/ai-over-business-data-what-the-spider-2-benchmark-shows.svg"
 ogType: article
-related:
-  - /blog/ai-and-data-in-real-estate-valuation-and-price-forecasting/
-  - /blog/how-ai-and-transaction-data-are-changing-fraud-detection/
-  - /blog/real-time-data-and-ai-in-transportation-traffic-logistics-routing/
-  - /blog/ai-data-discovery-how-ai-helps-scientists-find-what-humans-miss/
-  - /blog/from-dashboards-to-decisions-the-future-of-business-intelligence/
-  - /blog/how-ai-and-data-help-predict-energy-demand-and-run-power-grids/
-  - /blog/data-engineering-solutions-in-building-robust-data-infrastructure/
+related: ["/blog/ai-and-data-in-real-estate-valuation-and-price-forecasting/", "/blog/how-ai-and-transaction-data-are-changing-fraud-detection/", "/blog/real-time-data-and-ai-in-transportation-traffic-logistics-routing/", "/blog/ai-data-discovery-how-ai-helps-scientists-find-what-humans-miss/", "/blog/from-dashboards-to-decisions-the-future-of-business-intelligence/", "/blog/how-ai-and-data-help-predict-energy-demand-and-run-power-grids/", "/blog/data-engineering-solutions-in-building-robust-data-infrastructure/", "/blog/agency-utilization-and-resourcing-see-overbooked-vs-capacity-in-real-time/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -100,5 +93,5 @@ Spider 2.0 showed that models which looked excellent on tidy benchmarks struggle
 
 </div>
 
-<!-- SEOAI:INTERNALLINKS:START --><section class="not-prose border-t border-navy-100 bg-warm-off-white py-16 md:py-24"> <div class="mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8"> <h2 class="mb-8 text-[24px] font-semibold tracking-tight text-[#111827] md:text-[28px]">More from the blog</h2> <div class="grid grid-cols-1 gap-6 md:grid-cols-3"><a href="https://zunkireelabs.com/blog/agency-utilization-and-resourcing-see-overbooked-vs-capacity-in-real-time/" class="group block overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-subtle transition-shadow duration-300 hover:shadow-card-hover"> <div class="aspect-[16/9] overflow-hidden"> <img src="https://zunkireelabs.com/assets/images/og-image.png" alt="Agency Utilization and Resourcing: See Overbooked vs Capacity in Real Time" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"> </div> <div class="p-6"> <h3 class="text-[16px] font-medium leading-snug text-[#111827] transition-colors group-hover:text-[#5a9100]">Agency Utilization and Resourcing: See Overbooked vs Capacity in Real Time</h3> </div> </a></div> </div> </section><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->
 

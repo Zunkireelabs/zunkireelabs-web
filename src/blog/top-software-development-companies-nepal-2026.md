@@ -12,9 +12,7 @@ tags:
 featuredImage: "/assets/images/blog/top-software-development-companies-nepal-2026.svg"
 readTime: 6
 translationKey: top-software-development-companies-nepal-2026
-related:
-  - /blog/top-tech-companies-nepal-2026/
-  - /blog/exploring-dental-ai-assistants-in-nepal-a-new-era-for-dental-care/
+related: ["/blog/top-tech-companies-nepal-2026/", "/blog/exploring-dental-ai-assistants-in-nepal-a-new-era-for-dental-care/", "/blog/eu-ai-act-what-applies-now-and-what-was-delayed/"]
 ---
 
 Software development remains Nepal's largest technology sector. This page lists the software development companies operating in Nepal in 2026, grouped from one-off project shops to product companies, as part of our wider [Top 50 IT & Software Companies in Nepal](/blog/top-tech-companies-nepal-2026/) directory.
@@ -53,5 +51,5 @@ Treat this list as a starting point, not a recommendation. Company size and focu
 See also: <a href="/solutions/software-outsourcing/" rel="noopener">Software Outsourcing Partner in Nepal</a>.</p></div></div></div><!-- SEOAI:FAQ:END -->
 
 
-<!-- SEOAI:INTERNALLINKS:START --><section class="not-prose border-t border-navy-100 bg-warm-off-white py-16 md:py-24"> <div class="mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8"> <h2 class="mb-8 text-[24px] font-semibold tracking-tight text-[#111827] md:text-[28px]">More from the blog</h2> <div class="grid grid-cols-1 gap-6 md:grid-cols-3"><a href="https://zunkireelabs.com/blog/eu-ai-act-what-applies-now-and-what-was-delayed/" class="group block overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-subtle transition-shadow duration-300 hover:shadow-card-hover"> <div class="aspect-[16/9] overflow-hidden"> <img src="https://zunkireelabs.com/assets/images/og-image.png" alt="EU AI Act: What Applies Now and What Was Delayed" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"> </div> <div class="p-6"> <h3 class="text-[16px] font-medium leading-snug text-[#111827] transition-colors group-hover:text-[#5a9100]">EU AI Act: What Applies Now and What Was Delayed</h3> </div> </a></div> </div> </section><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->
 
