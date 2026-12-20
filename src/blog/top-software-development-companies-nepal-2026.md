@@ -54,6 +54,6 @@ See also: <a href="/solutions/software-outsourcing/" rel="noopener">Software Out
 
 
 <!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
-  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/agency-sales-to-delivery-handoff-keep-deals-and-projects-in-one-system/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">one-off project shops</a></li>
+  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/eu-ai-act-what-applies-now-and-what-was-delayed/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">AI regulation</a></li>
 </ul><!-- SEOAI:INTERNALLINKS:END -->
 

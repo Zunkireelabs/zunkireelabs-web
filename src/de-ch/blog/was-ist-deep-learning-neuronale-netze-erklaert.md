@@ -1,7 +1,8 @@
 ---
 templateEngineOverride: "njk, md"
 title: "Was ist Deep Learning? Neuronale Netze erklärt"
-description: "Deep Learning erklärt: wie neuronale Netze lernen, welche Architekturen es gibt, wo es eingesetzt wird, wo die Grenzen liegen und wann Einfacheres reicht."
+seoTitle: "Deep Learning Definition: Neuronale Netze und Grundlagen" # SEOAI:TITLE
+description: "Deep Learning ist maschinelles Lernen mit Hilfe von neuronalen Netzen. Erfahren Sie die Definition und wie die Netze automatisch Merkmale aus Rohdaten lernen." # SEOAI:METADESCRIPTION
 date: "2026-10-02T13:00:00+05:45"
 featuredImage: "/assets/images/blog/was-ist-deep-learning-neuronale-netze-erklaert.svg"
 featuredImageAlt: "Abstrakter Farbverlauf als Hintergrund"
