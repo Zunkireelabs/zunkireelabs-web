@@ -101,7 +101,4 @@ Weiterführend zu Risiko und Governance: unsere Beiträge zur [FTC-Untersuchung 
 </div>
 <!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-3 px-4 sm:px-6 lg:px-8">
   <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/essential-steps-for-successful-ai-implementation/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">essential steps</a></li>
-  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/essential-steps-for-successful-ai-implementation/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">implementation steps</a></li>
-  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/essential-steps-for-successful-ai-implementation/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">successful AI implementation</a></li>
-  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/essential-steps-for-successful-ai-implementation/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">AI implementation</a></li>
 </ul><!-- SEOAI:INTERNALLINKS:END -->
