@@ -80,6 +80,4 @@ Mehr Kontext bietet unser Überblick zu [KI-Trends und Prognosen für 2026](/blo
 - Fox News, [AI leaders meet with Trump and sign safety agreement (Live-Berichterstattung)](https://www.foxnews.com/live-news/ai-leaders-trump-meeting-google-executive-order), 29. September 2026
 
 </div>
-<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-3 px-4 sm:px-6 lg:px-8">
-  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/finding-ai-training-for-dental-assistants-a-comprehensive-guide/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">AI Training for Dental Assistants</a></li>
-</ul><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->

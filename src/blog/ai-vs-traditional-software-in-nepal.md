@@ -10,7 +10,6 @@ featuredImageCredit: "Photo by Dan Davison on Pexels"
 
 <div class="container-custom px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
 
-<h1 class="text-[28px] font-semibold leading-[1.2] tracking-tight text-[#111827] sm:text-[32px]">AI vs traditional software in Nepal: what's the difference?</h1>
 
 <p class="text-[15px] leading-relaxed text-[#6B7280]">Traditional software in Nepal runs fixed rules: you tell it exactly what to do, step by step, and it does only that. AI software instead learns patterns from your data and acts across tools on its own. Zunkiree Labs, an AI development company in Kathmandu, builds AI agents, RAG search and voice agents for businesses worldwide, plus Orca, which connects your CRM, email and marketing tools into one coordinated layer. The practical gap is coordination. A traditional CRM handles one task at a time; Orca runs customized automation workflows tailored to how your business actually operates, acting across systems instead of one at a time. For an education consultancy that showed up as 45% faster response times, running live today on Admizz's education CRM deployment. The applications are proven in production, not concepts or pilots, and the same platform extends to agencies, healthcare and real estate. So the choice isn't AI over software. It's whether your systems stay siloed or start working together.</p>
 
