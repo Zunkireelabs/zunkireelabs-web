@@ -17,10 +17,7 @@ tags:
   - Outcome Pricing
   - Workflow Automation
 readTime: 8
-related:
-  - /blog/what-is-a-gaas-company-how-to-spot-a-real-agentic-as-a-service-provider/
-  - /blog/saas-to-gaas-how-to-move-from-seat-licences-to-outcome-pricing/
-  - /blog/how-to-choose-a-gaas-provider-key-considerations-for-your-business/
+related: ["/blog/what-is-a-gaas-company-how-to-spot-a-real-agentic-as-a-service-provider/", "/blog/saas-to-gaas-how-to-move-from-seat-licences-to-outcome-pricing/", "/blog/how-to-choose-a-gaas-provider-key-considerations-for-your-business/", "/blog/exploring-technological-innovations-at-zunkiree-labs/"]
 ---
 
 <p>Agentic as a Service (GaaS) means a provider runs AI agents that complete a defined piece of work for you, and you pay for completed outcomes rather than software seats. In practice that looks like an agent working through a queue, a person approving the risky steps, and a measured result for each unit of work.</p>
@@ -88,6 +85,4 @@ related:
 ## Sources
 
 <ul><li><a href="https://www.anthropic.com/research/building-effective-agents" rel="noopener">Anthropic: Building effective agents</a></li><li><a href="https://www.uipath.com/robotic-process-automation" rel="noopener">UiPath: What is robotic process automation (RPA)?</a></li><li><a href="https://www.tungstenautomation.com/learn/blog/agentic-ai-vs-traditional-rpa-what-enterprises-need-to-know" rel="noopener">Tungsten Automation: Agentic AI vs Traditional RPA</a></li><li><a href="https://www.automationanywhere.com/company/blog/rpa-vs-agentic-ai" rel="noopener">Automation Anywhere: RPA vs agentic AI</a> (vendor article, cites Gartner)</li><li><a href="/resources/admizz-case-study/" rel="noopener">Zunkiree Labs: Admizz case study</a></li><li><a href="/resources/cms-group-case-study/" rel="noopener">Zunkiree Labs: CMS Group case study</a></li><li><a href="/agentic-as-a-service/" rel="noopener">Zunkiree Labs: Agentic as a Service</a></li></ul>
-<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
-  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/exploring-technological-innovations-at-zunkiree-labs/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">Zunkiree Labs</a></li>
-</ul><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->

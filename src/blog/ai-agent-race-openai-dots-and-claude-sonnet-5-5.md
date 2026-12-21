@@ -14,10 +14,7 @@ tags:
 readTime: 7
 featuredImage: "/assets/images/blog/ai-agent-race-openai-dots-and-claude-sonnet-5-5.svg"
 ogType: article
-related:
-  - /blog/ai-agents-are-getting-their-own-infrastructure/
-  - /blog/ftc-probe-ai-labs-rogue-agents-what-businesses-should-do/
-  - /blog/data-engineering-in-australia-the-privacy-act-in-practice/
+related: ["/blog/ai-agents-are-getting-their-own-infrastructure/", "/blog/ftc-probe-ai-labs-rogue-agents-what-businesses-should-do/", "/blog/data-engineering-in-australia-the-privacy-act-in-practice/", "/blog/exploring-ai-services-for-healthcare-in-nepal/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -85,7 +82,5 @@ For more context, read our overview of [AI trends and predictions for 2026](/blo
 
 </div>
 
-<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
-  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/exploring-ai-services-for-healthcare-in-nepal/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">Healthcare</a></li>
-</ul><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->
 

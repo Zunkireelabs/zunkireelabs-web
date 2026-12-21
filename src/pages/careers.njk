@@ -253,9 +253,7 @@ bodyClass: "v2-inter"
 {# Related reading: same card as the home page's Related reading. Looked up by URL, because collections.blog has no de-ch posts. #}
 {% for rp in collections.all %}{% if rp.url == "/de-ch/blog/satellitendaten-und-ki-so-erkennen-landwirte-ernterisiken-frueher/" %}
 
-<!-- SEOAI:INTERNALLINKS:START --><ul class="container-custom space-y-3 px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/exploring-the-landscape-of-freelance-it-professionals-in-nepal/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">Nepal's IT professional landscape</a></li>
-</ul><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->
 <section class="border-t border-navy-100 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24" aria-labelledby="related-reading-heading">
   <div class="mx-auto max-w-5xl">
     <div class="mb-10 md:mb-12" data-reveal>
@@ -275,6 +273,20 @@ bodyClass: "v2-inter"
           <h3 class="text-[18px] sm:text-[19px] line-clamp-2 min-h-[2.6em] font-normal leading-[1.3] text-[#111827] transition-colors group-hover:text-navy-600">{{ rp.data.title }}</h3>
         </div>
       </a>
+      {% for post in collections.all %}{% if post.url == "/blog/exploring-the-landscape-of-freelance-it-professionals-in-nepal/" %}
+      <a href="{{ post.url }}" class="group flex flex-col sm:col-span-3 min-h-[20rem] sm:min-h-[22rem]">
+        <div class="relative min-h-0 flex-1 overflow-hidden rounded-2xl bg-navy-100">
+          <img src="{{ post.data.featuredImage }}" alt="" class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" />
+          <div class="absolute inset-0 flex items-center justify-center bg-black/10 p-6">
+            <span class="text-[18px] sm:text-[19px] text-center font-normal leading-[1.3] text-white drop-shadow-md">Freelance IT in Nepal</span>
+          </div>
+        </div>
+        <div class="shrink-0 pt-3">
+          <span class="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF]">{{ post.data.date | date("%B %d, %Y") }}</span>
+          <h3 class="text-[18px] sm:text-[19px] line-clamp-2 min-h-[2.6em] font-normal leading-[1.3] text-[#111827] transition-colors group-hover:text-navy-600">{{ post.data.title }}</h3>
+        </div>
+      </a>
+      {% endif %}{% endfor %}
     </div>
   </div>
 </section>

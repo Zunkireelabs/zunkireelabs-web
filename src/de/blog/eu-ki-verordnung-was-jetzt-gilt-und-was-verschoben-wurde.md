@@ -11,13 +11,7 @@ pillar: "ai-society"
 readTime: 7
 featuredImage: "/assets/images/blog/eu-ki-verordnung-was-jetzt-gilt-und-was-verschoben-wurde.svg"
 featuredImageAlt: "Abstrakter Farbverlauf als Hintergrund"
-related:
-  - /de/blog/ftc-untersucht-ki-labore-wegen-agenten-was-unternehmen-tun-sollten/
-  - /de/blog/was-ist-superintelligenz-und-warum-heisst-sie-so/
-  - /de/blog/ki-coding-agenten-2026-wie-entwickler-heute-wirklich-arbeiten/
-  - /de/blog/enterprise-ki-anthropic-openai-google-wer-fuehrt-und-warum-die-zahlen-abweichen/
-  - /de/blog/ki-events-und-launches-oktober-november-2026-was-man-im-blick-behalten-sollte/
-  - /de/blog/ki-im-alltag-was-die-nutzungsdaten-wirklich-zeigen/
+related: ["/de/blog/ftc-untersucht-ki-labore-wegen-agenten-was-unternehmen-tun-sollten/", "/de/blog/was-ist-superintelligenz-und-warum-heisst-sie-so/", "/de/blog/ki-coding-agenten-2026-wie-entwickler-heute-wirklich-arbeiten/", "/de/blog/enterprise-ki-anthropic-openai-google-wer-fuehrt-und-warum-die-zahlen-abweichen/", "/de/blog/ki-events-und-launches-oktober-november-2026-was-man-im-blick-behalten-sollte/", "/de/blog/ki-im-alltag-was-die-nutzungsdaten-wirklich-zeigen/", "/blog/essential-steps-for-successful-ai-implementation/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -99,9 +93,4 @@ Weiterführend zu Risiko und Governance: unsere Beiträge zur [FTC-Untersuchung 
 - Verordnung (EU) 2024/1689 (KI-Verordnung) und Digital-Omnibus zur KI, Amtsblatt der Europäischen Union, 24. Juli 2026 ([EUR-Lex, wie von Lewis Silkin verlinkt](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744))
 
 </div>
-<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-3 px-4 sm:px-6 lg:px-8">
-  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/essential-steps-for-successful-ai-implementation/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">essential steps</a></li>
-  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/essential-steps-for-successful-ai-implementation/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">implementation steps</a></li>
-  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/essential-steps-for-successful-ai-implementation/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">successful AI implementation</a></li>
-  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/essential-steps-for-successful-ai-implementation/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">AI implementation</a></li>
-</ul><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->

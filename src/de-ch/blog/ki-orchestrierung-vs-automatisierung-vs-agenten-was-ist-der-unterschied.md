@@ -93,3 +93,18 @@ Zunkiree Labs baut ein Beispiel für diese Ebene. Orca ist unsere Orchestrierung
 - W.Media, [Over 40 percent of Agentic AI projects could face the axe by end of 2027: Gartner](https://w.media/over-40-percent-of-agentic-ai-projects-could-face-the-axe-by-end-of-2027-gartner/), 27. Juni 2025 (berichtet über Gartners Pressemitteilung vom 25. Juni 2025, die nicht direkt abgerufen werden konnte)
 
 </div>
+<!-- SEOAI:EXPANDEDCONTENT:START -->
+
+## Wann der Aufwand für Agenten sich rechnet
+
+Anthropic weist darauf hin, dass agentische Systeme oft Latenz und Kosten gegen eine bessere Aufgabenleistung eintauschen. Microsoft beschreibt denselben Effekt entlang des Spektrums: Jede Stufe, vom direkten Modellaufruf über den einzelnen Agenten bis zur Multi-Agenten-Orchestrierung, erhöht Koordinationsaufwand, Latenz und Kosten. Beide raten deshalb zur einfachsten Lösung, die zuverlässig funktioniert, und zur Erhöhung der Komplexität nur bei Bedarf. Die Prognose von Gartner aus dem Juni 2025, wonach über 40 % der Agentic-AI-Projekte bis Ende 2027 eingestellt werden könnten, passt zu diesem Bild. Wer mit einem festen Ablauf oder einem Werkzeugaufruf auskommt, zahlt sonst für Autonomie, die die Aufgabe nicht braucht.
+
+## Agent Washing erkennen
+
+Gartner warnt vor «Agent Washing»: bestehende Assistenten, Chatbots und RPA werden als Agenten umetikettiert, ohne dass sich an ihrer Funktionsweise etwas ändert. Der Test liegt in der Definition selbst. Ein Agent steuert seine eigenen Prozesse und seine Werkzeugnutzung dynamisch und behält die Kontrolle darüber, wie er Aufgaben erledigt. Automatisierung führt dagegen Schritte aus, die Menschen vorab festgelegt haben, und ein Workflow orchestriert LLMs und Werkzeuge über vordefinierte Codepfade. Entscheidet ein System nicht wirklich selbst über seine Schritte, ist es kein Agent, egal wie es im Marketing heisst.
+
+## MCP und A2A: Werkzeuge anbinden, Agenten verbinden
+
+Zwei offene Protokolle zeichnen sich ab, und sie lösen unterschiedliche Probleme. MCP verbindet einen einzelnen Agenten mit Werkzeugen und Daten, also mit dem, was er zum Arbeiten braucht. A2A setzt eine Ebene höher an und lässt Agenten miteinander kommunizieren, was erst bei der Multi-Agenten-Orchestrierung relevant wird. Beide liegen inzwischen bei der Linux Foundation. Für eine Aufgabe, die ein Agent mit seinen Werkzeugen allein löst, reicht MCP. A2A kommt erst ins Spiel, wenn mehrere Agenten zusammenarbeiten sollen, und folgt damit demselben Prinzip wie der Rest: die Koordination erst dann, wenn die Aufgabe sie verlangt.
+
+<!-- SEOAI:EXPANDEDCONTENT:END -->

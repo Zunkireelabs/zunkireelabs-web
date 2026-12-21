@@ -16,10 +16,7 @@ tags:
 readTime: 6
 featuredImage: "/assets/images/blog/service-as-software-what-it-means-and-how-it-relates-to-gaas.svg"
 ogType: article
-related:
-  - /blog/understanding-the-key-differences-between-gaas-and-saas/
-  - /blog/how-to-choose-a-gaas-provider-key-considerations-for-your-business/
-  - /blog/saas-to-gaas-how-to-move-from-seat-licences-to-outcome-pricing/
+related: ["/blog/understanding-the-key-differences-between-gaas-and-saas/", "/blog/how-to-choose-a-gaas-provider-key-considerations-for-your-business/", "/blog/saas-to-gaas-how-to-move-from-seat-licences-to-outcome-pricing/", "/blog/exploring-the-benefits-of-gaas-over-traditional-models/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -86,6 +83,4 @@ The last row is a general reading of the sources, not a rule. See our guide to [
 
 
 </div>
-<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
-  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/exploring-the-benefits-of-gaas-over-traditional-models/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">GaaS is a label for the delivery model</a></li>
-</ul><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->

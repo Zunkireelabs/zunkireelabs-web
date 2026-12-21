@@ -10,10 +10,7 @@ pillar: "ai-frontier"
 readTime: 8
 featuredImage: "/assets/images/blog/gemma-4-offenes-modell-was-die-apache-2-0-lizenz-fuer-unternehmen-bedeutet.svg"
 featuredImageAlt: "Abstrakter Farbverlauf als Hintergrund"
-related:
-  - /de/blog/gemini-4-argon-so-lesen-sie-die-ankuendigung-eines-frontier-modells/
-  - /de/blog/was-ist-superintelligenz-und-warum-heisst-sie-so/
-  - /de/blog/warum-ki-agenten-eine-eigene-infrastruktur-bekommen/
+related: ["/de/blog/gemini-4-argon-so-lesen-sie-die-ankuendigung-eines-frontier-modells/", "/de/blog/was-ist-superintelligenz-und-warum-heisst-sie-so/", "/de/blog/warum-ki-agenten-eine-eigene-infrastruktur-bekommen/", "/blog/understanding-the-key-differences-between-gaas-and-saas/", "/de/blog/enterprise-ki-anthropic-openai-google-wer-fuehrt-und-warum-die-zahlen-abweichen/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -83,7 +80,4 @@ Wenn Sie Optionen abwägen, finden Sie in unserer Checkliste zur [Auswahl eines 
 - The Apache Software Foundation, [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 
 </div>
-<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-3 px-4 sm:px-6 lg:px-8">
-  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/understanding-the-key-differences-between-gaas-and-saas/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">GaaS vs SaaS Vergleich</a></li>
-  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/de/blog/enterprise-ki-anthropic-openai-google-wer-fuehrt-und-warum-die-zahlen-abweichen/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">Wer führt bei Enterprise-KI</a></li>
-</ul><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->

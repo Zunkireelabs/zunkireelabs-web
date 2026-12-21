@@ -14,10 +14,7 @@ tags:
 readTime: 8
 featuredImage: "/assets/images/blog/gemma-4-open-model-what-apache-2-license-means-for-business.svg"
 ogType: article
-related:
-  - /blog/gemini-4-argon-how-to-read-a-frontier-model-release/
-  - /blog/what-is-superintelligence-and-why-is-it-called-that/
-  - /blog/ai-agents-are-getting-their-own-infrastructure/
+related: ["/blog/gemini-4-argon-how-to-read-a-frontier-model-release/", "/blog/what-is-superintelligence-and-why-is-it-called-that/", "/blog/ai-agents-are-getting-their-own-infrastructure/", "/blog/ai-agents-in-messaging-apps-what-zunkiree-labs-sees-in-text-based-ai/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -87,6 +84,4 @@ If you are weighing options, see our checklist for [choosing an AI development c
 - The Apache Software Foundation, [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 
 </div>
-<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
-  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/ai-agents-in-messaging-apps-what-zunkiree-labs-sees-in-text-based-ai/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">agent workflows</a></li>
-</ul><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->

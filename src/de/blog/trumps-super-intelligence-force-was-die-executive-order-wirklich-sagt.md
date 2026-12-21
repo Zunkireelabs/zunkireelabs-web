@@ -1,7 +1,8 @@
 ---
 templateEngineOverride: "njk, md"
 title: "Super Intelligence Force: Was Trumps Executive Order sagt"
-description: "Die US-Regierung hat KI in „Super Intelligence“ umbenannt und eine Task Force gegründet. Was die Anordnung sagt, was offen ist und was es für Firmen heißt."
+seoTitle: "Superintelligence: Trump's Executive Order Explained" # SEOAI:TITLE
+description: "Executive Order renames federal AI to Super Intelligence. New Super Intelligence Force, led by Jay Clayton, has 120 days for risk and opportunity assessment." # SEOAI:METADESCRIPTION
 date: "2026-10-05"
 featuredImage: "/assets/images/blog/trumps-super-intelligence-force-was-die-executive-order-wirklich-sagt.svg"
 featuredImageAlt: "Abstrakter Farbverlauf als Hintergrund"
@@ -79,6 +80,6 @@ Mehr Kontext bietet unser Überblick zu [KI-Trends und Prognosen für 2026](/blo
 - Fox News, [AI leaders meet with Trump and sign safety agreement (Live-Berichterstattung)](https://www.foxnews.com/live-news/ai-leaders-trump-meeting-google-executive-order), 29. September 2026
 
 </div>
-<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
-  <li class="relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-9 last:pb-0 space-y-3"><a href="https://zunkireelabs.com/customer-stories/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">Customer Stories von Zunkiree Labs</a></li>
+<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-3 px-4 sm:px-6 lg:px-8">
+  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/finding-ai-training-for-dental-assistants-a-comprehensive-guide/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">AI Training for Dental Assistants</a></li>
 </ul><!-- SEOAI:INTERNALLINKS:END -->
