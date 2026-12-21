@@ -10,10 +10,7 @@ translationKey: "what-is-orca-workflow-orchestration-layer-explained"
 category: "Inzichten"
 pillar: "ai-business"
 readTime: 6
-related:
-  - /nl/blog/waarom-ai-agents-hun-eigen-infrastructuur-krijgen/
-  - /nl/blog/van-dashboards-naar-beslissingen-de-toekomst-van-business-intelligence/
-  - /nl/blog/ai-coding-agents-2026-hoe-ontwikkelaars-nu-echt-werken/
+related: ["/nl/blog/waarom-ai-agents-hun-eigen-infrastructuur-krijgen/", "/nl/blog/van-dashboards-naar-beslissingen-de-toekomst-van-business-intelligence/", "/nl/blog/ai-coding-agents-2026-hoe-ontwikkelaars-nu-echt-werken/", "/blog/effective-saas-customer-success-strategies-for-global-growth/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -93,3 +90,4 @@ Orkestratie is de coördinatielaag tussen de tools die een bedrijf al gebruikt. 
 - Zunkiree Labs, [Zunkiree Search](/products/search/) en [AI CRM](/products/ai-crm/), productpagina's
 
 </div>
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->

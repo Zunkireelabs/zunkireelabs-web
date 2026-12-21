@@ -1,8 +1,9 @@
 ---
 title: "AI Events and Launches to Watch, October to November 2026"
+seoTitle: "AI Events and Launches to Watch: November 27, 2026" # SEOAI:TITLE
 shortLabel: "AI Events to Watch"
 translationKey: "ai-events-and-launches-to-watch-october-november-2026"
-description: "A dated guide to the AI conferences, launch milestones and policy deadlines coming up in October and November 2026, and how to follow them without chasing hype."
+description: "AI product launches and events guide for October 12 through November 27, 2026. 8+ conferences and key dates listed. Verify launches before committing." # SEOAI:METADESCRIPTION
 date: 2026-10-05
 lastUpdated: 2026-10-05
 category: Insights

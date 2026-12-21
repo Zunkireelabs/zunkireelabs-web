@@ -742,7 +742,8 @@
         { "href": "https://zennly.io/", "title": "Visit Zennly — Try the Live Product" },
         { "slug": "stella-case-study", "title": "Case Study: Building Stella" },
         { "slug": "dental-ai-case-study", "title": "Case Study: Building Dental AI Assistant" },
-        { "slug": "gaamma-case-study", "title": "Case Study: Building Gaamma" }
+        { "slug": "gaamma-case-study", "title": "Case Study: Building Gaamma" },
+        { "href": "/blog/compliance-gated-rostering-how-healthcare-providers-prevent-unsafe-shift-assignments/", "title": "Compliance-gated rostering in healthcare" }
       ],
       "title": "How We Built Zennly, an AI Booking Engine for Complex Availability",
       "subtitle": "Why one calendar isn't enough, and how AI resolves scheduling conflicts automatically",

@@ -10,10 +10,7 @@ translationKey: "ai-orchestration-vs-automation-vs-agents-what-is-the-difference
 category: "Einblicke"
 pillar: "software-future"
 readTime: 8
-related:
-  - /de/blog/warum-ki-agenten-eine-eigene-infrastruktur-bekommen/
-  - /de/blog/ki-coding-agenten-2026-wie-entwickler-heute-wirklich-arbeiten/
-  - /de/blog/ftc-untersucht-ki-labore-wegen-agenten-was-unternehmen-tun-sollten/
+related: ["/de/blog/warum-ki-agenten-eine-eigene-infrastruktur-bekommen/", "/de/blog/ki-coding-agenten-2026-wie-entwickler-heute-wirklich-arbeiten/", "/de/blog/ftc-untersucht-ki-labore-wegen-agenten-was-unternehmen-tun-sollten/", "/blog/mcp-specification-security-what-changed/", "/blog/ai-agent-race-openai-dots-and-claude-sonnet-5-5/", "/de/blog/enterprise-ki-anthropic-openai-google-wer-fuehrt-und-warum-die-zahlen-abweichen/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -92,3 +89,4 @@ Zunkiree Labs baut ein Beispiel für diese Ebene. Orca ist unsere Orchestrierung
 - W.Media, [Over 40 percent of Agentic AI projects could face the axe by end of 2027: Gartner](https://w.media/over-40-percent-of-agentic-ai-projects-could-face-the-axe-by-end-of-2027-gartner/), 27. Juni 2025 (berichtet über Gartners Pressemitteilung vom 25. Juni 2025, die nicht direkt abgerufen werden konnte)
 
 </div>
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->
