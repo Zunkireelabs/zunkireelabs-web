@@ -132,12 +132,6 @@ Choose WordPress for quick, standard sites with limited developer time. Choose h
 </div>
 <!-- SEOAI:EXPANDEDCONTENT:START -->
 
-## When Headless Is the Right Choice
-
-A headless build fits when you need top performance, a custom experience, or one content source feeding several channels like web, apps and more. It also makes sense when you want tighter control of the front end and have developers to do the work. Expect more build time than a standard WordPress site. The usual setup pairs a CMS like Sanity, Contentful or Storyblok with a front end built in Next.js or something similar.
-
-The gains aren't automatic. A headless build can be very fast with static or server rendering, and its public attack surface is smaller, but those benefits depend on how it's built and on keeping the APIs and services behind it cared for. If your site needs forms, memberships or commerce, remember that headless asks you to build or integrate those services yourself rather than reaching for a plugin.
-
 ## What Each Option Asks of Your Team
 
 WordPress leans on editors and light to medium developer time. The interface is familiar, page-builder options exist, and plugins cover most features. The ongoing work is update care: plugins and core both need keeping current. Headless shifts the balance toward developers. Editing happens through structured content, and preview needs setup, so the editor experience takes planning rather than coming out of the box.
