@@ -14,14 +14,7 @@ tags:
 readTime: 8
 featuredImage: "/assets/images/blog/ai-over-business-data-what-the-spider-2-benchmark-shows.svg"
 ogType: article
-related:
-  - /blog/ai-and-data-in-real-estate-valuation-and-price-forecasting/
-  - /blog/how-ai-and-transaction-data-are-changing-fraud-detection/
-  - /blog/real-time-data-and-ai-in-transportation-traffic-logistics-routing/
-  - /blog/ai-data-discovery-how-ai-helps-scientists-find-what-humans-miss/
-  - /blog/from-dashboards-to-decisions-the-future-of-business-intelligence/
-  - /blog/how-ai-and-data-help-predict-energy-demand-and-run-power-grids/
-  - /blog/data-engineering-solutions-in-building-robust-data-infrastructure/
+related: ["/blog/ai-and-data-in-real-estate-valuation-and-price-forecasting/", "/blog/how-ai-and-transaction-data-are-changing-fraud-detection/", "/blog/real-time-data-and-ai-in-transportation-traffic-logistics-routing/", "/blog/ai-data-discovery-how-ai-helps-scientists-find-what-humans-miss/", "/blog/from-dashboards-to-decisions-the-future-of-business-intelligence/", "/blog/how-ai-and-data-help-predict-energy-demand-and-run-power-grids/", "/blog/data-engineering-solutions-in-building-robust-data-infrastructure/", "/blog/agency-utilization-and-resourcing-see-overbooked-vs-capacity-in-real-time/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -100,9 +93,5 @@ Spider 2.0 showed that models which looked excellent on tidy benchmarks struggle
 
 </div>
 
-<!-- SEOAI:INTERNALLINKS:START --><ul class="space-y-1 sm:space-y-3 px-4 sm:px-6 lg:px-8">
-  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/agency-utilization-and-resourcing-see-overbooked-vs-capacity-in-real-time/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">agency resourcing</a></li>
-  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/agency-utilization-and-resourcing-see-overbooked-vs-capacity-in-real-time/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">spotting overbooking</a></li>
-  <li class="flex items-start gap-3 space-y-3"><a href="https://zunkireelabs.com/blog/agency-utilization-and-resourcing-see-overbooked-vs-capacity-in-real-time/" class="inline-block py-2 text-[15px] text-navy-600 transition-colors hover:text-navy-900 sm:py-0">agency utilization and resourcing</a></li>
-</ul><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->
 

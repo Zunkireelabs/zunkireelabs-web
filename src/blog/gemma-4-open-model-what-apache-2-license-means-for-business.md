@@ -14,10 +14,7 @@ tags:
 readTime: 8
 featuredImage: "/assets/images/blog/gemma-4-open-model-what-apache-2-license-means-for-business.svg"
 ogType: article
-related:
-  - /blog/gemini-4-argon-how-to-read-a-frontier-model-release/
-  - /blog/what-is-superintelligence-and-why-is-it-called-that/
-  - /blog/ai-agents-are-getting-their-own-infrastructure/
+related: ["/blog/gemini-4-argon-how-to-read-a-frontier-model-release/", "/blog/what-is-superintelligence-and-why-is-it-called-that/", "/blog/ai-agents-are-getting-their-own-infrastructure/", "/blog/ai-agents-in-messaging-apps-what-zunkiree-labs-sees-in-text-based-ai/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -87,3 +84,4 @@ If you are weighing options, see our checklist for [choosing an AI development c
 - The Apache Software Foundation, [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 
 </div>
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->

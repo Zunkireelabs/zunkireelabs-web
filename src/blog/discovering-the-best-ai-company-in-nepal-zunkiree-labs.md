@@ -6,8 +6,7 @@ date: "2026-08-31"
 featuredImage: "https://images.pexels.com/photos/36706459/pexels-photo-36706459.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
 featuredImageAlt: "A software developer working on code at a dual monitor setup in a modern office."
 featuredImageCredit: "Photo by Zayed Hossain on Pexels"
-related:
-  - /blog/future-trends-in-gaas-what-to-expect-in-the-coming-years/
+related: ["/blog/future-trends-in-gaas-what-to-expect-in-the-coming-years/", "/blog/ai-chatbot-vs-ai-agent-customer-support-automation-for-business/"]
 ---
 
 ## Introduction to AI in Nepal
@@ -43,3 +42,4 @@ As businesses in Nepal continue to expand their digital footprint in an increasi
       </div>
   </div>
 </section><!-- SEOAI:EXPANDEDCONTENT:END -->
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->

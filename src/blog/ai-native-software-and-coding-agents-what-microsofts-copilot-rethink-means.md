@@ -15,10 +15,7 @@ featuredImage: "/assets/images/blog/ai-native-software-and-coding-agents-what-mi
 featuredImageCredit: "Photo by Lukas Blazek on Pexels"
 ogType: article
 ogImageUrl: "https://images.pexels.com/photos/574071/pexels-photo-574071.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-related:
-  - /blog/ai-agents-are-getting-their-own-infrastructure/
-  - /blog/gemini-4-argon-how-to-read-a-frontier-model-release/
-  - /blog/how-to-choose-a-gaas-provider-key-considerations-for-your-business/
+related: ["/blog/ai-agents-are-getting-their-own-infrastructure/", "/blog/gemini-4-argon-how-to-read-a-frontier-model-release/", "/blog/how-to-choose-a-gaas-provider-key-considerations-for-your-business/", "/blog/ai-in-education-cloud-operations-and-construction-what-our-case-studies-show/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -90,3 +87,4 @@ If you want help deciding where AI fits in your own product or workflow, our gui
 - Ars Technica, [Google announces Gemini 4 Argon AI model, but you can't use it yet](https://arstechnica.com/google/2026/09/google-announces-gemini-4-argon-ai-model-but-you-cant-use-it-yet/), September 30, 2026
 
 </div>
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->

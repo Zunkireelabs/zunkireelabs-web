@@ -16,10 +16,7 @@ tags:
 readTime: 6
 featuredImage: "/assets/images/blog/service-as-software-what-it-means-and-how-it-relates-to-gaas.svg"
 ogType: article
-related:
-  - /blog/understanding-the-key-differences-between-gaas-and-saas/
-  - /blog/how-to-choose-a-gaas-provider-key-considerations-for-your-business/
-  - /blog/saas-to-gaas-how-to-move-from-seat-licences-to-outcome-pricing/
+related: ["/blog/understanding-the-key-differences-between-gaas-and-saas/", "/blog/how-to-choose-a-gaas-provider-key-considerations-for-your-business/", "/blog/saas-to-gaas-how-to-move-from-seat-licences-to-outcome-pricing/", "/blog/exploring-the-benefits-of-gaas-over-traditional-models/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
@@ -86,3 +83,4 @@ The last row is a general reading of the sources, not a rule. See our guide to [
 
 
 </div>
+<!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->
