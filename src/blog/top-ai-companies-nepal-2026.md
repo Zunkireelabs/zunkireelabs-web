@@ -1,6 +1,6 @@
 ---
-title: "What Are AI Companies in Nepal: The 4 Types Explained" # SEOAI:TITLE
-seoTitle: "Top AI Companies in Nepal: The 4 Kinds and How to Pick"
+title: "Top AI Companies in Nepal: The 4 Kinds and How to Pick"
+seoTitle: "What Are AI Companies in Nepal: The 4 Types Explained" # SEOAI:TITLE
 description: "Nepal's AI companies fall into 4 kinds: product builders, ML shops, chatbot resellers, and consultancies. Understand what each delivers before comparing." # SEOAI:METADESCRIPTION
 date: 2026-03-30
 lastUpdated: "2026-10-14"
