@@ -1,10 +1,10 @@
 ---
 title: "AI Booking System for Service Businesses: How to Reduce No-Shows and Empty Slots"
-seoTitle: "AI Booking System: Reduce No-Shows and Empty Slots"
+seoTitle: "AI for No-Show Detection and Polite Re-Book Message" # SEOAI:TITLE
 seoDescription: "How an AI booking system handles real availability, double-bookings, reminders and cancelled slots for salons, clinics and repair teams."
 shortLabel: "AI Booking System"
 translationKey: "ai-booking-system-reduce-no-shows-service-businesses-guide"
-description: "How an AI booking system handles real availability, double-bookings, reminders and cancelled slots for salons, clinics, cleaners and repair teams, and how to measure it."
+description: "Learn how AI booking systems detect no-shows and send polite messages to re-book customers. Covers real availability rules, reminders, and refilling slots." # SEOAI:METADESCRIPTION
 date: 2026-10-27
 lastUpdated: 2026-10-27
 category: Insights

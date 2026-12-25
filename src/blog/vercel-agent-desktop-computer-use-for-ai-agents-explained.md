@@ -17,10 +17,7 @@ tags:
 readTime: 6
 featuredImage: "/assets/images/blog/vercel-agent-desktop-computer-use-for-ai-agents-explained.svg"
 ogType: article
-related:
-  - /blog/ai-coding-agents-2026-how-developers-actually-work-now/
-  - /blog/google-gemini-agent-universal-work-agent/
-  - /blog/nvidia-openshell-safe-ai-agents-gtc-berlin-2026/
+related: ["/blog/ai-coding-agents-2026-how-developers-actually-work-now/", "/blog/google-gemini-agent-universal-work-agent/", "/blog/nvidia-openshell-safe-ai-agents-gtc-berlin-2026/", "/blog/exploring-real-world-case-studies-of-gaas-implementations/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
