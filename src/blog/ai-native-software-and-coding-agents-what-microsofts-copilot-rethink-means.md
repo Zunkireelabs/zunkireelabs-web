@@ -88,3 +88,24 @@ If you want help deciding where AI fits in your own product or workflow, our gui
 
 </div>
 <!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:EXPANDEDCONTENT:START -->
+
+## Does Microsoft Copilot Have a Coding Agent?
+
+Yes. In the rethink Satya Nadella showed enterprise customers, Copilot moves from a single chat box to an app with separate tabs for chat, coding and a new Autopilot agent. The coding tab is where the agent work lives: take a task, read the surrounding code, change it across several files, run checks, and hand back a result for review. Microsoft is also folding agent capabilities and the full power of Office into the same app, and merging its consumer and enterprise Copilot into one interface.
+
+The naming matters if you track the roadmap. The Verge reports, citing sources, that an earlier always-on agent called Scout was put into maintenance mode while Microsoft focused on a cloud version rebranded as Autopilot. So the agent you'll meet in the new Copilot is Autopilot, not Scout.
+
+## What Coding Agents Change for a Team
+
+An agent that edits several files at once shifts where the work piles up. Generating the code stops being the slow part. Reviewing it becomes the bottleneck, because a person still has to read the change, understand it, and decide whether it's correct before it ships. Google says its own agents migrated more than 800,000 lines of code in the Fuchsia Zircon kernel. That is Google's claim, but it shows the scale of change a team may be asked to review.
+
+The practical response is unglamorous. Invest in tests so the agent's checks mean something, build review habits so big changes don't get waved through, and write clear specifications so the agent has a real target. Those three things decide whether a coding agent speeds a team up or just moves the risk downstream.
+
+## Buying Software: Core Workflow or Bolted On
+
+AI-native software describes products designed around AI from the start, not a chat window added to an existing app. That distinction is the question to ask any vendor. Is the AI part of the core workflow, or is it bolted on? Nadella framed the shift by comparison: a 1981 company built a forecast with interoffice memos and faxes before the spreadsheet arrived, and he's betting AI changes work the same way Office did.
+
+For a team that builds or buys software, the answer tells you how far the tool can actually go. A bolted-on assistant helps at the edges. A product built around agents from the start can take a task and carry it across the workflow, which is a different purchase with different review demands.
+
+<!-- SEOAI:EXPANDEDCONTENT:END -->
