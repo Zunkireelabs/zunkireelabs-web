@@ -16,10 +16,7 @@ tags:
 readTime: 8
 featuredImage: "/assets/images/blog/ai-crawlers-and-robots-txt-gptbot-oai-searchbot-claudebot-perplexitybot.svg"
 ogType: article
-related:
-  - /blog/what-is-generative-engine-optimization-geo-vs-aeo-vs-seo/
-  - /blog/where-ai-answers-get-their-sources/
-  - /blog/google-ai-overviews-antitrust-ruling-what-it-means-for-ai-search-and-geo/
+related: ["/blog/what-is-generative-engine-optimization-geo-vs-aeo-vs-seo/", "/blog/where-ai-answers-get-their-sources/", "/blog/google-ai-overviews-antitrust-ruling-what-it-means-for-ai-search-and-geo/", "/blog/google-gemini-agent-universal-work-agent/"]
 ---
 
 <div class="container-custom py-12 md:py-20">

@@ -6,6 +6,7 @@ date: "2026-09-01"
 featuredImage: "https://images.pexels.com/photos/36771109/pexels-photo-36771109.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
 featuredImageAlt: "Interior of a convenience store in Uzbekistan with two adults manning the counter at night."
 featuredImageCredit: "Photo by Talha Kılıç on Pexels"
+related: ["/blog/top-tech-companies-nepal-2026/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
