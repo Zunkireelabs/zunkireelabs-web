@@ -1,12 +1,12 @@
 ---
 templateEngineOverride: "njk, md"
 title: "AI Stores in Nepal: Innovations and Real Examples"
-seoTitle: "AI Stores in Nepal: Innovations and Successful Examples" # SEOAI:TITLE
-description: "Zunkiree Labs explores how AI stores are transforming e-commerce in Nepal. Real examples of AI improving shopping experiences, personalization, and retail operations." # SEOAI:METADESCRIPTION
+description: "AI store Nepal: how AI stores are transforming e-commerce in Nepal, with examples of innovative applications and successful implementations."
 date: "2026-09-01"
 featuredImage: "https://images.pexels.com/photos/36771109/pexels-photo-36771109.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
 featuredImageAlt: "Interior of a convenience store in Uzbekistan with two adults manning the counter at night."
 featuredImageCredit: "Photo by Talha Kılıç on Pexels"
+related: ["/blog/top-tech-companies-nepal-2026/"]
 ---
 
 <div class="container-custom py-12 md:py-20">

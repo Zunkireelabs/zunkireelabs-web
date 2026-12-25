@@ -1,7 +1,8 @@
 ---
 templateEngineOverride: "njk, md"
 title: "Tech Services Nepal's Leading Companies Provide — and Zunkiree Labs"
-description: "A clear overview of the tech services top companies in Nepal offer, and how Zunkiree Labs builds AI agents, RAG search, voice agents and CRM automation worldwide."
+seoTitle: "EDR Solutions and Endpoint Detection Provider Nepal" # SEOAI:TITLE
+description: "EDR solution provider in Nepal: Endpoint detection and response services from Zunkiree Labs. Monitor endpoints and respond to threats in real time for security." # SEOAI:METADESCRIPTION
 date: "2026-11-26"
 featuredImage: "/assets/images/blog/tech-services-nepal-s-leading-companies-provide-and-zunkiree-labs.svg"
 featuredImageAlt: "Abstract gradient background"

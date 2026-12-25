@@ -78,16 +78,16 @@ readTime: 10
 </div>
 <!-- SEOAI:EXPANDEDCONTENT:START -->
 
-## Waar faalt machine learning, en waarom?
+## Waar machine learning in de praktijk wordt gebruikt
 
-Machine learning wordt breed gebruikt, maar faalt op voorspelbare manieren. De kwaliteit van de data begrenst de kwaliteit van het resultaat: leert een systeem van slechte of eenzijdige voorbeelden, dan neemt het die gebreken over in de vorm van bias. Daarnaast verandert data uit de praktijk na verloop van tijd, waardoor een model dat bij de lancering goed werkte langzaam slechter gaat presteren (drift). Een model kan ook uit het hoofd leren in plaats van echt leren: het scoort goed op de trainingsvoorbeelden, maar faalt zodra het gevallen ziet die het niet eerder heeft gezien.
+Machine learning wordt breed gebruikt, en de drie soorten uit dit artikel laten zich goed aan concrete taken koppelen. Gesuperviseerd leren zit achter dingen als een spamfilter dat e-mails sorteert op basis van voorbeelden die als spam of geen spam zijn gelabeld. Ongesuperviseerd leren komt van pas als u geen labels heeft maar wel structuur zoekt, bijvoorbeeld om vergelijkbare klanten te groeperen. Reinforcement learning past bij taken waarin een systeem met vallen, opstaan en beloning beter wordt in een spel of een regeltaak. Welke soort u nodig heeft, hangt af van wat u wilt voorspellen of beslissen, niet van welke techniek het nieuwst klinkt.
 
-## Wat controleert u voordat u met ML bouwt?
+## Waar het misgaat: data, bias en drift
 
-Begin niet bij een techniek maar bij een concreet probleem en een manier om succes te meten. Volg de toets van Tom Mitchell: welke taak T moet het systeem uitvoeren, welke prestatiemaat P gebruikt u om te bepalen of het beter wordt, en welke ervaring E (welke data) is daarvoor beschikbaar? Zonder een heldere prestatiemaat kunt u niet aantonen dat het systeem zijn prestaties betrouwbaar verbetert.
+Machine learning faalt op voorspelbare manieren, en het helpt om die van tevoren te kennen. De kwaliteit van de data begrenst de kwaliteit van het resultaat, dus slechte of onvolledige voorbeelden leveren een slecht model op. Bias in de data komt terug in de voorspellingen. Drift is het probleem dat data uit de praktijk verandert na de lancering, waardoor een model dat eerst goed werkte langzaam slechter presteert. En dan is er nog het risico van overmoedige antwoorden: een systeem dat met stelligheid iets zegt wat niet klopt. Daarom hoort monitoren na inzet bij het werk, niet alleen het trainen vooraf.
 
-## Hoe passen NLP en grote taalmodellen hierin?
+## Een machine learning-oplossing opzetten: begin bij het probleem
 
-Natuurlijke taalverwerking, of NLP, past machine learning toe op menselijke taal. In plaats van met de hand regels te schrijven voor elke mogelijke zin, laat u een systeem patronen in taal leren uit grote hoeveelheden voorbeelden. Grote taalmodellen (LLM's) zijn op dit moment het meest zichtbare voorbeeld daarvan, en ze bouwen op dezelfde principes als de rest van machine learning.
+Begin niet bij een techniek, maar bij een concreet probleem en een manier om succes te meten. Definieer eerst de taak: wat moet het systeem voorspellen of beslissen, en hoe meet u of dat goed gaat? Pas daarna verzamelt en schoont u data, waarbij u een deel apart houdt om later op te testen. Het leeralgoritme past het model vervolgens aan zodat het beter presteert op de trainingsvoorbeelden, maar de echte toets is hoe het model het doet op ongeziene data. Een model dat alleen scoort op wat het al gezien heeft, heeft uit het hoofd geleerd en niet echt geleerd.
 
 <!-- SEOAI:EXPANDEDCONTENT:END -->
