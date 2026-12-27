@@ -22,10 +22,7 @@ tags:
 readTime: 10
 featuredImage: "/assets/images/blog/how-to-build-an-ai-voice-agent-architecture-latency-and-handoff.svg"
 ogType: article
-related:
-  - /blog/ai-voice-agent-appointment-booking-what-it-is-and-when-it-fits/
-  - /blog/what-is-an-ai-receptionist-ivr-vs-chatbot-vs-ai-receptionist/
-  - /blog/nvidia-nemotron-transcribe-salesforce-launa-omni-voice-ai-what-changes/
+related: ["/blog/ai-voice-agent-appointment-booking-what-it-is-and-when-it-fits/", "/blog/what-is-an-ai-receptionist-ivr-vs-chatbot-vs-ai-receptionist/", "/blog/nvidia-nemotron-transcribe-salesforce-launa-omni-voice-ai-what-changes/", "/blog/how-to-choose-a-gaas-provider-key-considerations-for-your-business/"]
 ---
 
 <div class="container-custom py-12 md:py-20">

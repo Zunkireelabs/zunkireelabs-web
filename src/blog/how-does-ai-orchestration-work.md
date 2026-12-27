@@ -1,7 +1,8 @@
 ---
 templateEngineOverride: "njk, md"
 title: "How Does AI Orchestration Work?"
-description: "AI orchestration coordinates models, tools and business systems so work flows across them automatically. Here's how it works, with Zunkiree Labs' Orca as a live example."
+seoTitle: "What Is an Orchestration Layer: Complete Definition" # SEOAI:TITLE
+description: "An orchestration layer connects your AI models and business tools to automate workflows. It routes steps across systems, completing tasks as a single flow." # SEOAI:METADESCRIPTION
 date: "2026-12-20"
 featuredImage: "/assets/images/blog/how-does-ai-orchestration-work.svg"
 featuredImageAlt: "Abstract gradient background"

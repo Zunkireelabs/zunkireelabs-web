@@ -90,3 +90,10 @@ Zunkiree Labs baut ein Beispiel für diese Ebene. Orca ist unsere Orchestrierung
 
 </div>
 <!-- SEOAI:INTERNALLINKS:START --><!-- SEOAI:INTERNALLINKS:END -->
+<!-- SEOAI:EXPANDEDCONTENT:START -->
+
+## Automatisierung oder Orchestrierung: wann was passt
+
+Automatisierung führt feste Schritte aus, die Menschen vorab festgelegt haben. Orchestrierung ist die Ebene darüber: sie koordiniert mehrere Schritte, Werkzeuge oder Agenten, damit die Arbeit systemübergreifend korrekt fertig wird. Anthropic und Microsoft raten beide, mit dem einfachsten Entwurf zu starten, der funktioniert, und die Komplexität nur bei Bedarf zu erhöhen. Die Frage ist also nicht, was am besten ist, sondern wie wenig Komplexität die Aufgabe braucht.
+
+<!-- SEOAI:EXPANDEDCONTENT:END -->

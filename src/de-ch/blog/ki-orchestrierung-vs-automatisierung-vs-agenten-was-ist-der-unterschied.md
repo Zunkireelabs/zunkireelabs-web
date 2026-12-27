@@ -95,16 +95,16 @@ Zunkiree Labs baut ein Beispiel für diese Ebene. Orca ist unsere Orchestrierung
 </div>
 <!-- SEOAI:EXPANDEDCONTENT:START -->
 
-## Wann der Aufwand für Agenten sich rechnet
+## MCP und A2A: die zwei Protokolle, die sich durchsetzen
 
-Anthropic weist darauf hin, dass agentische Systeme oft Latenz und Kosten gegen eine bessere Aufgabenleistung eintauschen. Microsoft beschreibt denselben Effekt entlang des Spektrums: Jede Stufe, vom direkten Modellaufruf über den einzelnen Agenten bis zur Multi-Agenten-Orchestrierung, erhöht Koordinationsaufwand, Latenz und Kosten. Beide raten deshalb zur einfachsten Lösung, die zuverlässig funktioniert, und zur Erhöhung der Komplexität nur bei Bedarf. Die Prognose von Gartner aus dem Juni 2025, wonach über 40 % der Agentic-AI-Projekte bis Ende 2027 eingestellt werden könnten, passt zu diesem Bild. Wer mit einem festen Ablauf oder einem Werkzeugaufruf auskommt, zahlt sonst für Autonomie, die die Aufgabe nicht braucht.
+Zwei offene Protokolle strukturieren gerade, wie Agenten mit ihrer Umgebung und untereinander arbeiten. MCP verbindet einen einzelnen Agenten mit Werkzeugen und Daten. A2A regelt etwas anderes: Es lässt Agenten direkt miteinander kommunizieren. Beide liegen inzwischen bei der Linux Foundation, was sie der Kontrolle eines einzelnen Anbieters entzieht. Für die Praxis heisst das: Wer heute auf diese Standards setzt, baut weniger wahrscheinlich eine Sackgasse, die sich später nur mit grossem Aufwand wieder öffnen lässt.
 
-## Agent Washing erkennen
+## Wann ein Agent zum Risiko wird
 
-Gartner warnt vor «Agent Washing»: bestehende Assistenten, Chatbots und RPA werden als Agenten umetikettiert, ohne dass sich an ihrer Funktionsweise etwas ändert. Der Test liegt in der Definition selbst. Ein Agent steuert seine eigenen Prozesse und seine Werkzeugnutzung dynamisch und behält die Kontrolle darüber, wie er Aufgaben erledigt. Automatisierung führt dagegen Schritte aus, die Menschen vorab festgelegt haben, und ein Workflow orchestriert LLMs und Werkzeuge über vordefinierte Codepfade. Entscheidet ein System nicht wirklich selbst über seine Schritte, ist es kein Agent, egal wie es im Marketing heisst.
+Gartner prognostizierte im Juni 2025, dass über 40 Prozent der Agentic-AI-Projekte bis Ende 2027 eingestellt werden könnten. Das ist kein Argument gegen Agenten, aber eines gegen Agenten am falschen Ort. Gartner warnt zusätzlich vor «Agent Washing»: bestehende Assistenten, Chatbots und RPA werden einfach als Agenten umetikettiert, ohne dass sich an der Sache etwas ändert. Der nüchterne Test bleibt die Frage, die Anthropic und Microsoft übereinstimmend stellen. Nicht «Was ist am besten?», sondern wie wenig Komplexität die Aufgabe tatsächlich braucht.
 
-## MCP und A2A: Werkzeuge anbinden, Agenten verbinden
+## Multi-Agenten-Orchestrierung hat ihren Preis
 
-Zwei offene Protokolle zeichnen sich ab, und sie lösen unterschiedliche Probleme. MCP verbindet einen einzelnen Agenten mit Werkzeugen und Daten, also mit dem, was er zum Arbeiten braucht. A2A setzt eine Ebene höher an und lässt Agenten miteinander kommunizieren, was erst bei der Multi-Agenten-Orchestrierung relevant wird. Beide liegen inzwischen bei der Linux Foundation. Für eine Aufgabe, die ein Agent mit seinen Werkzeugen allein löst, reicht MCP. A2A kommt erst ins Spiel, wenn mehrere Agenten zusammenarbeiten sollen, und folgt damit demselben Prinzip wie der Rest: die Koordination erst dann, wenn die Aufgabe sie verlangt.
+Microsofts Architekturleitfaden beschreibt ein Spektrum: vom direkten Modellaufruf über einen einzelnen Agenten mit Werkzeugen bis zur Multi-Agenten-Orchestrierung. Jede Stufe erhöht den Koordinationsaufwand, die Latenz und die Kosten. Anthropic sagt dasselbe anders herum und weist darauf hin, dass agentische Systeme oft Latenz und Kosten gegen eine bessere Aufgabenleistung eintauschen. Mehrere Agenten zu koordinieren lohnt sich also erst, wenn eine einfachere Ebene die Anforderung nachweislich nicht zuverlässig erfüllt. Deshalb empfiehlt Microsoft, das niedrigste Mass an Komplexität zu wählen, das die Arbeit korrekt abschliesst.
 
 <!-- SEOAI:EXPANDEDCONTENT:END -->

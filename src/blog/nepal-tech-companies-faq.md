@@ -13,9 +13,7 @@ tags:
 featuredImage: "/assets/images/blog/nepal-tech-companies-faq.svg"
 readTime: 5
 translationKey: nepal-tech-companies-faq
-related:
-  - /blog/top-tech-companies-nepal-2026/
-  - /blog/how-to-check-a-nepali-it-company-before-you-hire-it/
+related: ["/blog/top-tech-companies-nepal-2026/", "/blog/how-to-check-a-nepali-it-company-before-you-hire-it/", "/blog/how-ai-growth-agents-automate-technical-seo-fixes-with-zunkiree-labs/"]
 ---
 
 Answers to the questions we hear most about Nepal's technology sector. For the companies themselves, see our [Top 50 IT & Software Companies in Nepal](/blog/top-tech-companies-nepal-2026/) directory, or browse it by [software development companies](/blog/top-software-development-companies-nepal-2026/), [tech startups](/blog/rising-tech-startups-nepal-2026/) and [AI companies](/blog/top-ai-companies-nepal-2026/).

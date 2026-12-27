@@ -18,9 +18,7 @@ featuredImage: "/assets/images/blog/what-is-a-gaas-company-how-to-spot-a-real-ag
 featuredImageAlt: "Abstract gradient background"
 readTime: 6
 ogType: article
-related:
-  - /blog/understanding-the-key-differences-between-gaas-and-saas/
-  - /blog/how-to-choose-a-gaas-provider-key-considerations-for-your-business/
+related: ["/blog/understanding-the-key-differences-between-gaas-and-saas/", "/blog/how-to-choose-a-gaas-provider-key-considerations-for-your-business/", "/blog/vercel-agent-desktop-computer-use-for-ai-agents-explained/"]
 ---
 
 **Short answer:** a GaaS (Agentic as a Service) company builds and operates autonomous AI agents and delivers them to customers as a managed service. Instead of selling software licences or user seats, it takes responsibility for the agents doing the work and is paid for completed outcomes. Zunkiree Labs describes itself as a GaaS company on this basis.

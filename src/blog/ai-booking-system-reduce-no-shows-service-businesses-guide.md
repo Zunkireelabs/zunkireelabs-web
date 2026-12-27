@@ -19,10 +19,7 @@ tags:
 readTime: 8
 featuredImage: "/assets/images/blog/ai-booking-system-reduce-no-shows-service-businesses-guide.svg"
 ogType: article
-related:
-  - /blog/ai-voice-agent-appointment-booking-what-it-is-and-when-it-fits/
-  - /blog/ai-chatbot-vs-ai-agent-customer-support-automation-for-business/
-  - /blog/revolutionizing-dental-practice-efficiency-the-impact-of-ai-on-scheduling/
+related: ["/blog/ai-voice-agent-appointment-booking-what-it-is-and-when-it-fits/", "/blog/ai-chatbot-vs-ai-agent-customer-support-automation-for-business/", "/blog/revolutionizing-dental-practice-efficiency-the-impact-of-ai-on-scheduling/", "/blog/how-much-does-an-ai-agent-cost-what-drives-the-price/"]
 ---
 
 <div class="container-custom py-12 md:py-20">

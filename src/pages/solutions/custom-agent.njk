@@ -25,3 +25,18 @@ faqs:
 {# Content for this page lives in src/_data/servicesDetails.json under custom-agent.pillarPage,
    rendered by src/_includes/layouts/service-pillar.njk. FAQ text stays here in front matter per
    CLAUDE.md's accordion-page rule. #}
+
+<!-- SEOAI:EXPANDEDCONTENT:START --><!-- SEOAI:FOCUS:custom AI agent development --><div class="container-custom px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+  <section class="space-y-3">
+    <h2 class="text-[28px] leading-[1.2] tracking-tight sm:text-[32px] text-warm-900">How the agent knows when to stop</h2>
+    <div class="text-[15px] leading-relaxed"><p class="text-[15px] leading-relaxed text-warm-500">Every action the agent takes carries a confidence level, and that number decides what happens next. In the invoice example, a read checked against your rules came back at 96% and was auto-approved, with the approver marked as reviewed. A lower-confidence case doesn't get forced through. It queues on the escalation path and routes to a person, with the reason attached so the reviewer isn't starting from scratch. That edge, the point where the agent proceeds on its own versus the point where it asks, is something you set. It's the difference between a tool that guesses and one you can hand real work to.</p></div>
+  </section>
+  <section class="space-y-3">
+    <h2 class="text-[28px] leading-[1.2] tracking-tight sm:text-[32px] text-warm-900">Build from scratch, or adapt one we've already shipped</h2>
+    <div class="text-[15px] leading-relaxed"><p class="text-[15px] leading-relaxed text-warm-500">There are two routes to an agent here. If the workflow is specific to how your business runs, we build a custom agent around it: one job, your rules, the tools that job needs and nothing else. If the job is a common one, we can start from an agent we've already built and adapt it to your rules instead of starting from zero. Either way the result is scoped the same, grounded in your own documents and systems rather than a generic model guess, and bounded by explicit rules about what it can do alone and what needs a person to sign off.</p></div>
+  </section>
+  <section class="space-y-3">
+    <h2 class="text-[28px] leading-[1.2] tracking-tight sm:text-[32px] text-warm-900">Why a narrow scope beats a do-everything assistant</h2>
+    <div class="text-[15px] leading-relaxed"><p class="text-[15px] leading-relaxed text-warm-500">A general agent that handles invoices, payroll, contracts, scheduling, pricing and support tickets has to be right about all of them at once. An agent that only reconciles invoices only has to be right about invoices. That's the whole idea. Plenty of custom AI agent development work still ships broad assistants that demo well and fall apart on real tasks. We pick a single workflow with a measurable outcome, give the agent a fixed set of tools, and log every action against the record it touched. Because the job has a clear definition of done, you can measure it against reality rather than against a demo.</p></div>
+  </section>
+</div><!-- SEOAI:EXPANDEDCONTENT:END -->
