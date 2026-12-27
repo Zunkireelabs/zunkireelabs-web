@@ -29,7 +29,7 @@ Here's the practical difference, in the order it tends to matter:
 2. **Workflows match how you actually operate.** Orca's automation is customised, not a fixed template you have to bend your process around.
 3. **It scales without a rebuild.** The platform grows with demand and extends to new use cases rather than forcing you to start over each time a new need appears.
 
-This sits on top of Zunkiree Labs' wider platform thinking, which it frames as Growth-as-a-Service. If the model is new to you, the [explainer on what GaaS is](https://zunkireelabs.com/resources/what-is-gaas/) sets out why a shared platform underneath several workflows beats maintaining a separate integration for every tool pairing. For teams weighing up an [AI CRM approach](https://zunkireelabs.com/products/ai-crm/) specifically, orchestration is the piece that turns a tidy database into a system that does work on its own.
+This sits on top of Zunkiree Labs' wider platform thinking, which it frames as Agentic-as-a-Service. If the model is new to you, the [explainer on what GaaS is](https://zunkireelabs.com/resources/what-is-gaas/) sets out why a shared platform underneath several workflows beats maintaining a separate integration for every tool pairing. For teams weighing up an [AI CRM approach](https://zunkireelabs.com/products/ai-crm/) specifically, orchestration is the piece that turns a tidy database into a system that does work on its own.
 
 ## What this looks like in production across four verticals
 

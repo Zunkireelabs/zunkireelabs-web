@@ -96,16 +96,16 @@ AI is now an everyday tool for roughly half of U.S. adults, mostly for finding i
 </div>
 <!-- SEOAI:EXPANDEDCONTENT:START -->
 
-## The Jobs Divide: Experts and the Public Don't Agree
+## How many people use AI every day?
 
-One of the sharpest splits in the data is over work. Among experts, 73% expect AI to have a positive impact on how people do their jobs, but only 23% of the public share that optimism. That is a roughly three-to-one gap between the people building and studying these systems and the people being asked to adopt them. The disagreement matters because it shapes how willingly workers take up tools that, by Pew's measure, about half of U.S. adults already use—often for the work tasks and information lookups that dominate real usage. When the public is far more cautious than the experts, enthusiasm at the top of an organization does not automatically translate into trust on the ground.
+Daily use is the number that tells you AI has stuck. Pew's February 2026 survey of 5,119 U.S. adults found about half say they use AI chatbots, and roughly one in four reach for one every day. The most common reason isn't anything exotic. It's looking things up. Pew calls the overall figure up substantially from summer 2024, though it flags that the question wording changed in 2026, so treat the trend as indicative rather than exact. Globally the everyday picture is thinner: Microsoft's telemetry-based estimate puts generative AI use at 18.8% of the world's 15-to-64-year-olds in Q2 2026.
 
-## A Global Gap in Who Actually Uses AI
+## The gap between rich and poorer countries
 
-The headline that about half of U.S. adults use AI chatbots can obscure how uneven adoption is worldwide. Microsoft's telemetry-based estimate puts global use among 15-to-64-year-olds at just 18.8% in Q2 2026, and the split within that figure is wide: 28.8% in the Global North against 16.2% in the Global South. Stanford's 2026 AI Index points to the same pattern from a different angle, finding that adoption correlates strongly with GDP per capita. In other words, generative AI's rapid spread—53% population adoption within three years, faster than the PC or the internet—is real but concentrated in wealthier regions, and a single national or product-level number can hide most of the world's experience.
+One headline number hides a split. Microsoft's 18.8% global estimate breaks down to 28.8% in the Global North and 16.2% in the Global South, a measure built from aggregated, anonymized telemetry adjusted for device market share, internet penetration and population. Stanford's 2026 AI Index points the same way. It reports that generative AI reached 53% population adoption within three years, faster than the PC or the internet, and that adoption correlates strongly with GDP per capita. Where incomes are higher, more people are already using these tools. Where they're lower, uptake lags.
 
-## Why Trust Is Lagging Behind Use
+## Why the headline figures don't line up
 
-Adoption is outrunning comfort. Even as usage climbs, about two-thirds of Americans say AI is advancing too quickly, and most people report being worried about the pace of change. That is the core tension in the data: use is growing faster than trust. For a large minority, AI has already become an everyday tool—mostly for looking things up and getting through work tasks—without becoming a technology people feel settled about. Reading the numbers responsibly means holding both facts at once, and remembering that Pew, Microsoft and Stanford each define and measure "use" differently, so their figures describe related but distinct things and should not be compared directly.
+You'll see "half of adults" and "under one in five" quoted side by side, and both can be right. Pew runs a survey of U.S. adults, Microsoft reads product use through its own telemetry, and Stanford reports population adoption in its AI Index. Each measures something different, so the numbers shouldn't be compared directly. There's also a split in how people feel about it. 73% of experts expect AI to have a positive impact on how people do their jobs, against just 23% of the public, and about two-thirds of Americans say AI is advancing too quickly. Use is growing faster than trust.
 
 <!-- SEOAI:EXPANDEDCONTENT:END -->

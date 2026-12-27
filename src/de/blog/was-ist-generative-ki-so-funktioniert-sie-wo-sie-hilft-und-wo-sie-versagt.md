@@ -68,16 +68,22 @@ related:
 </div>
 <!-- SEOAI:EXPANDEDCONTENT:START -->
 
-## Grenzen generativer KI
+## Warum flüssige Antworten nicht automatisch stimmen
 
-Generative KI formuliert flüssig – und das ist nicht dasselbe wie korrekt. Weil sie neue Inhalte aus Mustern erzeugt, die sie in ihren Trainingsdaten gelernt hat, kann sie selbstsichere Fehler produzieren: Antworten, die überzeugend klingen, aber sachlich falsch sind. Für Organisationen ist das der entscheidende Unterschied zwischen einem beeindruckenden Entwurf und einem belastbaren Ergebnis. Die Modelle sagen bei Sprache lediglich das nächste Token in einer Sequenz vorher; sie prüfen ihre Aussagen nicht gegen eine Quelle der Wahrheit, sofern die Anwendung das nicht selbst vorsieht. Deshalb bleibt eine menschliche Prüfung – beim Redigieren, beim Programmieren oder im Kundensupport – ein fester Bestandteil jeder ernst zu nehmenden Nutzung.
+Ein Sprachmodell sagt das nächste Token in einer Sequenz voraus. Es baut auf Mustern auf, die es in seinen Trainingsdaten gelernt hat, und formuliert deshalb flüssig. Flüssig ist aber nicht dasselbe wie korrekt. Das Modell kann selbstsichere Fehler produzieren, also Aussagen, die überzeugend klingen und trotzdem falsch sind.
 
-## Risiken verringern durch Verankerung und menschliche Kontrolle
+Das Risiko lässt sich senken, nicht wegzaubern. Wenn Sie die Antworten auf Ihre eigenen Dokumente stützen, etwa über Retrieval-Augmented Generation, und Menschen in die Prüfung einbinden, wird die Ausgabe verlässlicher. Beseitigt ist das Problem damit nicht. Entwürfe, Zusammenfassungen und Code-Vorschläge gehören weiterhin durch eine menschliche Prüfung, bevor sie verwendet werden.
 
-Zwei Hebel senken das Risiko spürbar, ohne es zu beseitigen. Der erste ist die Verankerung (Grounding): Die Anwendung ruft relevante, freigegebene Dokumente ab und übergibt sie dem Modell – der Ansatz, den wir als Retrieval-Augmented Generation (RAG) beschrieben haben. So stützt sich ein Assistent auf Ihre eigenen Inhalte statt allein auf das, was im Vortraining gelernt wurde. Der zweite Hebel sind Menschen im Prozess: Entwürfe, Code-Vorschläge und Support-Antworten werden von Fachleuten geprüft, bevor sie wirksam werden. Beide Maßnahmen zusammen verringern die Wahrscheinlichkeit selbstsicherer Fehler, aber keine von ihnen macht eine abschließende Kontrolle überflüssig.
+## Governance aufsetzen, bevor sich die Nutzung ausbreitet
 
-## Governance frühzeitig aufsetzen
+Das Generative-AI-Profil des NIST (Juli 2024) ordnet die Risiken ein und zitiert dafür die Definition aus der US-amerikanischen Executive Order. Wer generative KI im Unternehmen einsetzt, sollte diese Risiken früh adressieren.
 
-Ein Kernpunkt dieses Leitfadens lautet: Governance sollte eingerichtet werden, bevor sich die Nutzung ausbreitet, nicht danach. Sobald generative KI in Entwürfen, Zusammenfassungen, der Beantwortung eigener Inhalte und in Workflows gleichzeitig zum Einsatz kommt, wird es schwierig, nachträglich Leitplanken einzuziehen. Das Generative-AI-Profil des NIST (Juli 2024) bietet dafür einen anerkannten Bezugsrahmen, um Risiken zu benennen und den verantwortungsvollen Einsatz zu strukturieren. Wer die Verankerung auf freigegebene Dokumente, die menschliche Prüfung und klare Regeln von Anfang an mitdenkt, kann die breiten Einsatzmöglichkeiten nutzen, ohne die Kontrolle über Qualität und Risiko zu verlieren.
+Der entscheidende Punkt bei der Reihenfolge: Governance gehört eingerichtet, bevor die Nutzung sich im Haus verbreitet, nicht danach. Später nachzusteuern ist deutlich schwerer, wenn Teams bereits eigene Tools und Prompts verwenden. Legen Sie fest, welche Daten ins Modell dürfen, wer Ausgaben prüft und wo ein verankerter Assistent aus freigegebenen Dokumenten antwortet.
+
+## Wo generative KI im maschinellen Lernen steht
+
+Generative KI ist eine Teilmenge des Deep Learning. Für Sprache baut sie auf der Transformer-Architektur auf, und die Kernaufgabe im Vortraining besteht darin, aus sehr großen Datenmengen das nächste Token vorherzusagen. Danach lässt sich ein Modell für einen Zweck anpassen, zum Beispiel durch Fine-Tuning.
+
+Wer die Einordnung braucht, findet die Grundlagen in den Beiträgen Was ist maschinelles Lernen? und Was ist Deep Learning?. Im alltäglichen Sprachgebrauch sind mit generativer KI meist große Sprachmodelle und Bildgeneratoren gemeint, die nach der Definition des NIST die Struktur und Eigenschaften der Eingabedaten nachbilden, um neue synthetische Inhalte wie Text, Bilder, Audio, Video und Code zu erzeugen.
 
 <!-- SEOAI:EXPANDEDCONTENT:END -->

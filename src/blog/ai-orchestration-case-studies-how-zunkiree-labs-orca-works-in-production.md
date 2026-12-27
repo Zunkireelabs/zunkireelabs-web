@@ -1,7 +1,8 @@
 ---
 templateEngineOverride: "njk, md"
 title: "AI Orchestration Case Studies: How Zunkiree Labs' Orca Works in Production"
-description: "Real AI orchestration case studies from Zunkiree Labs, covering how Orca connects CRM, email and marketing tools across education, healthcare, real estate and agency operations."
+seoTitle: "Orca AI Orchestration Case Studies | Real Examples" # SEOAI:TITLE
+description: "Real Orca AI orchestration case studies from Zunkiree Labs. Learn how the platform eliminates manual coordination and connects CRM, email and marketing tools." # SEOAI:METADESCRIPTION
 date: "2026-12-10"
 featuredImage: "/assets/images/blog/ai-orchestration-case-studies-how-zunkiree-labs-orca-works-in-production.svg"
 featuredImageAlt: "Abstract gradient background"

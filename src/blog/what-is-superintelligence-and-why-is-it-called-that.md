@@ -103,16 +103,16 @@ To see how this fits into the wider picture, read our overview of [AI trends and
 </div>
 <!-- SEOAI:EXPANDEDCONTENT:START -->
 
-## Why Superintelligence Matters to Businesses
+## The safety debate: control and alignment
 
-No system is generally agreed to have reached superintelligence, so for most organisations the practical question is not when a machine will exceed human ability across the board. It is how to use increasingly capable AI in ways they can monitor and control. The useful takeaway from the superintelligence debate is a discipline of oversight: adopting systems whose behaviour you can observe, check and correct rather than treating any model as an authority beyond question. That mindset applies today, long before any hypothetical "beyond human" intellect exists, because the AI businesses already rely on is becoming steadily more capable.
+Most of the argument about superintelligence isn't about whether it would be clever. It's about whether we could keep it doing what we want. The two words that come up again and again are control and alignment: control meaning we can still steer or stop the system, alignment meaning its goals actually match ours. There's also a quieter worry in the field about whether those safety concerns get heard at all when the pressure is to ship more capable systems faster. I. J. Good's 1965 point sharpens this. If a machine can design even better machines, you get what he called an intelligence explosion, and the window to supervise it could close quickly. None of this has happened. It's why the discussion stays focused on handling increasingly capable AI responsibly rather than on any system that exists now.
 
-## The Safety Debate: Control, Alignment and Being Heard
+## Has artificial superintelligence arrived yet?
 
-The conversation around superintelligence is mostly about safety rather than raw capability. Three themes recur: control, meaning the ability to direct and if necessary stop a system; alignment, meaning whether a system's behaviour matches what people actually want; and whether safety concerns are heard in the first place. These are the same questions Nick Bostrom raised in his 2014 book Superintelligence: Paths, Dangers, Strategies, which framed the paths, dangers and strategies around an intellect that greatly exceeds human cognitive performance. Even for today's narrow and increasingly general AI, keeping control and alignment in view is what turns the abstract debate into practical guidance.
+No. Superintelligence, sometimes written artificial superintelligence, is still hypothetical. No system is generally agreed to have reached it, and there's no agreed finish line that would tell you it had. Part of the problem is measurement: there's no universally accepted test even for AGI, the human-level step that would come first, so the bar for something clearly beyond human ability is harder still. Today's AI is narrow. It does specific things well, and it already beats people at particular tasks like chess, but that's a long way from being better than the best humans at nearly everything that matters.
 
-## Is There a Finish Line? Measuring AGI and Superintelligence
+## What this means for businesses using AI now
 
-Part of what makes these terms slippery is that neither has an agreed way to measure it. There is no universally accepted test for AGI, the point at which a system reaches roughly human-level general ability, and there is no agreed finish line for superintelligence, the point at which general ability clearly exceeds the human range. This is why no system is generally agreed to have crossed either threshold. For businesses, the absence of a clear finish line is a reason to judge AI by what it can reliably do for you and how well you can monitor it, rather than by labels that even researchers, AI companies and policymakers still use loosely.
+Because superintelligence is a future question, the practical one for a business is more grounded: how do you put genuinely capable AI to work in ways you can monitor and control? That's the frame Zunkiree Labs builds around. The engineering team works on AI systems, RAG pipelines and enterprise software where you can see what the system is doing and keep a hand on it, rather than handing over decisions you can't check. The same ideas that run through the safety debate, keeping oversight and keeping goals aligned, are just good practice when you deploy AI into real operations today.
 
 <!-- SEOAI:EXPANDEDCONTENT:END -->

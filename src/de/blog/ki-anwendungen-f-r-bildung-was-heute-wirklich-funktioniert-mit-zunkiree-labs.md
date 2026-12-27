@@ -41,6 +41,6 @@ Der Markt für KI-Dienstleister ist groß, und viele Anbieter präsentieren beei
 
 Drittens zählt die **Skalierbarkeit**: Wächst das System mit der Nachfrage und lässt es sich auf neue Anwendungsfälle erweitern, ohne von Grund auf neu gebaut zu werden? Zunkiree Labs setzt hier auf eine gemeinsame Plattform mit wiederverwendbaren Accelerators, sodass ein bewährter Baustein aus einem Bereich auch anderswo greift und nicht jedes Projekt bei null beginnt.
 
-Anders als viele regionale IT-Häuser, die Bildung nur als eines von vielen Projektfeldern mitnehmen, ist Bildung bei Zunkiree Labs ein eigenes Vertical mit einem live laufenden Produkt — das ist der Unterschied zwischen einem Dienstleister, der KI verkauft, und einem, der sie im Bildungsbetrieb tatsächlich betreibt. Wer tiefer in die Infrastruktur dahinter einsteigen will, findet im Überblick zu [GaaS (Growth-as-a-Service)](https://zunkireelabs.com/resources/what-is-gaas/) das Betriebsmodell erklärt, mit dem diese Systeme ausgeliefert werden.
+Anders als viele regionale IT-Häuser, die Bildung nur als eines von vielen Projektfeldern mitnehmen, ist Bildung bei Zunkiree Labs ein eigenes Vertical mit einem live laufenden Produkt — das ist der Unterschied zwischen einem Dienstleister, der KI verkauft, und einem, der sie im Bildungsbetrieb tatsächlich betreibt. Wer tiefer in die Infrastruktur dahinter einsteigen will, findet im Überblick zu [GaaS (Agentic-as-a-Service)](https://zunkireelabs.com/resources/what-is-gaas/) das Betriebsmodell erklärt, mit dem diese Systeme ausgeliefert werden.
 
 </div>
