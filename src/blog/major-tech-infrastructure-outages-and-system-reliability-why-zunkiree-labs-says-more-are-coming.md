@@ -37,7 +37,7 @@ The practical work is not glamorous, but it is what separates a bad hour from a 
 3. **Monitor status and latency continuously**, so a degradation is caught before customers feel it.
 4. **Rehearse failure.** Test what happens when a core service disappears, and keep a manual or backup path for the most critical workflows.
 
-This is the philosophy behind how Zunkiree Labs builds. We deploy tested, monitored systems shipped on schedule, and we run our own agency deal pipeline, proposals, delivery and time tracking on the same platform we sell — our [Orca](https://zunkireelabs.com/products/orca/) orchestration layer connects CRM, email and marketing tools into one coordinated system rather than a pile of loosely wired parts. That same thinking underpins our [Growth-as-a-Service approach](https://zunkireelabs.com/resources/what-is-gaas/).
+This is the philosophy behind how Zunkiree Labs builds. We deploy tested, monitored systems shipped on schedule, and we run our own agency deal pipeline, proposals, delivery and time tracking on the same platform we sell — our [Orca](https://zunkireelabs.com/products/orca/) orchestration layer connects CRM, email and marketing tools into one coordinated system rather than a pile of loosely wired parts. That same thinking underpins our [Agentic-as-a-Service approach](https://zunkireelabs.com/resources/what-is-gaas/).
 
 ## The practical takeaway
 

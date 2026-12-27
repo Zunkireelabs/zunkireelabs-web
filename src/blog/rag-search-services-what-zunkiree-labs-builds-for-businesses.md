@@ -36,7 +36,7 @@ Most businesses end up combining them. Zunkiree Labs weighs these trade-offs in 
 
 RAG search is not a standalone gadget at Zunkiree Labs. It sits inside a shared platform alongside AI agents and automation, so retrieval feeds into workflows rather than ending at an answer box. Orca, the orchestration product, connects a CRM, email and marketing tools into one coordinated layer with automation workflows tailored to how a business actually runs, acting across systems instead of one at a time. You can see how that fits together on the [Orca product page](https://zunkireelabs.com/products/orca/). When search can read your data and automation can act on it, a found answer can also trigger the next step.
 
-The delivery model behind all of this is GaaS, growth as a service, where tested and monitored systems ship on a schedule rather than being handed over as a half-finished pilot. If the term is new to you, the [what is GaaS explainer](https://zunkireelabs.com/resources/what-is-gaas/) sets it out. Zunkiree Labs runs its own deal pipeline, proposals, delivery and time tracking on the same infrastructure it sells, with pre-built applications already running in education, agencies, healthcare and real estate.
+The delivery model behind all of this is GaaS, agentic as a service, where tested and monitored systems ship on a schedule rather than being handed over as a half-finished pilot. If the term is new to you, the [what is GaaS explainer](https://zunkireelabs.com/resources/what-is-gaas/) sets it out. Zunkiree Labs runs its own deal pipeline, proposals, delivery and time tracking on the same infrastructure it sells, with pre-built applications already running in education, agencies, healthcare and real estate.
 
 ## Getting RAG search right in production
 
