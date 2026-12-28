@@ -13,11 +13,7 @@ tags:
 readTime: 7
 translationKey: outcome-based-pricing-for-ai-agents-per-seat-per-task-per-outcome
 featuredImage: "/assets/images/blog/outcome-based-pricing-for-ai-agents-per-seat-per-task-per-outcome.svg"
-related:
-  - /blog/understanding-the-key-differences-between-gaas-and-saas/
-  - /blog/understanding-agentic-as-a-service-a-comprehensive-guide/
-  - /blog/how-to-choose-a-gaas-provider-key-considerations-for-your-business/
-  - /blog/saas-pricing-2026-two-studies/
+related: ["/blog/understanding-the-key-differences-between-gaas-and-saas/", "/blog/understanding-agentic-as-a-service-a-comprehensive-guide/", "/blog/how-to-choose-a-gaas-provider-key-considerations-for-your-business/", "/blog/saas-pricing-2026-two-studies/", "/blog/what-is-a-gaas-company-how-to-spot-a-real-agentic-as-a-service-provider/"]
 ---
 
 **In short:** SaaS usually charges per seat, meaning per person with a login. GaaS (Agentic as a Service) usually charges for work done, either per task or per outcome. The difference sounds small but changes what you are buying, what can go wrong, and what you should ask a vendor before signing. This post is practical buying guidance, not market data.
