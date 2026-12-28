@@ -94,3 +94,18 @@ To map the field properly, the overview of [IT companies in Nepal](https://zunki
 Across all of them, the consistent lesson is that the best tech service is the one already running in production for a business like yours — which is exactly the standard Zunkiree Labs builds to.
 
 </div>
+<!-- SEOAI:EXPANDEDCONTENT:START -->
+
+## The platform behind the agents
+
+The AI agents, RAG search and voice agents don't stand on their own. They sit on a named platform. Zunkiree Search is the retrieval layer that answers questions against a business's own documents. The AI CRM is multi-tenant, so one deployment can serve separate client accounts without mixing their data. Orca handles orchestration, the part that decides which agent or tool runs and in what order. GaaS, short for Agentic as a Service, packages all of this so a business can run production agents without building the infrastructure itself. Each piece is already proven in production rather than shipped as a pilot.
+
+## Industries these systems are built for
+
+Zunkiree Labs builds for four groups of customers, and each shows up with a familiar problem. Education consultancies and study-abroad recruiters lose leads when replies come too slowly, and they lose track of partner colleges when status lives scattered across email and spreadsheets. Agencies stall when their tools don't talk to each other. Healthcare providers, from hospitals to aged care and community care, spend staff hours on manual, repetitive triage. Commercial real estate sponsor firms carry the high operational cost of traditional automation. The work is applied AI aimed at those specific operational problems, not a generic product dropped into every sector.
+
+## A Kathmandu company that ships worldwide
+
+Zunkiree Labs is an AI development company based in Kathmandu, founded in 2018 and headquartered in Sanepa, Lalitpur. It's a small team, and the work goes out to businesses worldwide rather than staying local. That combination, a Nepal base building AI agents, RAG search, voice agents and CRM automation for clients abroad, is where it fits among the country's leading technology companies. The point it keeps returning to is production: tested, monitored systems deployed on schedule and scaled to any use case without a rebuild from scratch.
+
+<!-- SEOAI:EXPANDEDCONTENT:END -->

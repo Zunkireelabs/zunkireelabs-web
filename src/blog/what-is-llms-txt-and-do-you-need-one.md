@@ -17,10 +17,7 @@ tags:
 readTime: 6
 featuredImage: "/assets/images/blog/what-is-llms-txt-and-do-you-need-one.svg"
 ogType: article
-related:
-  - /blog/what-is-generative-engine-optimization-geo-vs-aeo-vs-seo/
-  - /blog/ai-crawlers-and-robots-txt-gptbot-oai-searchbot-claudebot-perplexitybot/
-  - /blog/what-is-ai-native-search/
+related: ["/blog/what-is-generative-engine-optimization-geo-vs-aeo-vs-seo/", "/blog/ai-crawlers-and-robots-txt-gptbot-oai-searchbot-claudebot-perplexitybot/", "/blog/what-is-ai-native-search/", "/blog/how-to-measure-ai-search-visibility-a-simple-monthly-method/"]
 ---
 
 <div class="container-custom py-12 md:py-20">

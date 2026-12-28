@@ -106,3 +106,19 @@ To see how everyday AI use is spreading, read [what the usage data actually show
 - C. Holland, J. Levis, R. Nuggehalli, B. Santilli and J. Winters, [UPS Optimizes Delivery Routes](https://doi.org/10.1287/inte.2016.0875), *Interfaces* 47(1), 8-23, 2017
 
 </div>
+<!-- SEOAI:EXPANDEDCONTENT:START -->
+
+## How the Two Systems Compare
+
+Project Green Light and ORION both turn real-time data into transport savings, but they work at opposite ends of the problem: one retimes city traffic signals, the other plans delivery routes for a fleet. Both sets of figures come from the organisations that built the tools, both carry documented caveats, and in both a person still makes the final call.
+
+| dimension | ups_orion | project_green_light |
+| --- | --- | --- |
+| What it optimizes | Delivery routes for each driver | Traffic-signal timing at city intersections |
+| Data in | Delivery-stop records; a route planned for each of about 55,000 US drivers | Aggregated, anonymous Google Maps driving trends; vehicles act as mobile sensors |
+| Reported result | $320 million cumulative savings by December 2015 against $295 million development cost | Up to 30% fewer stops and up to 10% lower intersection emissions |
+| Scale cited | About 55,000 US drivers | 18 cities, including 114 intersections in Boston (May 2025) |
+| Who decides | Some drivers still beat the algorithm's route | City engineers apply or reject each recommendation |
+| Documented caveat | Tests mostly at simpler intersections, outdated baseline plans, little focus on buses, bikes and pedestrians | Numbers estimated from early data and a single-vehicle emissions model |
+
+<!-- SEOAI:EXPANDEDCONTENT:END -->
