@@ -1,9 +1,9 @@
 ---
 title: "November 2026 Core Update vs the Search Console Bug"
-seoTitle: "November 2026 Core Update: How to Read a Traffic Drop"
+seoTitle: "Google November 2026 Core Update: Status & Traffic" # SEOAI:TITLE
 shortLabel: "Core Update Traffic Drop"
 translationKey: "google-november-2026-core-update-and-search-console-bug-how-to-read-a-traffic-drop"
-description: "Google's November 2026 core update started on 10 November while a Search Console logging bug ran 9-11 November. How to tell a real ranking loss from a reporting dip."
+description: "Google's November 2026 core update started November 10. A Search Console logging bug ran 9-11 November. Learn to tell real ranking loss from reporting." # SEOAI:METADESCRIPTION
 date: 2026-11-20
 lastUpdated: 2026-11-20
 category: Insights

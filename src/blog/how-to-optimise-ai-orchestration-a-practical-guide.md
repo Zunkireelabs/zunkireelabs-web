@@ -1,7 +1,8 @@
 ---
 templateEngineOverride: "njk, md"
 title: "How to Optimise AI Orchestration: A Practical Guide"
-description: "Zunkiree Labs explains how to optimise AI orchestration: connect your tools, reduce handoffs, monitor latency, and scale workflows without rebuilding from scratch."
+seoTitle: "How to Improve AI Orchestration: A Practical Guide" # SEOAI:TITLE
+description: "Improve AI orchestration by connecting your tools, reducing handoffs, monitoring performance, and scaling workflows. Practical guide from Zunkiree Labs." # SEOAI:METADESCRIPTION
 date: "2026-12-20"
 featuredImage: "/assets/images/blog/how-to-optimise-ai-orchestration-a-practical-guide.svg"
 featuredImageAlt: "Abstract gradient background"

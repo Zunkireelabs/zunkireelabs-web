@@ -5,6 +5,7 @@ description: "Autonome KI-Agenten erklärt: Wie sie arbeiten, wo sie sich von ei
 date: "2026-11-26"
 featuredImage: "/assets/images/blog/autonome-ki-agenten-was-sie-sind-und-wie-zunkiree-labs-sie-baut.svg"
 featuredImageAlt: "Abstrakter Farbverlauf als Hintergrund"
+related: ["/de/blog/enterprise-ki-anthropic-openai-google-wer-fuehrt-und-warum-die-zahlen-abweichen/"]
 ---
 
 <div class="container-custom py-12 md:py-20">

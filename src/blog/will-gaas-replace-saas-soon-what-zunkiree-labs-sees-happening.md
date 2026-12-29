@@ -1,7 +1,8 @@
 ---
 templateEngineOverride: "njk, md"
 title: "Will GaaS Replace SaaS Soon? What Zunkiree Labs Sees Happening"
-description: "GaaS (agentic-as-a-service) is reshaping how software gets bought and used. Zunkiree Labs explains whether it replaces SaaS, what changes, and what to do now."
+seoTitle: "GaaS vs SaaS: Zunkiree Labs Explains" # SEOAI:TITLE
+description: "Compare GaaS and SaaS models. Discover how agentic-as-a-service is changing software. Learn whether GaaS replaces SaaS and what it means for your business." # SEOAI:METADESCRIPTION
 date: "2026-12-10"
 featuredImage: "/assets/images/blog/will-gaas-replace-saas-soon-what-zunkiree-labs-sees-happening.svg"
 featuredImageAlt: "Abstract gradient background"

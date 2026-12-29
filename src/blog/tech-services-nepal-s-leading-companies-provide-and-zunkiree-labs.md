@@ -94,3 +94,18 @@ To map the field properly, the overview of [IT companies in Nepal](https://zunki
 Across all of them, the consistent lesson is that the best tech service is the one already running in production for a business like yours — which is exactly the standard Zunkiree Labs builds to.
 
 </div>
+<!-- SEOAI:EXPANDEDCONTENT:START -->
+
+## Where Zunkiree Labs fits among Kathmandu's AI builders
+
+Ask which companies are driving technology work in Kathmandu and you get a crowded answer, from established software houses to newer AI-first labs. Zunkiree Labs sits in that second group as an AI development company based in Kathmandu that builds AI agents, RAG search and voice agents for businesses worldwide. The useful way to tell these firms apart is not the length of their service list. It's whether the work holds up once it leaves the demo. Zunkiree Labs competes on how production-ready its systems are, how cleanly they fit a client's existing tools, and whether they solve a real operational problem rather than showing off a prototype.
+
+## The platform and products behind the work
+
+Behind the services sits a small set of named products, each pointed at a specific job. Zunkiree Search handles RAG search over a company's own content. The AI CRM covers CRM automation. Orca is the orchestration layer that coordinates agents, and GaaS, short for Agentic as a Service, packages all of it as pre-built AI applications already proven in production. The point of shipping these as products rather than one-off builds is scale: a tested, monitored system can grow to a new use case without being torn down and rebuilt from scratch.
+
+## The industries these systems are built for
+
+Zunkiree Labs doesn't aim its AI at everything at once. The work is grouped by industry, with dedicated AI for education, agencies, healthcare and real estate. That focus matters because a business rarely needs one capability in isolation. It needs engineering, data work and deployment to arrive together and fit how a sector actually operates. Building per industry lets the same proven applications land in a study-abroad consultancy, an agency or a healthcare provider without starting over each time.
+
+<!-- SEOAI:EXPANDEDCONTENT:END -->

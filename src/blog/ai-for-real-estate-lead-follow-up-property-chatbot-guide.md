@@ -115,20 +115,14 @@ To explore this for your business, see our [AI customer experience](/solutions/a
 
 ## What to Keep With a Person
 
-Automation earns its place on the repetitive front end of an enquiry, not on the judgment calls. Keep negotiation, pricing advice and any personal or complex decision with an agent. These are the moments where a buyer or seller is weighing real money and real emotion, and where a human reading the situation matters more than a fast reply. The assistant's job is to hand the agent a warm, documented lead so that when the person does step in, they are picking up a conversation that already has context rather than starting cold.
+Automation handles the first reply and the routine questions, but parts of a deal still need an agent. Negotiation, pricing advice and personal or complex decisions should stay with a person. The assistant's job is to hand over a warm, documented lead, not to close it. Keep qualification short and conversational too. A long form loses more leads than it qualifies, so ask a few questions and let the agent take the rest.
 
-There is also a category of enquiry where speed is not the point. Relocation and downsizing enquiries reward patient, consistent answers more than raw speed. People making those moves are often working through a longer, more considered decision, so the value is in answering reliably over time rather than racing to be first. Design the handover so these conversations reach a person who can give them the attention they need.
+## What to Measure Before and After Launch
 
-## Keep Qualification Short and Conversational
+Pick a few numbers and compare them against the period before you switched the assistant on. Response time is the obvious one: how long a lead waits for a first useful reply. Then enquiry-to-viewing rate and viewing-to-offer rate, which show whether faster replies turn into real appointments and offers. On the question of what return to expect, we give no sourced figure. Work it out from your own data. Take your last 50 enquiries, note how long each waited for a first reply, and how many of those people ever viewed a property.
 
-Qualification is one of the four jobs that suits automation, but only if it stays light. Keep it short and conversational: a few questions that help route and prioritise the lead, asked in the flow of the exchange rather than as a wall of fields. A long form loses more leads than it qualifies. The enquirer who just sent the same message to several agencies will not stop to complete a lengthy questionnaire, and every extra step is another chance for them to drop out.
+## Enquiries That Reward Patience
 
-The aim is to ask enough to turn a raw enquiry into a useful one — the kind of detail that lets an agent walk into a viewing offer already knowing what the person is looking for — without turning the first contact into an interrogation. Acknowledge instantly, answer the routine questions, ask a few qualifying ones, then offer a viewing time.
-
-## What to Measure After Launch
-
-Because this guide makes no sourced claim about how much a delay costs, the honest approach is to measure against your own baseline. Before you launch, capture the current picture: look at how long your last 50 enquiries waited for a first reply, and how many of those people ever viewed a property. That gives you a before figure to judge the change against rather than a borrowed statistic.
-
-After launch, track three numbers against the period before you switched the assistant on: response time, enquiry-to-viewing rate and viewing-to-offer rate. Response time shows whether the first reply is actually closing the gap between when a lead arrives and when an agent is free. The two conversion rates show whether faster, documented first contact is translating into viewings and offers, or only into quicker acknowledgements. Test the whole approach against your own enquiry data rather than taking any claim on trust.
+Not every lead is racing to decide this week. Relocation and downsizing enquiries reward patient, consistent answers more than raw speed. Someone planning a move months out wants the same reliable reply each time they check in, including at night and at weekends when an agent cannot. An assistant that keeps answering the same routine questions, is it still available, what are the fees, can I view on Saturday, holds that slower conversation open until the person is ready for an agent to step in.
 
 <!-- SEOAI:EXPANDEDCONTENT:END -->
