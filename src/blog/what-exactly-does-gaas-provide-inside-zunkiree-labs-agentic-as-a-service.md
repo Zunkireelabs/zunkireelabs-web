@@ -1,7 +1,8 @@
 ---
 templateEngineOverride: "njk, md"
 title: "What Exactly Does GaaS Provide? Inside Zunkiree Labs' Agentic-as-a-Service"
-description: "GaaS, or Agentic-as-a-Service, delivers completed work rather than software you operate. Here is what Zunkiree Labs' GaaS platform actually provides, component by component."
+seoTitle: "What GaaS Provides: Agentic-as-a-Service Explained" # SEOAI:TITLE
+description: "GaaS delivers completed work through autonomous AI agents, not software you operate. Learn how Agentic-as-a-Service works and what it actually provides." # SEOAI:METADESCRIPTION
 date: "2026-11-26"
 featuredImage: "/assets/images/blog/what-exactly-does-gaas-provide-inside-zunkiree-labs-agentic-as-a-service.svg"
 featuredImageAlt: "Abstract gradient background"

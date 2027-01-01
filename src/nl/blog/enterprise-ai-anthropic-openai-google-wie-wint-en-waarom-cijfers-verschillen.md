@@ -10,10 +10,7 @@ pillar: "it-market"
 readTime: 8
 featuredImage: "/assets/images/blog/enterprise-ai-anthropic-openai-google-wie-wint-en-waarom-cijfers-verschillen.svg"
 featuredImageAlt: "Abstracte kleurverloop als achtergrond"
-related:
-  - /nl/blog/gemini-4-argon-zo-leest-u-de-release-van-een-frontiermodel/
-  - /nl/blog/waarom-ai-agents-hun-eigen-infrastructuur-krijgen/
-  - /nl/blog/ai-codeeragents-wat-de-copilot-herziening-van-microsoft-betekent/
+related: ["/nl/blog/gemini-4-argon-zo-leest-u-de-release-van-een-frontiermodel/", "/nl/blog/waarom-ai-agents-hun-eigen-infrastructuur-krijgen/", "/nl/blog/ai-codeeragents-wat-de-copilot-herziening-van-microsoft-betekent/", "/nl/blog/wat-is-machine-learning-hoe-het-werkt-en-waar-het-wordt-gebruikt/"]
 ---
 
 <div class="container-custom py-12 md:py-20">
