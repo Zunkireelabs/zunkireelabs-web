@@ -125,3 +125,18 @@ To talk through your own situation, see our [AI for Real Estate page](/industrie
 - Zunkiree Labs, [AI for Real Estate](/industries/real-estate/)
 
 </div>
+<!-- SEOAI:EXPANDEDCONTENT:START -->
+
+## Sharing at the Property Level with Private Investors
+
+Not every investor needs the same view. A prospect looking at the deal should see the overview materials and little else. Once someone commits, open the full diligence to them. Advisers can be limited to the legal and financial folders they actually work in. Give each person an individual account rather than a shared login, so a permission maps to one real name. For the most sensitive files, apply download and print controls, and watermark the pages with the viewer's name and date. The Property folder is usually where this matters most: description, photos, surveys, environmental and condition reports that you share with committed investors but not with a casual prospect.
+
+## A Checklist Before You Open the Room
+
+Work through a few things before the first invite goes out. Build structured folders that match how investors review a deal, so people find what they expect where they expect it. Turn on audit logging so you can see who accessed which document and when from day one. Set up individual accounts and turn on two-factor authentication for every user. Keep one current version of each document, with history, and have counsel review anything sensitive before it goes in. Where it fits, add watermarks and download limits to the files you most want to protect. Get these right first and you spend the live deal answering questions, not fixing access.
+
+## Closing the Room and Keeping the Record
+
+A deal doesn't end cleanly for the data room. When someone is no longer involved, remove their access promptly, and use instant revocation for the cases that can't wait. Don't let files leave through side channels: replace documents in place and keep prior versions in history rather than emailing separate copies that bypass the room. That history is what lets you answer "what was I shown?" months later. The audit trail is your evidence of what was disclosed and when, and it's worth as much after the room closes as it was while the deal was open.
+
+<!-- SEOAI:EXPANDEDCONTENT:END -->

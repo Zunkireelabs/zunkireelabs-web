@@ -40,3 +40,18 @@ lastUpdated: "2026-10-02"
 <ul><li><a href="https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/" rel="noopener">OPC: PIPEDA fair information principles</a> (last modified 29 May 2025)</li><li><a href="https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/02_05_d_15/" rel="noopener">OPC: Summary of privacy laws in Canada</a></li><li><a href="https://www.priv.gc.ca/en/privacy-topics/airports-and-borders/gl_dab_090127/" rel="noopener">OPC: Guidelines for processing personal data across borders</a> (27 January 2009)</li></ul>
 
 </div>
+<!-- SEOAI:EXPANDEDCONTENT:START -->
+
+## Data residency and data sovereignty under PIPEDA
+
+The OPC's cross-border guidance doesn't ban sending data outside Canada. It treats it as a transfer you stay accountable for. The regulator says an organization is responsible for personal information in its possession or custody, including information that has been transferred to a third party for processing, and that it must use contractual means to provide a comparable level of protection while the information is being processed. It must also tell people their information may be sent to another jurisdiction and that, while there, it may be accessed by the courts, law enforcement and national security authorities. So data sovereignty for an AI system comes down to two things you can actually check: where the data physically sits, and whether the contract holds up against the laws of that country. The OPC is blunt on the second point. No contract can override the criminal, national security or any other laws of the country to which the information has been transferred.
+
+## What this means for a voice AI agent
+
+A voice AI agent that answers calls or handles bookings collects personal information in the course of commercial activity, so PIPEDA's ground rules apply to it the same way they apply to any other system. Zunkiree Labs builds Voice AI Agents, and the three principles that most directly shape an infrastructure choice, accountability, safeguards, and limiting use, disclosure and retention, are the ones to press on. Ask where the call data is stored, processed and backed up, and whether that can be restricted. Ask which sub-processors touch it and where they sit, and how your data is kept separate from other customers' data. Those answers decide whether an AI receptionist meets the standard PIPEDA sets, not the label on the product.
+
+## Using a provider does not move the responsibility
+
+Accountability is the first of the OPC's ten fair information principles, and the cross-border guidance makes its weight clear. An organization is responsible for personal information in its possession or custody, including information that has been transferred to a third party for processing. Picking a hosting provider or a sub-processor doesn't hand that responsibility to them. You carry it, which is why the contract matters. The OPC expects contractual means that provide a comparable level of protection while the information is being processed by a third party, and it expects you to tell people their data may cross a border. Treat a provider's answers to the storage, sub-processor and separation questions as part of meeting accountability, not a side detail.
+
+<!-- SEOAI:EXPANDEDCONTENT:END -->

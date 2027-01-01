@@ -16,11 +16,7 @@ tags:
 readTime: 7
 featuredImage: "/assets/images/blog/cloudflare-mcp-server-explained-what-it-does-and-how-to-connect.svg"
 ogType: article
-related:
-  - /blog/cloudflare-mcp-october-2026-step-up-authorization-events-skills/
-  - /blog/owasp-mcp-top-10-explained-for-business-owners/
-  - /blog/mcp-specification-security-what-changed/
-  - /blog/ai-agents-are-getting-their-own-infrastructure/
+related: ["/blog/cloudflare-mcp-october-2026-step-up-authorization-events-skills/", "/blog/owasp-mcp-top-10-explained-for-business-owners/", "/blog/mcp-specification-security-what-changed/", "/blog/ai-agents-are-getting-their-own-infrastructure/", "/blog/nvidia-openshell-safe-ai-agents-gtc-berlin-2026/", "/blog/ai-reverse-engineering-coding-agents-ghidra-ida-mcp/", "/blog/vercel-agent-desktop-computer-use-for-ai-agents-explained/"]
 ---
 
 <div class="container-custom py-12 md:py-20">

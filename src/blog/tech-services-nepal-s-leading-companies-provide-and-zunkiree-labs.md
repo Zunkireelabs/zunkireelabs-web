@@ -1,7 +1,8 @@
 ---
 templateEngineOverride: "njk, md"
 title: "Tech Services Nepal's Leading Companies Provide — and Zunkiree Labs"
-description: "A clear overview of the tech services top companies in Nepal offer, and how Zunkiree Labs builds AI agents, RAG search, voice agents and CRM automation worldwide."
+seoTitle: "Tech Services Nepal: Leading Companies and Zunkiree Labs" # SEOAI:TITLE
+description: "Tech services in Nepal: software, data, cloud, security and AI. Zunkiree Labs specializes in AI agents, voice agents, RAG search and CRM automation worldwide." # SEOAI:METADESCRIPTION
 date: "2026-11-26"
 featuredImage: "/assets/images/blog/tech-services-nepal-s-leading-companies-provide-and-zunkiree-labs.svg"
 featuredImageAlt: "Abstract gradient background"
